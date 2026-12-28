@@ -28,13 +28,13 @@ data-html-ver="HTML5">
 |||Updated on 01.11 18:50:10|||
 |||||||||||||||||||||||||||||||
 |||||||||||||||||||||||||||||||
-||||||||Version: 3.0.0|||||||||
+||||||||Version: 3.1.2|||||||||
 |||||||||||||||||||||||||||||||
 |||||||||||||||||||||||||||||||
 |||||||Version Codename||||||||
 |||||||||||||||||||||||||||||||
 |||||||||||||||||||||||||||||||
-|||CodeName: LessThanGreater|||
+|||CodeName: GoodThanGreater|||
 |||||||||||||||||||||||||||||||
 |||||||||||||||||||||||||||||||
 |||||||||||License|||||||||||||
@@ -54,7 +54,7 @@ data-html-ver="HTML5">
   
   -->
   <div class="noscript" id="no-js" style="display: block; color: white;">
-    <h2>Windows 10 Simulator requires javascript to run all the needed javascript files, and make the simulator functionable</h2>
+    <h2>Windows 10 Simulator requires Javascript to run properly. Please enable Javascript</h2>
   </div>
   <div class="loading" id="loadingscreen" style="display: block; background-color: black; height: 100%  width: 100vw; height: 100vh;">
     <h1 style="color: white; text-align: center; margin: 277px">Loading Windows...</h1>
@@ -84,10 +84,16 @@ data-html-ver="HTML5">
   </div>
   <div class="addedfeatures" id="newfeatures" style="display: none; border: 2px solid #000000; border-radius: 5px; background-color: gray; text-align: center; width: 400px; height: 300px; padding: 20px; box-sizing: border-box; font-family: sans-serif; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1000; height: 300px;  overflow-y: auto; overflow-x: hidden;">
     <button onclick="closefeaturesandfixes()" style="background-color: gray; border: none; margin-left: 320px;">X</button>
-    <h1>Features and Fixes</h1>
+    <h1>Features, Fixes and Updates</h1>
+    <h2>28th Dec. 2026</h2>
+    <h3><code><strong>THIS IS A FIX NOT A UPDATE</strong></code></h3>
+    <h3>Codename since <code>3.1.2</code> is <code>GoodThanGreater</code> because when i was updating to 3.0.0 I forgot about the codename. <strong>Oops...</strong></h3>
+    <h3>Added a <code>cursor: not-allowed;</code> For the current "Light Mode" "Dark Mode" which are not linked to work</h3>
+    <h3>Made a better name for Features and fixes and now is called <code>"Features, Fixes and Updates"</code></h3>
     <h2>22th Dec. 2026</h2>
     <h3>RELEASE 3.0.0!</h3>
-    <h3>Added Dark mode and Light mode</h3> 
+    <h3>Added Dark mode and Light mode</h3>
+    <h3>Added a better noscript message</h3> 
     <h3>Fixed the issue in the webapp so you don't get redirected to the link for download but shows the error APP_INSTALLED</h3>   
     <h2>31st Oct. 2026</h2>
     <h3>NOW RELEASED!!</h3>
@@ -128,8 +134,8 @@ data-html-ver="HTML5">
       <button style="background-color: orange; height: 52px; width: 82px; cursor: pointer" onclick="backgroundOrange()">   </button>
       <button style="background-color: yellow; height: 52px; width: 82px; cursor: pointer" onclick="backgroundYellow()"></button>
       <button style="background-color: green; height: 52px; width: 82px; cursor: pointer;" onclick="backgroundGreen()"></button>
-      <button style="background-color: black; color: white; border-radius: 15px; border: 3px solid black;  " >Dark Mode</button>
-      <button style="background-color: white; color: black; border-radius: 15px; border: 3px solid white; ">Light Mode</button>
+      <button style="background-color: black; color: white; border-radius: 15px; border: 3px solid black; cursor: not-allowed;" >Dark Mode</button>
+      <button style="background-color: white; color: black; border-radius: 15px; border: 3px solid white; cursor: not-allowed;">Light Mode</button>
       <h6 id="resetBack" style="color: black; text-align: left; cursor: pointer; display: none;" onclick="resetbacktoFactory()">Reset Back to factory</h6>
       <h6 id="resetComplete" style="display: none; text-align: left;">Reset Complete</h6>
   <div style="position: absolute; top: 40px; left: 30px; font-weight: bold; font-size: 16px;">User</div>
