@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html lang="en"
 data-win10-pub="Askedland"
-data-current-version="2.9.4"
+data-current-version="3.1.2"
 data-og-pub="Askedland"
 data-html-ver="HTML5">
 <!--These scripts which are sourced at assets/javascript may not be finished -->
@@ -25,16 +25,16 @@ data-html-ver="HTML5">
 |||||||||||||||||||||||||||||||
 |||||||||||||||||||||||||||||||
 |||||||||||||||||||||||||||||||
-|||Updated on 31.10 19:48:53|||
+|||Updated on 01.11 18:50:10|||
 |||||||||||||||||||||||||||||||
 |||||||||||||||||||||||||||||||
-||||||||Version: 3.9.2|||||||||
+||||||||Version: 3.1.2|||||||||
 |||||||||||||||||||||||||||||||
 |||||||||||||||||||||||||||||||
 |||||||Version Codename||||||||
 |||||||||||||||||||||||||||||||
 |||||||||||||||||||||||||||||||
-|||CodeName: MoreThanGreater|||
+|||CodeName: GoodThanGreater|||
 |||||||||||||||||||||||||||||||
 |||||||||||||||||||||||||||||||
 |||||||||||License|||||||||||||
@@ -53,17 +53,8 @@ data-html-ver="HTML5">
 
   
   -->
-  <div class="discontinuedError" id="discerr" style="display: block; background-color: red; border: 25px solid red; border-radius: 13px; font-family: sans-serif;">
-    <h2 style="display: inline; margin: 0;">Notice: Version 3.9.2 is the final update for this web application, containing bug fixes and final preparations for Version 4.0.0. Following the release of Version 4.0.0 at midnight on December 31, 2026 (00:00 EET Jan. 1, 2027), this web application will be discontinued and replaced by a brand-new web app built with C++.</h2>
-    <h2 onclick="minimize()" style="display: inline; margin: 0 0 0 10px; cursor: pointer;" title="Minimize">-</h2>
-  </div>
-  <div class="minimized" id="min" style="display: none;background-color: red; border: 2px solid red; border-radius: 13px; font-family: sans-serif;">
-  <h2 style="display: inline; margin: 0;">HTA Web Application End-of-Life Notice -></h2>
-  <h2 onclick="expand()" style="display: inline; margin: 0 0 0 10px; cursor: pointer;" title="Expand">+</h2>
-    
-  </div>
   <div class="noscript" id="no-js" style="display: block; color: white;">
-    <h2>Windows 10 Simulator requires javascript to run all the needed javascript files, and make the simulator functionable</h2>
+    <h2>Windows 10 Simulator requires Javascript to run properly. Please enable Javascript</h2>
   </div>
   <div class="loading" id="loadingscreen" style="display: block; background-color: black; height: 100%  width: 100vw; height: 100vh;">
     <h1 style="color: white; text-align: center; margin: 277px">Loading Windows...</h1>
@@ -93,10 +84,20 @@ data-html-ver="HTML5">
   </div>
   <div class="addedfeatures" id="newfeatures" style="display: none; border: 2px solid #000000; border-radius: 5px; background-color: gray; text-align: center; width: 400px; height: 300px; padding: 20px; box-sizing: border-box; font-family: sans-serif; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1000; height: 300px;  overflow-y: auto; overflow-x: hidden;">
     <button onclick="closefeaturesandfixes()" style="background-color: gray; border: none; margin-left: 320px;">X</button>
-    <h1>Features and Fixes</h1>
+    <h1>Features, Fixes and Updates</h1>
+    <h2>28th Dec. 2026</h2>
+    <h3><code><strong>THIS IS A FIX NOT A UPDATE</strong></code></h3>
+    <h3>Codename since <code>3.1.2</code> is <code>GoodThanGreater</code> because when i was updating to 3.0.0 I forgot about the codename. <strong>Oops...</strong></h3>
+    <h3>Added a <code>cursor: not-allowed;</code> For the current "Light Mode" "Dark Mode" which are not linked to work for now...</h3>
+    <h3>Made a better name for Features and fixes and now is called <code>"Features, Fixes and Updates"</code></h3>
+    <h2>22th Dec. 2026</h2>
+    <h3>RELEASE 3.0.0!</h3>
+    <h3>Added Dark mode and Light mode</h3>
+    <h3>Added a better noscript message</h3> 
+    <h3>Fixed the issue in the webapp so you don't get redirected to the link for download but shows the error APP_INSTALLED</h3>   
     <h2>31st Oct. 2026</h2>
     <h3>NOW RELEASED!!</h3>
-    <h3>Added a web app download it on <a onclick="showError()" style="cursor: pointer; text-decoration: underline; color: blue;">https://windows10sim.github.io/download/webapp/</a> You will need a internet connection to use the web app</h3>
+       <h3>Added a web app download it on <a onclick="showError()" style="cursor: pointer; text-decoration: underline; color: blue;">https://windows10sim.github.io/download/webapp/</a> You will need a internet connection to use the web app</h3>
     <h3>Added a download web app button</h3>
     <h3>Added so the hibernation mode background is fully blue</h3>
     <h3>Fixed the no script</h3>
@@ -110,7 +111,7 @@ data-html-ver="HTML5">
     <h3>Fixed the power on and login screen so the colors are full screen</h3>
     <h3>Added hibernation Mode</h3>
   </div>
-  <div class="error" id="errordiv" style="display: none; border: 2px solid #000000; border-radius: 5px; background-color: red; text-align: center; width: 400px; height: 300px; padding: 20px; box-sizing: border-box; font-family: sans-serif; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1000;">
+     <div class="error" id="errordiv" style="display: none; border: 2px solid #000000; border-radius: 5px; background-color: red; text-align: center; width: 400px; height: 300px; padding: 20px; box-sizing: border-box; font-family: sans-serif; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1000;">
   <h4 onclick="closeError()" style="cursor: pointer; background-color: red; border: none; margin-left: 320px;">X</h4>
   <h2>ERROR!!!</h2>
    <h3>You have already downloaded this app</h3>
@@ -130,13 +131,20 @@ data-html-ver="HTML5">
       <img src="/assets/images/notepad.png" ondblclick="showNotepad()" style="width: 43px; height: 43px; display: block; margin: 0 auto; cursor: pointer;">
       <h5 style="margin: 0; cursor: pointer;" ondblclick="showNotepad()">Notepad</h5>
     </div>
+       <div class="downloadButton" id="downloadButtondiv" style="position: absolute; top: 290px; left: 0px; text-align: center; display: inline-block;">
+      <img src="/assets/images/downloadbutton.png" ondblclick="startDownload()" style="width: 43px; height: 43px; display: block; margin: 0 auto; cursor: pointer;">
+      <h5 style="margin: 0; cursor: pointer;" ondblclick="startDownload()">Download Web App</h5>
+    </div>
     <div class="sttngs" id="settingsid" style="display: none; border: 2px solid #000000; border-radius: 5px; background-color: gray; text-align: center; width: 400px; height: 300px; padding: 20px; box-sizing: border-box; font-family: sans-serif; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1000;">
       <h4 id="settingsexit" style="text-align: right; cursor: pointer;" onclick="exitSettings()">X</h4>
-      <h6 id="resetBack" style="color: black; text-align: left; cursor: pointer; display: none;" onclick="resetbacktoFactory()">Reset Back to factory</h6>
-      <h6 id="resetComplete" style="display: none; text-align: left;">Reset Complete</h6>
       <button style="background-color: red; height: 52px; width: 82px; cursor: pointer;" onclick="backgroundRed()">   </button>
       <button style="background-color: orange; height: 52px; width: 82px; cursor: pointer" onclick="backgroundOrange()">   </button>
       <button style="background-color: yellow; height: 52px; width: 82px; cursor: pointer" onclick="backgroundYellow()"></button>
+      <button style="background-color: green; height: 52px; width: 82px; cursor: pointer;" onclick="backgroundGreen()"></button>
+      <button style="background-color: black; color: white; border-radius: 15px; border: 3px solid black; cursor: not-allowed;" >Dark Mode</button>
+      <button style="background-color: white; color: black; border-radius: 15px; border: 3px solid white; cursor: not-allowed;">Light Mode</button>
+      <h6 id="resetBack" style="color: black; text-align: left; cursor: pointer; display: none;" onclick="resetbacktoFactory()">Reset Back to factory</h6>
+      <h6 id="resetComplete" style="display: none; text-align: left;">Reset Complete</h6>
   <div style="position: absolute; top: 40px; left: 30px; font-weight: bold; font-size: 16px;">User</div>
   <div style="position: absolute; top: 40px; left: 50%; transform: translateX(-50%); font-weight: bold; font-size: 16px; white-space: nowrap;">user@example.com
   </div>
@@ -254,7 +262,6 @@ setTimeout(function(){
   }
   function exitSettings(){
     document.getElementById('settingsid').style.display='none';
-    document.getElementById('line1').style.display='none';
   }
   function showNotepad(){
     document.getElementById('notePad').style.display = 'block';
@@ -297,17 +304,6 @@ setTimeout(function(){
           document.getElementById("internals").style.backgroundColor = "white";
         }, 3000);
     }
-    function minimize() {
-      document.getElementById("discerr").style.display="none";
-      document.getElementById("min").style.display="block";
-    }
-
-    function expand() {
-      document.getElementById("min").style.display="none";
-      document.getElementById("discerr").style.display="block";
-    }
-    
-    
     function nohibernation(){ 
       document.getElementById("hibernationmode").style.display="none";
       document.getElementById("logindiv").style.display="block";
@@ -328,6 +324,11 @@ setTimeout(function(){
       document.getElementById("resetBack").style.display = "block";
     }
 
+    function backgroundGreen(){
+      document.getElementById("internals").style.backgroundColor = "green";
+      document.getElementById("resetBack").style.display="block";
+    }
+
     function resetbacktoFactory(){
       document.getElementById('resetBack').style.display = 'none';
       document.getElementById('internals').style.backgroundColor = 'white';
@@ -340,12 +341,18 @@ setTimeout(function(){
       document.getElementById("newfeatures").style.display ="none";
     }
 
-    function showError(){ 
+
+        function showError(){ 
       document.getElementById("errordiv").style.display="block";
     }
     
     function closeError(){
       document.getElementById("errordiv").style.display="none";
+    }
+
+
+    function startDownload(){
+      window.location.href = "/download/webapp";
     }
 
     document.getElementById("no-js").style.display = "none";
@@ -561,6 +568,41 @@ setTimeout(function(){
       }
     }
      dragElement(document.getElementById("notepaddiv"));
+    function dragElement(elmnt) {
+      if (!elmnt) return; 
+      let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
+      
+      if (document.getElementById(elmnt.id + "Header")) {
+        document.getElementById(elmnt.id + "Header").onmousedown = dragMouseDown;
+      } else {
+        elmnt.onmousedown = dragMouseDown;
+      }
+
+      function dragMouseDown(e) {
+        e.preventDefault();
+        pos3 = e.clientX;
+        pos4 = e.clientY;
+  
+        document.onmousemove = elementDrag;
+        document.onmouseup = closeDragElement;
+      }
+
+      function elementDrag(e) {
+        e.preventDefault()
+        pos1 = pos3 - e.clientX;
+        pos2 = pos4 - e.clientY;
+        pos3 = e.clientX;
+        pos4 = e.clientY;
+        elmnt.style.top = (elmnt.offsetTop - pos2) + "px";
+        elmnt.style.left = (elmnt.offsetLeft - pos1) + "px";
+      }
+
+      function closeDragElement() {
+        document.onmouseup = null;
+        document.onmousemove = null;
+      }
+    }
+    dragElement(document.getElementById("downloadButtondiv"));
     function dragElement(elmnt) {
       if (!elmnt) return; 
       let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
