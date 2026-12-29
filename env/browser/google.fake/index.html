@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google</title>
+</head>
+<body style="background-color: white; color: #202124; font-family: Arial, sans-serif; margin: 0; display: flex; flex-direction: column; min-height: 100vh;">
+
+  <div style="display: flex; justify-content: flex-end; align-items: center; gap: 15px; padding: 12px 18px; font-size: 13px;">
+    <a href="#" onclick="go('youtube.fake'); return false;" style="color: #202124; text-decoration: none;">YouTube.fake</a>
+    <a href="#" onclick="go('windows10sim.fake'); return false;" style="color: #202124; text-decoration: none;">Images</a>
+    <span onclick="toggleApps()" title="Google apps" style="cursor: pointer; font-size: 16px; color: #5f6368; padding: 4px 6px;">&#9783;</span>
+    <button onclick="alert('Signed in as User')" style="background-color: #1a73e8; color: white; border: none; border-radius: 4px; padding: 7px 16px; font-size: 13px; font-weight: bold; cursor: pointer;">Sign in</button>
+  </div>
+  <div id="appsBox" style="display: none; position: absolute; top: 48px; right: 18px; width: 210px; background-color: #f8f9fa; border: 1px solid #dadce0; border-radius: 8px; padding: 10px; text-align: center; z-index: 100;">
+    <div style="font-size: 12px; font-weight: bold; margin-bottom: 8px;">Google.fake Apps</div>
+    <button onclick="go('google.fake')" style="width: 100%; padding: 5px; margin-bottom: 5px; cursor: pointer;">Google.fake</button>
+    <button onclick="go('youtube.fake')" style="width: 100%; padding: 5px; margin-bottom: 5px; cursor: pointer;">YouTube.fake</button>
+    <button onclick="go('windows10sim.fake')" style="width: 100%; padding: 5px; cursor: pointer;">Windows 10 Simulator</button>
+  </div>
+
+  <div style="flex: 1; text-align: center; padding: 20px 15px;">
+    <h1 onclick="resetSearch()" style="font-size: 64px; font-weight: normal; margin: 28px 0 22px 0; letter-spacing: -2px; cursor: pointer; user-select: none;">
+      <span style="color: #4285F4;">G</span><span style="color: #EA4335;">o</span><span style="color: #FBBC05;">o</span><span style="color: #4285F4;">g</span><span style="color: #34A853;">l</span><span style="color: #EA4335;">e</span>
+    </h1>
+
+    <div style="margin: 0 auto; width: 90%; max-width: 520px; position: relative;">
+      <div style="border: 1px solid #dfe1e5; border-radius: 24px; padding: 8px 14px; background-color: white; display: flex; align-items: center; gap: 10px;">
+        <span style="color: #9aa0a6; font-size: 14px;">&#128269;</span>
+        <input id="q" type="text" autocomplete="off" oninput="showSuggestions()" onkeydown="if(event.key==='Enter') runSearch()" style="flex: 1; border: none; outline: none; font-size: 15px; background: transparent; color: #202124;">
+        <span onclick="document.getElementById('q').focus()" title="Search by voice" style="cursor: pointer; font-size: 14px; color: #4285F4;">&#127908;</span>
+        <span onclick="document.getElementById('q').focus()" title="Search by image" style="cursor: pointer; font-size: 14px; color: #34A853;">&#128247;</span>
+      </div>
+      <div id="sugBox" style="display: none; position: absolute; top: 42px; left: 0; width: 100%; background-color: white; border: 1px solid #dfe1e5; border-radius: 8px; text-align: left; z-index: 50;"></div>
+    </div>
+    <div style="margin-top: 22px;">
+      <button onclick="runSearch()" style="padding: 8px 16px; cursor: pointer; background-color: #f8f9fa; border: 1px solid #f8f9fa; border-radius: 4px; font-size: 13px; color: #3c4043; margin-right: 8px;">Google Search</button>
+      <button onclick="feelingLucky()" style="padding: 8px 16px; cursor: pointer; background-color: #f8f9fa; border: 1px solid #f8f9fa; border-radius: 4px; font-size: 13px; color: #3c4043;">I'm Feeling Lucky</button>
+    </div>
+
+    <div id="resultsArea" style="max-width: 520px; margin: 24px auto; text-align: left;"></div>
+  </div>
+
+  <div style="background-color: #f2f2f2; border-top: 1px solid #dadce0; font-size: 13px; color: #70757a;">
+    <div style="padding: 10px 20px; border-bottom: 1px solid #dadce0;">Latvia &bull; Windows 10 Simulator</div>
+    <div style="padding: 10px 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+      <div>
+        <span onclick="go('windows10sim.fake')" style="cursor: pointer; margin-right: 16px;">About</span>
+        <span onclick="go('youtube.fake')" style="cursor: pointer; margin-right: 16px;">Advertising</span>
+        <span onclick="go('google.fake')" style="cursor: pointer;">Business</span>
+      </div>
+      <div>
+        <span style="margin-right: 16px;">&copy; 2026</span>
+        <span style="margin-right: 16px;">Privacy</span>
+        <span>Terms</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    var sites = [
+      { title: "Windows 10 Simulator — Build aa1a952 (June 25, 2025)", url: "windows10sim.fake", desc: "Classic June 25, 2025 prototype build aa1a952 created by Askedland.", keys: "windows 10 simulator win10sim aa1a952 build june 2025" },
+      { title: "YouTube.fake — @askedland Official Channel", url: "youtube.fake", desc: "Watch Windows 10 Simulator v4.0.0 NewYearsHorizon previews and devlogs.", keys: "youtube video devlog askedland preview" },
+      { title: "Google.fake — Search Engine", url: "google.fake", desc: "Search across all available .fake sites in Windows 10 Simulator.", keys: "google search web home fake" }
+    ];
+
+    function go(domain) {
+      if (window.parent && window.parent.navigateBrowser) {
+        window.parent.navigateBrowser(domain);
+      } else {
+        window.location.href = "/env/browser/" + domain;
+      }
+    }
+
+    function toggleApps() {
+      var box = document.getElementById("appsBox");
+      box.style.display = box.style.display === "block" ? "none" : "block";
+    }
+        function feelingLucky() {
+      var targets = ["windows10sim.fake", "youtube.fake"];
+      go(targets[Math.floor(Math.random() * targets.length)]);
+    }
+
+    function resetSearch() {
+      document.getElementById("q").value = "";
+      document.getElementById("resultsArea").innerHTML = "";
+      document.getElementById("sugBox").style.display = "none";
+    }
+
+    function showSuggestions() {
+      var val = document.getElementById("q").value.trim().toLowerCase();
+      var box = document.getElementById("sugBox");
+      if (!val) { box.style.display = "none"; return; }
+      var matches = ["google.fake", "youtube.fake", "windows10sim.fake", "build aa1a952"].filter(function(s) { return s.includes(val); });
+      if (matches.length === 0) { box.style.display = "none"; return; }
+      box.innerHTML = "";
+      matches.forEach(function(m) {
+        var d = document.createElement("div");
+        d.innerText = m;
+        d.style.cssText = "padding: 8px 14px; font-size: 13px; cursor: pointer; border-bottom: 1px solid #f1f3f4;";
+        d.onclick = function() { document.getElementById("q").value = m; box.style.display = "none"; runSearch(); };
+        box.appendChild(d);
+      });
+      box.style.display = "block";
+    }
+    function runSearch() {
+      var val = document.getElementById("q").value.trim().toLowerCase();
+      document.getElementById("sugBox").style.display = "none";
+      if (!val) return;
+      if (val === "youtube.fake") { go("youtube.fake"); return; }
+      if (val === "windows10sim.fake") { go("windows10sim.fake"); return; }
+
+      var found = sites.filter(function(s) {
+        return s.title.toLowerCase().includes(val) || s.keys.includes(val);
+      });
+      if (found.length === 0) found = sites;
+
+      var html = "<p style='color: #70757a; font-size: 12px; margin-bottom: 14px;'>About " + found.length + " results (0.08 seconds)</p>";
+      found.forEach(function(item) {
+        html +=
+          "<div style='margin-bottom: 16px;'>" +
+            "<div style='color: #202124; font-size: 12px;'>https://" + item.url + "</div>" +
+            "<a href='#' onclick=\"go('" + item.url + "'); return false;\" style='color: #1a0dab; font-size: 18px; text-decoration: none;'>" + item.title + "</a>" +
+            "<div style='font-size: 13px; color: #4d5156; margin-top: 2px;'>" + item.desc + "</div>" +
+          "</div>";
+      });
+      document.getElementById("resultsArea").innerHTML = html;
+    }
+  </script>
+</body>
+</html>
+
