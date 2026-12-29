@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Tab</title>
+</head>
+<body id="ntBody" style="background-color: white; color: black; font-family: sans-serif; margin: 0; text-align: center;">
+
+  <div style="text-align: right; padding: 10px 15px; font-size: 13px;">
+    <span onclick="go('google.fake')" style="cursor: pointer; margin-right: 12px;">Google.fake</span>
+    <span onclick="go('youtube.fake')" style="cursor: pointer; margin-right: 12px;">YouTube.fake</span>
+    <span onclick="go('windows10sim.fake')" style="cursor: pointer; margin-right: 12px;">Windows 10 Simulator</span>
+    <span onclick="toggleApps()" style="cursor: pointer; margin-right: 12px; font-weight: bold;">&#9783;</span>
+    <span style="background-color: #202020; color: white; padding: 3px 8px; border-radius: 10px;">User</span>
+  </div>
+
+  <div id="appsBox" style="display: none; position: absolute; top: 38px; right: 15px; width: 200px; background-color: #f2f2f2; border: 2px solid black; border-radius: 6px; padding: 10px; text-align: center; z-index: 100;">
+    <div style="font-size: 12px; font-weight: bold; margin-bottom: 8px;">Available .fake Apps</div>
+    <button onclick="go('google.fake')" style="width: 100%; padding: 5px; margin-bottom: 5px; cursor: pointer;">Google.fake</button>
+    <button onclick="go('youtube.fake')" style="width: 100%; padding: 5px; margin-bottom: 5px; cursor: pointer;">YouTube.fake</button>
+    <button onclick="go('windows10sim.fake')" style="width: 100%; padding: 5px; cursor: pointer;">Windows 10 Simulator</button>
+  </div>
+
+  <h1 onclick="resetPage()" style="font-size: 48px; margin-top: 22px; margin-bottom: 14px; cursor: pointer;">
+    <span style="color: #4285F4;">G</span><span style="color: #EA4335;">o</span><span style="color: #FBBC05;">o</span><span style="color: #4285F4;">g</span><span style="color: #34A853;">l</span><span style="color: #EA4335;">e</span>
+  </h1>
+
+  <div style="margin: 0 auto; width: 85%; max-width: 480px; position: relative;">
+    <div style="border: 1px solid #ccc; border-radius: 22px; padding: 6px 12px; background-color: white; display: flex; align-items: center;">
+      <span onclick="triggerTool('Upload file')" style="cursor: pointer; font-size: 18px; margin-right: 8px; color: #555;">+</span>
+      <input id="q" type="text" autocomplete="off" placeholder="Search Google or type a URL" oninput="showSuggestions()" onkeydown="if(event.key==='Enter') runSearch()" style="flex: 1; border: none; outline: none; font-size: 14px; background: transparent; color: black;">
+      <span onclick="triggerTool('Voice search')" style="cursor: pointer; margin-right: 8px; font-size: 14px;">&#127908;</span>
+      <span onclick="triggerTool('Image search')" style="cursor: pointer; margin-right: 8px; font-size: 14px;">&#128247;</span>
+      <button id="aiBtn" onclick="toggleAi()" style="cursor: pointer; background-color: #f2f2f2; border: 1px solid #ccc; border-radius: 14px; padding: 4px 10px; font-size: 12px; font-weight: bold;">&#10024; AI Mode</button>
+    </div>
+    <div id="sugBox" style="display: none; position: absolute; top: 40px; left: 0; width: 100%; background-color: white; border: 1px solid #ccc; border-radius: 8px; text-align: left; z-index: 50;"></div>
+  </div>
+  <div style="margin-top: 12px;">
+    <button onclick="quickAi('Create images of Windows 10 Simulator 4.0.0')" style="padding: 5px 12px; cursor: pointer; background-color: #f2f2f2; border: 1px solid #ccc; border-radius: 14px; font-size: 12px; margin: 2px;">&#128444; Create images</button>
+    <button onclick="quickAi('Ask about files in /env/browser/')" style="padding: 5px 12px; cursor: pointer; background-color: #f2f2f2; border: 1px solid #ccc; border-radius: 14px; font-size: 12px; margin: 2px;">&#128206; Ask about files</button>
+    <button onclick="quickAi('Brainstorm features for NewYearsHorizon')" style="padding: 5px 12px; cursor: pointer; background-color: #f2f2f2; border: 1px solid #ccc; border-radius: 14px; font-size: 12px; margin: 2px;">&#128161; Brainstorm</button>
+  </div>
+
+  <div id="shortcutsArea" style="margin-top: 18px;"></div>
+
+  <div id="filterBar" style="display: none; max-width: 480px; margin: 16px auto 0 auto; border-bottom: 1px solid #ccc; text-align: left; font-size: 13px;">
+    <span id="tabAll" onclick="setTab('all')" style="cursor: pointer; margin-right: 14px; padding-bottom: 4px; border-bottom: 2px solid #4285F4; font-weight: bold; color: #4285F4;">All</span>
+    <span id="tabVid" onclick="setTab('video')" style="cursor: pointer; margin-right: 14px; padding-bottom: 4px; border-bottom: 2px solid transparent; color: #555;">Videos</span>
+    <span id="tabArc" onclick="setTab('archive')" style="cursor: pointer; padding-bottom: 4px; border-bottom: 2px solid transparent; color: #555;">Archive</span>
+  </div>
+
+  <div id="resultsArea" style="max-width: 480px; margin: 12px auto; text-align: left;"></div>
+
+  <div id="continueCard" style="max-width: 420px; margin: 20px auto; background-color: #f2f2f2; border: 1px solid #ccc; border-radius: 10px; padding: 12px; text-align: left;">
+    <div style="margin-bottom: 8px; font-size: 12px; color: #555;">
+      <strong>Continue with these tabs</strong>
+      <span onclick="document.getElementById('continueCard').style.display='none'" style="float: right; cursor: pointer; font-weight: bold;">X</span>
+    </div>
+    <div onclick="go('windows10sim.fake')" style="padding: 6px; cursor: pointer; border-bottom: 1px solid #ddd;">
+      <strong style="font-size: 13px;">Windows 10 Simulator — Build aa1a952</strong>
+      <div style="font-size: 11px; color: #666;">windows10sim.fake &bull; June 25, 2025</div>
+    </div>
+    <div onclick="go('youtube.fake')" style="padding: 6px; cursor: pointer;">
+      <strong style="font-size: 13px;">YouTube.fake — @askedland</strong>
+      <div style="font-size: 11px; color: #666;">youtube.fake &bull; v4.0.0 NewYearsHorizon</div>
+    </div>
+  </div>
+
+  <div style="margin-bottom: 16px;">
+    <button onclick="customizeBg()" style="padding: 5px 12px; cursor: pointer; background-color: #f2f2f2; border: 1px solid #ccc; border-radius: 14px; font-size: 11px;">&#9998; Customize New Tab</button>
+  </div>
+
+  <script>
+    var aiOn = false;
+    var activeFilter = "all";
+    var bgColors = ["white", "#e8f0fe", "#f2f2f2", "#fff8e1"];
+    var bgIndex = parseInt(localStorage.getItem("win10sim_nt_bg") || "0", 10);
+
+    var shortcuts = JSON.parse(localStorage.getItem("win10sim_nt_shortcuts") || JSON.stringify([
+      { name: "Google.fake", url: "google.fake", letter: "G", bg: "#e8f0fe", fg: "#1967d2" },
+      { name: "YouTube.fake", url: "youtube.fake", letter: "▶", bg: "#fce8e6", fg: "#d93025" },
+      { name: "Win10Sim", url: "windows10sim.fake", letter: "W", bg: "#e6f4ea", fg: "#137333" }
+    ]));
+
+    var sites = [
+      { title: "Windows 10 Simulator — Build aa1a952 (June 25, 2025)", url: "windows10sim.fake", desc: "Classic June 25, 2025 prototype build aa1a952 created by Askedland.", type: "archive", keys: "windows 10 simulator win10sim aa1a952 build june 2025" },
+      { title: "YouTube.fake — @askedland Official Channel", url: "youtube.fake", desc: "Watch Windows 10 Simulator v4.0.0 NewYearsHorizon previews and devlogs.", type: "video", keys: "youtube video devlog askedland preview" },
+      { title: "Google.fake — Search Engine", url: "google.fake", desc: "Search across all available .fake sites in Windows 10 Simulator.", type: "all", keys: "google search web home fake" }
+    ];
+
+    document.getElementById("ntBody").style.backgroundColor = bgColors[bgIndex] || "white";
+
+    function go(domain) {
+      if (window.parent && window.parent.navigateBrowser) {
+        window.parent.navigateBrowser(domain);
+      } else {
+        window.location.href = "/env/browser/" + domain;
+      }
+    }
+
+    function toggleApps() {
+      var box = document.getElementById("appsBox");
+      box.style.display = box.style.display === "block" ? "none" : "block";
+    }
+
+    function toggleAi() {
+      aiOn = !aiOn;
+      var btn = document.getElementById("aiBtn");
+      btn.style.backgroundColor = aiOn ? "#e8f0fe" : "#f2f2f2";
+      btn.style.color = aiOn ? "#1967d2" : "black";
+      document.getElementById("q").placeholder = aiOn ? "Ask AI Mode anything..." : "Search Google or type a URL";
+    }
+
+    function quickAi(text) {
+      document.getElementById("q").value = text;
+      aiOn = true;
+      runSearch();
+    }
+
+    function triggerTool(name) {
+      document.getElementById("q").placeholder = name + " ready — type and press Enter...";
+      document.getElementById("q").focus();
+    }
+
+    function customizeBg() {
+      bgIndex = (bgIndex + 1) % bgColors.length;
+      document.getElementById("ntBody").style.backgroundColor = bgColors[bgIndex];
+      localStorage.setItem("win10sim_nt_bg", bgIndex);
+    }
+
+    function renderShortcuts() {
+      var area = document.getElementById("shortcutsArea");
+      area.innerHTML = "";
+      shortcuts.forEach(function(sc) {
+        var item = document.createElement("div");
+        item.style.cssText = "display: inline-block; width: 78px; cursor: pointer; vertical-align: top; margin: 0 4px;";
+        item.innerHTML =
+          "<div style='width: 42px; height: 42px; background-color: " + sc.bg + "; color: " + sc.fg + "; border-radius: 50%; margin: 0 auto 5px auto; line-height: 42px; font-weight: bold;'>" + sc.letter + "</div>" +
+          "<div style='font-size: 12px;'>" + sc.name + "</div>";
+        item.onclick = function() { go(sc.url); };
+        area.appendChild(item);
+      });
+      var addBtn = document.createElement("div");
+      addBtn.style.cssText = "display: inline-block; width: 78px; cursor: pointer; vertical-align: top; margin: 0 4px;";
+      addBtn.innerHTML =
+        "<div style='width: 42px; height: 42px; background-color: #f2f2f2; color: black; border-radius: 50%; margin: 0 auto 5px auto; line-height: 42px; font-weight: bold;'>+</div>" +
+        "<div style='font-size: 12px;'>Add shortcut</div>";
+      addBtn.onclick = function() {
+        var name = prompt("Shortcut name:");
+        var url = prompt("Domain (google.fake, youtube.fake, or windows10sim.fake):");
+        if (name && url) {
+          shortcuts.push({ name: name.trim(), url: url.trim().toLowerCase(), letter: name.trim().charAt(0).toUpperCase(), bg: "#f2f2f2", fg: "black" });
+          localStorage.setItem("win10sim_nt_shortcuts", JSON.stringify(shortcuts));
+          renderShortcuts();
+        }
+      };
+      area.appendChild(addBtn);
+    }
+
+    function resetPage() {
+      document.getElementById("q").value = "";
+      document.getElementById("resultsArea").innerHTML = "";
+      document.getElementById("filterBar").style.display = "none";
+      document.getElementById("sugBox").style.display = "none";
+      document.getElementById("shortcutsArea").style.display = "block";
+      document.getElementById("continueCard").style.display = "block";
+    }
+
+    function showSuggestions() {
+      var val = document.getElementById("q").value.trim().toLowerCase();
+      var box = document.getElementById("sugBox");
+      if (!val) { box.style.display = "none"; return; }
+      var matches = ["google.fake", "youtube.fake", "windows10sim.fake", "build aa1a952"].filter(function(s) { return s.includes(val); });
+      if (matches.length === 0) { box.style.display = "none"; return; }
+      box.innerHTML = "";
+      matches.forEach(function(m) {
+        var d = document.createElement("div");
+        d.innerText = m;
+        d.style.cssText = "padding: 7px 14px; font-size: 13px; cursor: pointer; border-bottom: 1px solid #eee;";
+        d.onclick = function() { document.getElementById("q").value = m; box.style.display = "none"; runSearch(); };
+        box.appendChild(d);
+      });
+      box.style.display = "block";
+    }
+
+    function setTab(t) {
+      activeFilter = t;
+      document.getElementById("tabAll").style.borderBottom = t === "all" ? "2px solid #4285F4" : "2px solid transparent";
+      document.getElementById("tabVid").style.borderBottom = t === "video" ? "2px solid #4285F4" : "2px solid transparent";
+      document.getElementById("tabArc").style.borderBottom = t === "archive" ? "2px solid #4285F4" : "2px solid transparent";
+      runSearch();
+    }
+
+    function runSearch() {
+      var raw = document.getElementById("q").value.trim();
+      var val = raw.toLowerCase();
+      document.getElementById("sugBox").style.display = "none";
+      if (!val) return;
+      if (val === "youtube.fake") { go("youtube.fake"); return; }
+      if (val === "windows10sim.fake") { go("windows10sim.fake"); return; }
+      if (val === "google.fake") { go("google.fake"); return; }
+
+      document.getElementById("shortcutsArea").style.display = "none";
+      document.getElementById("continueCard").style.display = "none";
+      document.getElementById("filterBar").style.display = "block";
+
+      var found = sites.filter(function(s) {
+        return (activeFilter === "all" || s.type === activeFilter) && (s.title.toLowerCase().includes(val) || s.keys.includes(val));
+      });
+      if (found.length === 0) found = sites.filter(function(s) { return activeFilter === "all" || s.type === activeFilter; });
+
+      var html = "";
+      if (aiOn) {
+        html += "<div style='background-color: #e8f0fe; padding: 8px 10px; border-radius: 6px; margin-bottom: 10px; font-size: 13px;'><strong>&#10024; AI Mode:</strong> Results for <em>" + raw.replace(/</g, "&lt;") + "</em> across Windows 10 Simulator's .fake web.</div>";
+      }
+      found.forEach(function(item) {
+        html +=
+          "<div style='margin-bottom: 12px;'>" +
+            "<div style='color: #006621; font-size: 12px;'>https://" + item.url + "</div>" +
+            "<a href='#' onclick=\"go('" + item.url + "'); return false;\" style='color: #1a0dab; font-size: 16px; font-weight: bold; text-decoration: none;'>" + item.title + "</a>" +
+            "<div style='font-size: 13px; color: #444;'>" + item.desc + "</div>" +
+          "</div>";
+      });
+      document.getElementById("resultsArea").innerHTML = html;
+    }
+
+    renderShortcuts();
+  </script>
+</body>
+</html>
+
+
+
