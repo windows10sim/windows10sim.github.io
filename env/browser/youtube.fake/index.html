@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube</title>
+</head>
+<body style="font-family: Arial, sans-serif; margin: 0; background-color: #ffffff; color: #0f0f0f;">
+
+  <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; border-bottom: 1px solid #e5e5e5; gap: 10px;">
+    <div onclick="resetYt()" style="cursor: pointer; font-size: 19px; font-weight: bold; letter-spacing: -0.5px;">
+      <span style="background-color: #ff0000; color: white; padding: 2px 7px; border-radius: 6px; font-size: 13px; margin-right: 4px;">&#9654;</span>YouTube<sup style="font-size: 10px; color: #606060; margin-left: 2px;">LV</sup>
+    </div>
+
+    <div style="display: flex; flex: 1; max-width: 420px;">
+      <input id="ytSearch" type="text" placeholder="Search" onkeydown="if(event.key==='Enter') filterVideos()" style="flex: 1; padding: 6px 12px; border: 1px solid #ccc; border-radius: 20px 0 0 20px; outline: none; font-size: 13px;">
+      <button onclick="filterVideos()" style="padding: 6px 14px; border: 1px solid #ccc; border-left: none; border-radius: 0 20px 20px 0; cursor: pointer; background-color: #f8f8f8;">&#128269;</button>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 12px; font-size: 12px;">
+      <span onclick="go('google.fake')" style="cursor: pointer; color: #0f0f0f;">Google.fake</span>
+      <span onclick="go('windows10sim.fake')" style="cursor: pointer; color: #0f0f0f;">Win10Sim</span>
+      <span style="border: 1px solid #065fd4; color: #065fd4; padding: 4px 10px; border-radius: 16px; font-weight: bold;">User</span>
+    </div>
+  </div>
+
+  <div style="padding: 14px 16px;">
+    <div style="background-color: #000000; color: white; height: 200px; border-radius: 10px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 12px; position: relative; overflow: hidden;">
+      <div id="playIcon" onclick="togglePlay()" style="font-size: 40px; cursor: pointer; user-select: none;">&#9654;</div>
+      <div id="vidScreenText" style="font-size: 14px; font-weight: bold; margin-top: 8px;">Windows 10 Simulator v4.0.0 NewYearsHorizon Preview</div>
+      <div id="vidSubText" style="font-size: 12px; color: #aaaaaa; margin-top: 4px;">Click play to watch preview</div>
+      <div style="position: absolute; bottom: 0; left: 0; width: 100%; background-color: rgba(0,0,0,0.85); padding: 6px 12px; box-sizing: border-box; text-align: left;">
+        <div onclick="seekVideo(event)" style="width: 100%; height: 4px; background-color: #555; margin-bottom: 5px; cursor: pointer;">
+          <div id="vidProgress" style="width: 0%; height: 100%; background-color: #ff0000;"></div>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-size: 11px;">
+          <span onclick="togglePlay()" style="cursor: pointer;" id="playStateText">&#9654; Play</span>
+          <span id="vidTimer">0:00 / 1:00</span>
+        </div>
+      </div>
+    </div>
+
+    <h2 id="vidTitle" style="font-size: 17px; margin: 12px 0 8px 0;">Windows 10 Simulator v4.0.0 NewYearsHorizon Preview</h2>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <div style="width: 34px; height: 34px; border-radius: 50%; background-color: #0078d7; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold;">A</div>
+        <div>
+          <div style="font-size: 13px; font-weight: bold;">Askedland</div>
+          <div style="font-size: 11px; color: #606060;">1.24K subscribers</div>
+        </div>
+        <button id="subBtn" onclick="toggleSub()" style="cursor: pointer; padding: 6px 14px; border-radius: 18px; border: none; background-color: #0f0f0f; color: white; font-size: 12px; font-weight: bold; margin-left: 6px;">Subscribe</button>
+      </div>
+
+      <div style="display: flex; gap: 6px;">
+        <button id="likeBtn" onclick="toggleLike()" style="cursor: pointer; padding: 6px 12px; border-radius: 18px; border: none; background-color: #f2f2f2; font-size: 12px; font-weight: bold;">&#128077; 42</button>
+        <button onclick="alert('Link copied: https://youtube.fake')" style="cursor: pointer; padding: 6px 12px; border-radius: 18px; border: none; background-color: #f2f2f2; font-size: 12px; font-weight: bold;">&#8599; Share</button>
+      </div>
+    </div>
+
+    <div style="background-color: #f2f2f2; border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-size: 12px;">
+      <strong id="vidStats">2,027 views &bull; Dec 29, 2026</strong>
+      <p id="vidDesc" style="margin: 4px 0 0 0; color: #0f0f0f;">Building Windows 10 Simulator v4.0.0 NewYearsHorizon with C++ WebApp, Notepad, Taskbar, and .fake Browser!</p>
+    </div>
+
+    <div style="margin-top: 14px; border-top: 1px solid #e5e5e5; padding-top: 10px;">
+      <strong style="font-size: 13px;">Up Next</strong>
+      <div id="videoList" style="margin-top: 8px;"></div>
+    </div>
+
+    <div style="margin-top: 14px; border-top: 1px solid #e5e5e5; padding-top: 10px;">
+      <strong id="commentCount" style="font-size: 13px;">1 Comment</strong>
+      <div style="display: flex; gap: 8px; margin-top: 8px;">
+        <input id="commentInput" type="text" placeholder="Add a comment..." onkeydown="if(event.key==='Enter') postComment()" style="flex: 1; border: none; border-bottom: 1px solid #ccc; padding: 5px 2px; outline: none; font-size: 12px;">
+        <button onclick="postComment()" style="cursor: pointer; padding: 5px 12px; border-radius: 14px; border: none; background-color: #065fd4; color: white; font-size: 12px; font-weight: bold;">Comment</button>
+      </div>
+      <div id="commentsList" style="margin-top: 10px; font-size: 12px;"></div>
+    </div>
+  </div>
+  <script>
+    var videos = [
+      { title: "Windows 10 Simulator v4.0.0 NewYearsHorizon Preview", desc: "Building Windows 10 Simulator v4.0.0 NewYearsHorizon with C++ WebApp, Notepad, Taskbar, and .fake Browser!", views: "2,027 views • Dec 29, 2026" },
+      { title: "Build aa1a952 Throwback (June 25, 2025)", desc: "Looking back at the original June 25, 2025 prototype build aa1a952 of Windows 10 Simulator.", views: "952 views • June 25, 2025" },
+      { title: "Reaching 1,000+ Lines Before New Year!", desc: "Coding live in Latvia before the New Year release of Windows 10 Simulator.", views: "4,000 views • Dec 29, 2026" }
+    ];
+    var likes = 42, liked = false, subbed = false, playing = false, sec = 0, timerId = null;
+    var comments = JSON.parse(localStorage.getItem("win10sim_yt_comments") || '["@User: Hyped for v4.0.0 NewYearsHorizon!"]');
+
+    function go(domain) {
+      if (window.parent && window.parent.navigateBrowser) {
+        window.parent.navigateBrowser(domain);
+      } else {
+        window.location.href = "/env/browser/" + domain;
+      }
+    }
+
+    function resetYt() {
+      document.getElementById("ytSearch").value = "";
+      renderVideoList("");
+    }
+    function renderVideoList(filter) {
+      var box = document.getElementById("videoList");
+      box.innerHTML = "";
+      videos.filter(function(v) {
+        return !filter || v.title.toLowerCase().includes(filter) || v.desc.toLowerCase().includes(filter);
+      }).forEach(function(v) {
+        var row = document.createElement("div");
+        row.style.cssText = "display: flex; gap: 10px; align-items: center; padding: 6px; border-radius: 8px; cursor: pointer; margin-bottom: 6px;";
+        row.onmouseover = function() { this.style.backgroundColor = "#f2f2f2"; };
+        row.onmouseout = function() { this.style.backgroundColor = "transparent"; };
+        row.innerHTML =
+          "<div style='width: 96px; height: 54px; background-color: #111; color: white; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0;'>&#9654;</div>" +
+          "<div><strong style='font-size: 12px;'>" + v.title + "</strong><div style='font-size: 11px; color: #606060; margin-top: 2px;'>Askedland &bull; " + v.views.split("•")[0].trim() + "</div></div>";
+        row.onclick = function() {
+          document.getElementById("vidTitle").innerText = v.title;
+          document.getElementById("vidScreenText").innerText = v.title;
+          document.getElementById("vidDesc").innerText = v.desc;
+          document.getElementById("vidStats").innerText = v.views;
+          sec = 0;
+          updateTimerUI();
+        };
+        box.appendChild(row);
+      });
+    }
+
+    function filterVideos() {
+      renderVideoList(document.getElementById("ytSearch").value.trim().toLowerCase());
+    }
+
+
+    function togglePlay() {
+      playing = !playing;
+      document.getElementById("playIcon").innerHTML = playing ? "&#10074;&#10074;" : "&#9654;";
+      document.getElementById("playStateText").innerHTML = playing ? "&#10074;&#10074; Pause" : "&#9654; Play";
+      document.getElementById("vidSubText").innerText = playing ? "Playing simulation..." : "Paused";
+      if (playing) {
+        timerId = setInterval(function() {
+          sec = sec >= 60 ? 0 : sec + 1;
+          updateTimerUI();
+        }, 1000);
+      } else {
+        clearInterval(timerId);
+      }
+    }
+
+    function seekVideo(e) {
+      var rect = e.currentTarget.getBoundingClientRect();
+      var pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      sec = Math.round(pct * 60);
+      updateTimerUI();
+    }
+
+    function updateTimerUI() {
+      document.getElementById("vidProgress").style.width = ((sec / 60) * 100) + "%";
+      document.getElementById("vidTimer").innerText = "0:" + (sec < 10 ? "0" + sec : sec) + " / 1:00";
+    }
+
+    function toggleLike() {
+      liked = !liked;
+      likes += liked ? 1 : -1;
+      document.getElementById("likeBtn").innerHTML = "&#128077; " + likes;
+    }
+
+    function toggleSub() {
+      subbed = !subbed;
+      var btn = document.getElementById("subBtn");
+      btn.innerText = subbed ? "Subscribed" : "Subscribe";
+      btn.style.backgroundColor = subbed ? "#e5e5e5" : "#0f0f0f";
+      btn.style.color = subbed ? "#0f0f0f" : "#ffffff";
+    }
+
+    function renderComments() {
+      var box = document.getElementById("commentsList");
+      document.getElementById("commentCount").innerText = comments.length + (comments.length === 1 ? " Comment" : " Comments");
+      box.innerHTML = "";
+      comments.forEach(function(c) {
+        var p = document.createElement("div");
+        p.style.cssText = "padding: 6px 0; border-bottom: 1px solid #f0f0f0;";
+        p.innerText = c;
+        box.appendChild(p);
+      });
+    }
+
+    function postComment() {
+      var inp = document.getElementById("commentInput");
+      if (!inp.value.trim()) return;
+      comments.unshift("@User: " + inp.value.trim());
+      localStorage.setItem("win10sim_yt_comments", JSON.stringify(comments));
+      inp.value = "";
+      renderComments();
+    }
+
+    renderVideoList("");
+    renderComments();
+  </script>
+</body>
+</html>
+
+
