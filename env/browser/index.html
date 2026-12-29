@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browser - Windows 10 Simulator</title>
+</head>
+<body style="margin: 0; font-family: sans-serif; background: #202020; height: 100vh; overflow: hidden;">
+
+  <div class="browserWindow" id="browserWindow" style="display: flex; flex-direction: column; width: 100vw; height: 100vh; background-color: #d6c89a; box-sizing: border-box; overflow: hidden;">
+    
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; padding: 6px 8px 0 8px; background: #e8dbb0;">
+      <div style="display: flex; align-items: center; gap: 3px; overflow-x: auto; flex: 1;">
+        <div id="browserTabsBar" style="display: flex; align-items: flex-end; gap: 3px;"></div>
+        <button onclick="addBrowserTab('new-tab')" title="New Tab" style="cursor: pointer; background: transparent; border: none; font-size: 16px; font-weight: bold; padding: 2px 7px; border-radius: 50%; margin-bottom: 3px;">+</button>
+      </div>
+      <div style="display: flex; gap: 8px; align-items: center; padding-bottom: 6px; font-size: 13px;">
+        <span onclick="exitBrowser()" title="Close" style="cursor: pointer; font-weight: bold; padding: 0 6px;">&#10005;</span>
+      </div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 6px; padding: 6px 10px; background: #ffffff;">
+      <button onclick="browserBack()" title="Back" style="cursor: pointer; background: transparent; border: none; font-size: 15px; padding: 2px 5px;">&larr;</button>
+      <button onclick="browserForward()" title="Forward" style="cursor: pointer; background: transparent; border: none; font-size: 15px; padding: 2px 5px;">&rarr;</button>
+      <button onclick="browserRefresh()" title="Reload" style="cursor: pointer; background: transparent; border: none; font-size: 15px; padding: 2px 5px;">&#8635;</button>
+      <button onclick="navigateBrowser('new-tab')" title="Home" style="cursor: pointer; background: transparent; border: none; font-size: 14px; padding: 2px 5px;">&#8962;</button>
+
+      <div style="flex: 1; display: flex; align-items: center; background: #f1f3f4; border-radius: 20px; padding: 4px 12px; gap: 8px;">
+        <span id="browserLockIcon" style="font-size: 12px; color: #5f6368;">&#128269;</span>
+        <input type="text" id="browserUrlInput" value="" onkeydown="if(event.key==='Enter') navigateBrowser(this.value)" placeholder="Search Google or type a URL" style="flex: 1; border: none; background: transparent; outline: none; font-size: 13px; font-family: sans-serif; color: #202124;">
+        <span onclick="bookmarkCurrentSite()" title="Bookmark this tab" style="cursor: pointer; font-size: 15px; color: #5f6368;">&#9734;</span>
+      </div>
+      <button onclick="zoomBrowser(-0.1)" title="Zoom Out" style="cursor: pointer; background: transparent; border: none; font-size: 13px;">-</button>
+      <span id="browserZoomLabel" style="font-size: 11px; color: #555; min-width: 32px; text-align: center;">100%</span>
+      <button onclick="zoomBrowser(0.1)" title="Zoom In" style="cursor: pointer; background: transparent; border: none; font-size: 13px;">+</button>
+      <button onclick="toggleBrowserInvert()" title="Dark Filter" style="cursor: pointer; background: transparent; border: none; font-size: 13px;">&#9790;</button>
+      <button onclick="toggleBrowserPanel('downloads')" title="Downloads" style="cursor: pointer; background: transparent; border: none; font-size: 14px;">&#8615;</button>
+      <button onclick="toggleBrowserPanel('history')" title="History" style="cursor: pointer; background: transparent; border: none; font-size: 13px;">&#128337;</button>
+      <button onclick="toggleBrowserPanel('devtools')" title="DevTools" style="cursor: pointer; background: transparent; border: none; font-size: 13px;">&#8942;</button>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 4px 12px 6px 12px; background: #ffffff; border-bottom: 1px solid #dadce0; font-size: 12px;">
+      <div id="browserBookmarksBar" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;"></div>
+      <span onclick="toggleBrowserPanel('history')" style="cursor: pointer; color: #5f6368; font-size: 11px; white-space: nowrap;">&#128193; All Bookmarks</span>
+    </div>
+
+    <div style="width: 100%; height: 2px; background: transparent; overflow: hidden;">
+      <div id="browserLoadBar" style="width: 0%; height: 100%; background: #1a73e8; transition: width 0.25s;"></div>
+    </div>
+
+    <div id="browserSidePanel" style="display: none; background: #f8f9fa; border-bottom: 1px solid #dadce0; padding: 8px 12px; max-height: 110px; overflow-y: auto; text-align: left; font-size: 12px; color: black;"></div>
+
+    <div style="flex: 1; width: 100%; background: white; overflow: hidden;">
+      <iframe id="browserIframe" style="width: 100%; height: 100%; border: none; transform-origin: 0 0; background: white;"></iframe>
+    </div>
+  </div>
+    <script>
+    var browserBasePath = "/env/browser/";
+    var validFakeSites = ["google.fake", "youtube.fake", "windows10sim.fake", "new-tab"];
+    var browserTabs = [{ title: "New Tab", history: ["new-tab"], index: 0 }];
+    var activeBrowserTab = 0;
+    var browserBookmarks = JSON.parse(localStorage.getItem("win10sim_bookmarks") || '["google.fake","youtube.fake","windows10sim.fake"]');
+    var globalBrowserHistory = JSON.parse(localStorage.getItem("win10sim_browser_history") || "[]");
+    var browserDownloads = JSON.parse(localStorage.getItem("win10sim_browser_downloads") || "[]");
+    var browserZoom = 1;
+    var browserDarkFilter = false;
+    var activeSidePanel = "";
+
+    function exitBrowser() {
+      if (window.parent && window.parent.exitBrowser) {
+        window.parent.exitBrowser();
+      } else {
+        document.getElementById("browserWindow").style.display = "none";
+      }
+    }
+
+    function renderBrowserTabs() {
+      var bar = document.getElementById("browserTabsBar");
+      bar.innerHTML = "";
+      browserTabs.forEach(function(tab, idx) {
+        var isActive = idx === activeBrowserTab;
+        var wrap = document.createElement("div");
+        wrap.style.cssText =
+          "display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; font-size: 12px; cursor: pointer; border-radius: 8px 8px 0 0; min-width: 95px; justify-content: space-between;" +
+          (isActive ? "background: #ffffff; color: #202124; font-weight: bold;" : "background: transparent; color: #444;");
+
+        var titleSpan = document.createElement("span");
+        titleSpan.innerText = tab.title;
+        titleSpan.onclick = function() { switchBrowserTab(idx); };
+        wrap.appendChild(titleSpan);
+
+        if (browserTabs.length > 1) {
+          var x = document.createElement("span");
+          x.innerText = "×";
+          x.style.cssText = "font-size: 14px; padding: 0 3px; border-radius: 50%;";
+          x.onclick = function(e) { e.stopPropagation(); closeBrowserTab(idx); };
+          wrap.appendChild(x);
+        }
+        bar.appendChild(wrap);
+      });
+    }
+
+    function switchBrowserTab(idx) {
+      activeBrowserTab = idx;
+      var tab = browserTabs[activeBrowserTab];
+      renderBrowserTabs();
+      loadFakeIframe(tab.history[tab.index]);
+    }
+
+    function addBrowserTab(url) {
+      var startUrl = url || "new-tab";
+      var label = startUrl === "new-tab" ? "New Tab" : startUrl.split(".")[0];
+      browserTabs.push({ title: label, history: [startUrl], index: 0 });
+      switchBrowserTab(browserTabs.length - 1);
+    }
+
+    function closeBrowserTab(idx) {
+      if (browserTabs.length <= 1) return;
+      browserTabs.splice(idx, 1);
+      if (activeBrowserTab >= browserTabs.length) activeBrowserTab = browserTabs.length - 1;
+      switchBrowserTab(activeBrowserTab);
+    }
+    function renderBookmarks() {
+      var bar = document.getElementById("browserBookmarksBar");
+      bar.innerHTML = "";
+      var icons = {
+        "google.fake": "🔍 Google.fake",
+        "youtube.fake": "▶ YouTube.fake",
+        "windows10sim.fake": "🪟 Win10Sim (aa1a952)"
+      };
+      browserBookmarks.forEach(function(site, idx) {
+        var b = document.createElement("span");
+        b.innerText = icons[site] || ("★ " + site);
+        b.style.cssText = "cursor: pointer; color: #3c4043; padding: 2px 6px; border-radius: 10px;";
+        b.onmouseover = function() { this.style.background = "#f1f3f4"; };
+        b.onmouseout = function() { this.style.background = "transparent"; };
+        b.onclick = function() { navigateBrowser(site); };
+        b.oncontextmenu = function(e) {
+          e.preventDefault();
+          if (!validFakeSites.includes(site)) {
+            browserBookmarks.splice(idx, 1);
+            localStorage.setItem("win10sim_bookmarks", JSON.stringify(browserBookmarks));
+            renderBookmarks();
+          }
+        };
+        bar.appendChild(b);
+      });
+    }
+
+    function bookmarkCurrentSite() {
+      var url = browserTabs[activeBrowserTab].history[browserTabs[activeBrowserTab].index];
+      if (url === "new-tab") return;
+      if (!browserBookmarks.includes(url)) {
+        browserBookmarks.push(url);
+        localStorage.setItem("win10sim_bookmarks", JSON.stringify(browserBookmarks));
+        renderBookmarks();
+      }
+    }
+    function navigateBrowser(rawUrl, skipHistory) {
+      var clean = rawUrl.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\/$/, "");
+      if (!clean) clean = "new-tab";
+
+      var tab = browserTabs[activeBrowserTab];
+      if (!skipHistory) {
+        tab.history = tab.history.slice(0, tab.index + 1);
+        tab.history.push(clean);
+        tab.index++;
+      }
+      tab.title = clean === "new-tab" ? "New Tab" : clean.split(".")[0];
+
+      if (clean !== "new-tab") {
+        globalBrowserHistory.unshift({ url: clean, time: new Date().toLocaleTimeString() });
+        if (globalBrowserHistory.length > 30) globalBrowserHistory.pop();
+        localStorage.setItem("win10sim_browser_history", JSON.stringify(globalBrowserHistory));
+      }
+
+      renderBrowserTabs();
+      loadFakeIframe(clean);
+      if (activeSidePanel === "history") renderSidePanel("history");
+    }
+
+    function browserBack() {
+      var tab = browserTabs[activeBrowserTab];
+      if (tab.index > 0) {
+        tab.index--;
+        navigateBrowser(tab.history[tab.index], true);
+      }
+    }
+
+    function browserForward() {
+      var tab = browserTabs[activeBrowserTab];
+      if (tab.index < tab.history.length - 1) {
+        tab.index++;
+        navigateBrowser(tab.history[tab.index], true);
+      }
+    }
+
+    function browserRefresh() {
+      var tab = browserTabs[activeBrowserTab];
+      loadFakeIframe(tab.history[tab.index]);
+    }
+    function zoomBrowser(delta) {
+      browserZoom = Math.min(1.5, Math.max(0.6, Math.round((browserZoom + delta) * 10) / 10));
+      var iframe = document.getElementById("browserIframe");
+      iframe.style.transform = "scale(" + browserZoom + ")";
+      iframe.style.width = (100 / browserZoom) + "%";
+      iframe.style.height = (100 / browserZoom) + "%";
+      document.getElementById("browserZoomLabel").innerText = Math.round(browserZoom * 100) + "%";
+    }
+
+    function toggleBrowserInvert() {
+      browserDarkFilter = !browserDarkFilter;
+      document.getElementById("browserIframe").style.filter = browserDarkFilter ? "invert(0.9) hue-rotate(180deg)" : "none";
+    }
+
+    function toggleBrowserPanel(panelName) {
+      var panel = document.getElementById("browserSidePanel");
+      if (activeSidePanel === panelName && panel.style.display === "block") {
+        panel.style.display = "none";
+        activeSidePanel = "";
+        return;
+      }
+      activeSidePanel = panelName;
+      panel.style.display = "block";
+      renderSidePanel(panelName);
+    }
+    function renderSidePanel(panelName) {
+      var panel = document.getElementById("browserSidePanel");
+      if (panelName === "history") {
+        var html = "<div style='display:flex;justify-content:space-between;'><strong>Browsing History</strong><button onclick='clearBrowserHistory()' style='cursor:pointer;'>Clear</button></div>";
+        if (globalBrowserHistory.length === 0) html += "<p>No history yet.</p>";
+        globalBrowserHistory.forEach(function(item) {
+          html += "<div><a href='#' onclick=\"navigateBrowser('" + item.url + "'); return false;\">" + item.url + "</a> (" + item.time + ")</div>";
+        });
+        panel.innerHTML = html;
+      } else if (panelName === "downloads") {
+        var dlHtml = "<div style='display:flex;justify-content:space-between;'><strong>Downloads</strong><button onclick='clearBrowserDownloads()' style='cursor:pointer;'>Clear</button></div>";
+        if (browserDownloads.length === 0) dlHtml += "<p>No downloads yet.</p>";
+        browserDownloads.forEach(function(d) {
+          dlHtml += "<div>&#128196; " + d.name + " (" + d.time + ")</div>";
+        });
+        panel.innerHTML = dlHtml;
+      } else if (panelName === "devtools") {
+        panel.innerHTML =
+          "<strong>DevTools Console</strong>" +
+          "<div id='fakeConsoleOutput' style='font-family:monospace;background:#222;color:#0f0;padding:4px;margin:4px 0;max-height:55px;overflow-y:auto;'>&gt; Connected to /env/browser/</div>" +
+          "<input type='text' placeholder='Run JS (e.g. navigateBrowser(\"youtube.fake\"))' onkeydown=\"if(event.key==='Enter'){ runFakeConsole(this.value); this.value=''; }\" style='width:100%;box-sizing:border-box;font-family:monospace;'>";
+      }
+    }
+
+    function runFakeConsole(cmd) {
+      var out = document.getElementById("fakeConsoleOutput");
+      try {
+        var res = eval(cmd);
+        out.innerHTML += "<div>&gt; " + cmd.replace(/</g, "&lt;") + " &rarr; " + String(res) + "</div>";
+      } catch (err) {
+        out.innerHTML += "<div style='color:#ff6b6b;'>Error: " + err.message + "</div>";
+      }
+    }
+    function clearBrowserHistory() {
+      globalBrowserHistory = [];
+      localStorage.removeItem("win10sim_browser_history");
+      renderSidePanel("history");
+    }
+
+    function clearBrowserDownloads() {
+      browserDownloads = [];
+      localStorage.removeItem("win10sim_browser_downloads");
+      renderSidePanel("downloads");
+    }
+
+    function loadFakeIframe(site) {
+      var iframe = document.getElementById("browserIframe");
+      var bar = document.getElementById("browserLoadBar");
+      var lock = document.getElementById("browserLockIcon");
+      document.getElementById("browserUrlInput").value = site === "new-tab" ? "" : site;
+
+      bar.style.width = "65%";
+      setTimeout(function() { bar.style.width = "100%"; }, 120);
+      setTimeout(function() { bar.style.width = "0%"; }, 400);
+
+      var safeSite = site.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      var errorHtml =
+        "<!DOCTYPE html><html><body style='font-family: sans-serif; text-align: center; margin-top: 60px; color: #202124;'>" +
+          "<h2>Unable to connect to " + safeSite + "</h2>" +
+        "</body></html>";
+
+      if (!validFakeSites.includes(site)) {
+        lock.innerHTML = "&#9888;";
+        iframe.srcdoc = errorHtml;
+        return;
+      }
+
+      fetch(browserBasePath + site, { method: "HEAD" })
+        .then(function(res) {
+          if (res.ok) {
+            lock.innerHTML = site === "new-tab" ? "&#128269;" : "&#128274;";
+            iframe.removeAttribute("srcdoc");
+            iframe.src = browserBasePath + site;
+          } else {
+            lock.innerHTML = "&#9888;";
+            iframe.srcdoc = errorHtml;
+          }
+        })
+        .catch(function() {
+          lock.innerHTML = "&#9888;";
+          iframe.srcdoc = errorHtml;
+        });
+    }
+    renderBrowserTabs();
+    renderBookmarks();
+    loadFakeIframe("new-tab");
+  </script>
+</body>
+</html>
