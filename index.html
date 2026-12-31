@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html lang="en"
 data-win10-pub="Askedland"
-data-current-version="3.1.2"
+data-current-version="4.0.0"
 data-og-pub="Askedland"
 data-html-ver="HTML5">
 <!--These scripts which are sourced at assets/javascript may not be finished -->
@@ -25,16 +25,16 @@ data-html-ver="HTML5">
 |||||||||||||||||||||||||||||||
 |||||||||||||||||||||||||||||||
 |||||||||||||||||||||||||||||||
-|||Updated on 01.11 18:50:10|||
+|||Updated on 01.01 00:19:12|||
 |||||||||||||||||||||||||||||||
 |||||||||||||||||||||||||||||||
-||||||||Version: 3.1.2|||||||||
+||||||||Version: 4.0.0|||||||||
 |||||||||||||||||||||||||||||||
 |||||||||||||||||||||||||||||||
 |||||||Version Codename||||||||
 |||||||||||||||||||||||||||||||
 |||||||||||||||||||||||||||||||
-|||CodeName: GoodThanGreater|||
+|||CodeName: NewYearsHorizon|||
 |||||||||||||||||||||||||||||||
 |||||||||||||||||||||||||||||||
 |||||||||||License|||||||||||||
@@ -56,35 +56,100 @@ data-html-ver="HTML5">
   <div class="noscript" id="no-js" style="display: block; color: white;">
     <h2>Windows 10 Simulator requires Javascript to run properly. Please enable Javascript</h2>
   </div>
-  <div class="loading" id="loadingscreen" style="display: block; background-color: black; height: 100%  width: 100vw; height: 100vh;">
-    <h1 style="color: white; text-align: center; margin: 277px">Loading Windows...</h1>
+  <div id="settingsDeleteWarning" style="display: none; border: 2px solid #000000; border-radius: 5px; background-color: gray; text-align: center; width: 360px; height: 185px; padding: 16px 20px; box-sizing: border-box; font-family: sans-serif; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 99999; color: black;">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 2px solid black; padding-bottom: 6px;">
+    <span style="font-weight: bold; font-size: 14px; color: red;">Caution: System Shortcut</span>
+    <h4 onclick="cancelDeleteSettingsIcon()" style="margin: 0; cursor: pointer; font-size: 15px;">X</h4>
   </div>
-  <div class="shutdownclass" id="shutdownId" style="display: none; background-color: blue; height: 100%  width: 100vw; height: 100vh;">
-    <h1 style="color: white; text-align: center; margin: 277px">Shutting down please wait...</h1>
+  <p style="font-size: 12px; font-weight: bold; margin: 0 0 16px 0; line-height: 1.4;">
+    Are you sure you want to delete the Settings shortcut? You will need to enter the Start Menu to open Settings and restore it.
+  </p>
+  <div style="display: flex; justify-content: center; gap: 10px;">
+    <button onclick="confirmDeleteSettingsIcon()" style="background-color: red; color: white; border-radius: 15px; border: 3px solid red; cursor: pointer; font-size: 11px; font-weight: bold; padding: 3px 14px;">Delete Anyway</button>
+    <button onclick="cancelDeleteSettingsIcon()" style="background-color: white; color: black; border-radius: 15px; border: 3px solid white; cursor: pointer; font-size: 11px; font-weight: bold; padding: 3px 14px;">Cancel</button>
   </div>
+</div>
+
+<div class="loading" id="loadingscreen" style="display: block; background-color: black; width: 100vw; height: 100vh; position: fixed; top: 0; left: 0; z-index: 99999; font-family: sans-serif; text-align: center;">
+  <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; width: 280px;">
+    <h1 id="bootStatusText" style="color: white; font-size: 24px; font-weight: normal; margin: 0 0 14px 0;">Loading Windows...</h1>
+    <div style="width: 100%; height: 6px; border: 1px solid white; border-radius: 15px; overflow: hidden; margin-bottom: 10px;">
+      <div id="bootProgressBar" style="width: 0%; height: 100%; background-color: white; transition: width 0.25s;"></div>
+    </div>
+    <div id="bootSubStatus" style="font-size: 11px; color: #aaa;">Starting Windows 10 Simulator v4.0.0...</div>
+  </div>
+</div>
+
+
+  <div class="shutdownclass" id="shutdownId" style="display: none; background-color: #005a9e; width: 100vw; height: 100vh; position: fixed; top: 0; left: 0; z-index: 99999; font-family: sans-serif; text-align: center;">
+    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white;">
+        <h1 id="powerStatusText" style="margin: 0; font-size: 26px; font-weight: normal;">Shutting down...</h1>
+        <p id="powerSubText" style="margin: 8px 0 0 0; font-size: 13px; color: #dcdcdc;">Please do not turn off your computer.</p>
+    </div>
+</div>
+
+<div class="osshutdown" id="systemhasshutDown" style="display: none; background-color: black; width: 100vw; height: 100vh; position: fixed; top: 0; left: 0; z-index: 99999; font-family: sans-serif; text-align: center;">
+    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white;">
+        <h2 style="margin: 0 0 8px 0; font-size: 20px; font-weight: normal;">It is now safe to turn off your computer.</h2>
+        <p style="margin: 0 0 18px 0; font-size: 12px; color: #999;">Windows 10 Simulator is powered off.</p>
+        <button onclick="turnOn()" style="background-color: white; color: black; border-radius: 15px; border: 3px solid white; cursor: pointer; font-weight: bold; font-size: 12px; padding: 4px 18px;">Turn On</button>
+    </div>
+</div>
+
   <div class="osshutdown" id="systemhasshutDown" style="text-align: center; justify-items: center; display: none;">
     <h2 style="text-align: center;">The system has been shutdown</h2>
     <button onclick="turnOn()">Turn On</button>
   </div>
-  <div class="goingtohibernate" id="hibernatehi" style="display: none; background-color: blue; height: 100%  width: 100vw; height: 100vh;">
-    <h1 style="color: white; text-align: center; margin: 277px">Going into hibernation please wait...</h1>
+ <div class="goingtohibernate" id="hibernatehi" style="display: none; background-color: #005a9e; width: 100vw; height: 100vh; position: fixed; top: 0; left: 0; z-index: 99999; font-family: sans-serif; text-align: center;">
+  <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white;">
+    <h1 id="hibStatusText" style="margin: 0; font-size: 26px; font-weight: normal;">Hibernating...</h1>
+    <p id="hibSubText" style="margin: 8px 0 0 0; font-size: 13px; color: #dcdcdc;">Saving your open windows and desktop session...</p>
   </div>
-  <div class="oshibernation" id="hibernationmode" style="text-align: center; justify-items: center; display: none;">
-    <h2>System has been set in Hibernation mode</h2>
-    <button onclick="nohibernation()">Turn on</button>
+</div>
+
+<div class="oshibernation" id="hibernationmode" style="display: none; background-color: black; width: 100vw; height: 100vh; position: fixed; top: 0; left: 0; z-index: 99999; font-family: sans-serif; text-align: center;">
+  <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white;">
+    <h2 style="margin: 0 0 8px 0; font-size: 20px; font-weight: normal;">System is in Hibernation Mode</h2>
+    <p style="margin: 0 0 18px 0; font-size: 12px; color: #999;">Your open windows are saved in memory. Click below to resume.</p>
+    <button onclick="nohibernation()" style="background-color: white; color: black; border-radius: 15px; border: 3px solid white; cursor: pointer; font-weight: bold; font-size: 12px; padding: 4px 18px;">Wake Up</button>
+  </div>
+</div>
+
+
+  <div class="loginscreen" style="background-color: #ADD8E6; width: 100vw; height: 100vh; display: none; text-align: center; font-family: sans-serif; overflow: hidden;" id="logindiv">
+  <h3 id="loginClockTime" style="text-align: left; margin: 0; padding: 20px 0 0 25px; color: black;">12:00</h3>
+  <h5 id="loginClockDate" style="text-align: left; margin: 2px 0 0 0; padding-left: 25px; color: black;">Thursday, Dec 31</h5>
+
+  <h2 id="loginUserTitle" style="text-align: center; margin-top: 190px; color: black;">User</h2>
+  <div class="logonbutton" style="display: flex; justify-content: center;">
+    <button onclick="login()" style="background: #D3D3D3; color: black; border: 2px solid black; padding: 10px 18px; cursor: pointer;">Log In</button>
   </div>
 
-  <div class="loginscreen" style="background-color: #ADD8E6; width: 100vw; height: 100vh; display: none;" id="logindiv">
-    <!--add the name "User"-->
-    <h2 style="text-align: center;  margin-top: 277px">User</h2>
-    <!--adding a button-->
-    <div class="logonbutton" style="display: flex; justify-content: center;">
-    <button onclick="login()" style="background: #D3D3D3; color: black; border: white; align-items: center; display: block; margin: 15 auto 0 auto; padding: 10px 16px;">Log In</button>
+  <div style="position: fixed; bottom: 20px; left: 20px;">
+    <button onclick="switchLoginAccount()" style="background: #D3D3D3; color: black; border: 2px solid black; padding: 5px 12px; cursor: pointer;">Switch User</button>
+  </div>
+
+  <div style="position: fixed; bottom: 20px; right: 20px;">
+    <button onclick="restartSim()" style="background: #D3D3D3; color: black; border: 2px solid black; padding: 5px 12px; cursor: pointer;">Restart</button>
+    <button onclick="shutDown()" style="background: #D3D3D3; color: black; border: 2px solid black; padding: 5px 12px; cursor: pointer;">Shut Down</button>
+  </div>
+</div>
+
     </div>
   </div>
   <div class="addedfeatures" id="newfeatures" style="display: none; border: 2px solid #000000; border-radius: 5px; background-color: gray; text-align: center; width: 400px; height: 300px; padding: 20px; box-sizing: border-box; font-family: sans-serif; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1000; height: 300px;  overflow-y: auto; overflow-x: hidden;">
     <button onclick="closefeaturesandfixes()" style="background-color: gray; border: none; margin-left: 320px;">X</button>
     <h1>Features, Fixes and Updates</h1>
+    <h2>31st Dec. 2026 - 1st Jan. 2027</h2>
+    <h3><strong>New Web Application made with C++</strong></h3>
+    <h3>Added Windows 10 taskbar underglow indicators for open and minimized apps</h3>
+    <h3>Added Minimize and Maximize window controls to all apps</h3>
+    <h3>New Boot, Login and Power screens</h3>
+    <h3>Full Windows 10 Taskbar and Action Center</h3>
+    <h3>Upgraded Start Menu and Power Menu</h3>
+    <h3>Expanded Settings App</h3>
+    <h3>Working Trash Bin and Drag-To-Trash feature</h3>
+    <h3>Window Management and Bug Fixes</h3>
     <h2>28th Dec. 2026</h2>
     <h3><code><strong>THIS IS A FIX NOT A UPDATE</strong></code></h3>
     <h3>Codename since <code>3.1.2</code> is <code>GoodThanGreater</code> because when i was updating to 3.0.0 I forgot about the codename. <strong>Oops...</strong></h3>
@@ -117,56 +182,521 @@ data-html-ver="HTML5">
       <h5 style="margin: 0; cursor: pointer;" ondblclick="showTrash()">Trash Bin</h5>
     </div>
     <div class="settings" id="settingsdiv" style="position: absolute; top: 110px; left: 33px; text-align: center; display: inline-block;">
-  <img src="/assets/images/settings.png" ondblclick="showSettings()"style="width: 43px; height: 43px; display: block; margin: 0 auto; cursor: pointer;">
-  <h5 style="margin: 0; cursor: pointer;" ondblclick="showSettings()">Settings</h5>
+      <img src="/assets/images/settings.png" ondblclick="showSettings()" style="width: 43px; height: 43px; display: block; margin: 0 auto; cursor: pointer;">
+      <h5 style="margin: 0; cursor: pointer;" ondblclick="showSettings()">Settings</h5>
     </div>
     <div class="notepad" id="notepaddiv" style="position: absolute; top: 199px; left: 33px; text-align: center; display: inline-block;">
       <img src="/assets/images/notepad.png" ondblclick="showNotepad()" style="width: 43px; height: 43px; display: block; margin: 0 auto; cursor: pointer;">
       <h5 style="margin: 0; cursor: pointer;" ondblclick="showNotepad()">Notepad</h5>
     </div>
-       <div class="downloadButton" id="downloadButtondiv" style="position: absolute; top: 290px; left: 0px; text-align: center; display: inline-block;">
+    <div class="browsericon" id="browserdiv" style="position: absolute; top: 290px; left: 33px; text-align: center; display: inline-block;">
+      <img src="/assets/images/browser.png" ondblclick="showBrowser()" style="width: 43px; height: 43px; display: block; margin: 0 auto; cursor: pointer;">
+      <h5 style="margin: 0; cursor: pointer;" ondblclick="showBrowser()">Browser</h5>
+    </div>
+    <div class="downloadButton" id="downloadButtondiv" style="position: absolute; top: 380px; left: 0px; text-align: center; display: inline-block;">
       <img src="/assets/images/downloadbutton.png" ondblclick="startDownload()" style="width: 43px; height: 43px; display: block; margin: 0 auto; cursor: pointer;">
       <h5 style="margin: 0; cursor: pointer;" ondblclick="startDownload()">Download Web App</h5>
     </div>
-    <div class="sttngs" id="settingsid" style="display: none; border: 2px solid #000000; border-radius: 5px; background-color: gray; text-align: center; width: 400px; height: 300px; padding: 20px; box-sizing: border-box; font-family: sans-serif; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1000;">
-      <h4 id="settingsexit" style="text-align: right; cursor: pointer;" onclick="exitSettings()">X</h4>
-      <button style="background-color: red; height: 52px; width: 82px; cursor: pointer;" onclick="backgroundRed()">   </button>
-      <button style="background-color: orange; height: 52px; width: 82px; cursor: pointer" onclick="backgroundOrange()">   </button>
-      <button style="background-color: yellow; height: 52px; width: 82px; cursor: pointer" onclick="backgroundYellow()"></button>
-      <button style="background-color: green; height: 52px; width: 82px; cursor: pointer;" onclick="backgroundGreen()"></button>
-      <button style="background-color: black; color: white; border-radius: 15px; border: 3px solid black; cursor: not-allowed;" >Dark Mode</button>
-      <button style="background-color: white; color: black; border-radius: 15px; border: 3px solid white; cursor: not-allowed;">Light Mode</button>
-      <h6 id="resetBack" style="color: black; text-align: left; cursor: pointer; display: none;" onclick="resetbacktoFactory()">Reset Back to factory</h6>
-      <h6 id="resetComplete" style="display: none; text-align: left;">Reset Complete</h6>
-  <div style="position: absolute; top: 40px; left: 30px; font-weight: bold; font-size: 16px;">User</div>
-  <div style="position: absolute; top: 40px; left: 50%; transform: translateX(-50%); font-weight: bold; font-size: 16px; white-space: nowrap;">user@example.com
-  </div>
+
+    </div>
+<div class="sttngs" id="settingsid" style="display: none; border: 2px solid #000000; border-radius: 5px; background-color: gray; text-align: center; width: 400px; height: 300px; padding: 10px 12px; box-sizing: border-box; font-family: sans-serif; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1000; overflow: hidden;">
+    <div id="settingsidHeader" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; cursor: move;">
+        <div style="display: flex; align-items: center; gap: 5px;">
+            <span id="settingsTitle" style="color: black; font-weight: bold; font-size: 14px;">Settings</span>
+            <span id="netBadge" style="background-color: white; color: black; border-radius: 15px; border: 2px solid white; font-size: 8px; padding: 0 5px; font-weight: bold;">Wi-Fi: On</span>
+            <span id="batBadge" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; font-size: 8px; padding: 0 5px; font-weight: bold;">100%</span>
+        </div>
+        <h4 id="settingsexit" style="margin: 0; color: black; cursor: pointer; font-size: 15px; font-weight: bold;" onclick="exitSettings()">X</h4>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; padding: 2px 8px; background: #707070; border: 1px solid black; border-radius: 15px; font-weight: bold; font-size: 11px; color: black;">
+        <div style="display: flex; align-items: center; gap: 5px;">
+            <span id="profileAvatar" onclick="changeAvatar()" title="Click to change avatar" style="cursor: pointer; background: white; border: 1px solid black; border-radius: 50%; width: 17px; height: 17px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px;">👤</span>
+            <span id="profileName" ondblclick="editProfile()" title="Double-click to edit" style="cursor: pointer;">User</span>
+        </div>
+        <span id="profileEmail" ondblclick="editProfile()" title="Double-click to edit" style="cursor: pointer;">user@example.com</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; margin-bottom: 6px;">
+        <button onclick="switchSettingsTab('colors')" id="sTabColors" style="background-color: white; color: black; border-radius: 15px; border: 2px solid white; cursor: pointer; font-size: 8px; font-weight: bold; padding: 1px 0;">Wallpaper</button>
+        <button onclick="switchSettingsTab('theme')" id="sTabTheme" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 8px; font-weight: bold; padding: 1px 0;">Display</button>
+        <button onclick="switchSettingsTab('desktop')" id="sTabDesktop" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 8px; font-weight: bold; padding: 1px 0;">Desktop</button>
+        <button onclick="switchSettingsTab('sound')" id="sTabSound" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 8px; font-weight: bold; padding: 1px 0;">Sound</button>
+        <button onclick="switchSettingsTab('network')" id="sTabNetwork" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 8px; font-weight: bold; padding: 1px 0;">Network</button>
+        <button onclick="switchSettingsTab('security')" id="sTabSecurity" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 8px; font-weight: bold; padding: 1px 0;">Security</button>
+        <button onclick="switchSettingsTab('privacy')" id="sTabPrivacy" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 8px; font-weight: bold; padding: 1px 0;">Privacy</button>
+        <button onclick="switchSettingsTab('lang')" id="sTabLang" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 8px; font-weight: bold; padding: 1px 0;">Region</button>
+        <button onclick="switchSettingsTab('apps')" id="sTabApps" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 8px; font-weight: bold; padding: 1px 0;">Apps</button>
+        <button onclick="switchSettingsTab('system')" id="sTabSystem" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 8px; font-weight: bold; padding: 1px 0;">System</button>
+    </div>
+    <div id="sPanelColors" style="display: block;">
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 5px;">
+            <button style="background-color: red; height: 26px; border: 2px solid black; border-radius: 4px; cursor: pointer;" onclick="backgroundRed()"></button>
+            <button style="background-color: orange; height: 26px; border: 2px solid black; border-radius: 4px; cursor: pointer;" onclick="backgroundOrange()"></button>
+            <button style="background-color: yellow; height: 26px; border: 2px solid black; border-radius: 4px; cursor: pointer;" onclick="backgroundYellow()"></button>
+            <button style="background-color: green; height: 26px; border: 2px solid black; border-radius: 4px; cursor: pointer;" onclick="backgroundGreen()"></button>
+            <button style="background-color: #ADD8E6; height: 26px; border: 2px solid black; border-radius: 4px; cursor: pointer;" onclick="setCustomBg('#ADD8E6')"></button>
+            <button style="background-color: #2980b9; height: 26px; border: 2px solid black; border-radius: 4px; cursor: pointer;" onclick="setCustomBg('#2980b9')"></button>
+            <button style="background-color: #8e44ad; height: 26px; border: 2px solid black; border-radius: 4px; cursor: pointer;" onclick="setCustomBg('#8e44ad')"></button>
+            <label style="background-color: white; height: 26px; border: 2px solid black; border-radius: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: bold; color: black;">Custom<input type="color" onchange="setCustomBg(this.value)" style="display: none;"></label>
+        </div>
+        <div style="display: flex; gap: 3px; justify-content: center; flex-wrap: wrap; margin-bottom: 3px;">
+            <button onclick="setBgImage()" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 6px;">Image</button>
+            <button onclick="setGradientBg()" style="background-color: white; color: black; border-radius: 15px; border: 2px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 6px;">Gradient</button>
+            <button onclick="setPatternBg()" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 6px;">Grid</button>
+            <button onclick="setMatrixBg()" style="background-color: white; color: black; border-radius: 15px; border: 2px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 6px;">Matrix</button>
+            <button onclick="toggleRainbowBg()" id="rainbowBtn" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 6px;">Rainbow</button>
+            <button onclick="setRandomBg()" style="background-color: white; color: black; border-radius: 15px; border: 2px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 6px;">Random</button>
+        </div>
+        <h6 id="resetBack" style="color: black; text-align: left; cursor: pointer; display: none; margin: 2px 0 0 0; font-size: 10px; text-decoration: underline;" onclick="resetbacktoFactory()">Reset Back to factory</h6>
+        <h6 id="resetComplete" style="display: none; text-align: left; margin: 2px 0 0 0; font-size: 10px; color: black;">Reset Complete</h6>
+    </div>
+
+    <div id="sPanelTheme" style="display: none; flex-direction: column; align-items: center; gap: 4px;">
+        <div style="display: flex; gap: 3px; flex-wrap: wrap; justify-content: center;">
+            <button onclick="enableDarkMode()" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 7px;">Dark Mode</button>
+            <button onclick="enableLightMode()" style="background-color: white; color: black; border-radius: 15px; border: 2px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 7px;">Light Mode</button>
+            <button onclick="toggleNightLight()" id="nightLightBtn" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 7px;">Night: Off</button>
+            <button onclick="toggleGrayscale()" id="grayBtn" style="background-color: white; color: black; border-radius: 15px; border: 2px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 7px;">Gray: Off</button>
+        </div>
+        <div style="display: flex; align-items: center; gap: 5px; font-size: 10px; font-weight: bold; color: black;">
+            <span>Brightness:</span>
+            <input id="brightSlider" type="range" min="40" max="115" value="100" oninput="setBrightness(this.value)" style="width: 110px; cursor: pointer;">
+            <span id="brightVal">100%</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 5px; font-size: 10px; font-weight: bold; color: black;">
+            <span>Zoom:</span>
+            <input id="zoomSlider" type="range" min="80" max="125" value="100" oninput="setZoom(this.value)" style="width: 110px; cursor: pointer;">
+            <span id="zoomVal">100%</span>
+        </div>
+        <div style="display: flex; gap: 3px; flex-wrap: wrap; justify-content: center;">
+            <button onclick="setWindowColor('gray')" style="background-color: white; color: black; border-radius: 15px; border: 2px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 0 5px;">Gray Win</button>
+            <button onclick="setWindowColor('#2b2b2b')" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 9px; font-weight: bold; padding: 0 5px;">Dark Win</button>
+            <button onclick="setWindowColor('#4c6ef5')" style="background-color: white; color: black; border-radius: 15px; border: 2px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 0 5px;">Blue Win</button>
+            <button onclick="toggleFontSystem()" id="sysFontBtn" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 9px; font-weight: bold; padding: 0 5px;">Font: Sans</button>
+            <button onclick="toggleRoundCorners()" id="roundBtn" style="background-color: white; color: black; border-radius: 15px; border: 2px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 0 5px;">Corners: Sharp</button>
+            <button onclick="toggleHighContrast()" id="hcBtn" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 9px; font-weight: bold; padding: 0 5px;">Contrast: Off</button>
+            <button onclick="toggleInvertColors()" id="invBtn" style="background-color: white; color: black; border-radius: 15px; border: 2px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 0 5px;">Invert: Off</button>
+            <button onclick="toggleWinShadows()" id="shdBtn" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 9px; font-weight: bold; padding: 0 5px;">Shadows: On</button>
+        </div>
+    </div>
+    <div id="sPanelDesktop" style="display: none; flex-direction: column; align-items: center; gap: 4px;">
+        <div style="display: flex; gap: 3px; flex-wrap: wrap; justify-content: center;">
+            <button onclick="toggleTaskbarPos()" id="tbPosBtn" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 6px;">Taskbar: Bottom</button>
+            <button onclick="toggleTaskbarColor()" id="tbColorBtn" style="background-color: white; color: black; border-radius: 15px; border: 2px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 6px;">Bar: Dark</button>
+            <button onclick="toggleStartMenuTheme()" id="smThemeBtn" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 6px;">Menu: Dark</button>
+            <button onclick="toggleTaskbarClock()" id="tbClockBtn" style="background-color: white; color: black; border-radius: 15px; border: 2px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 6px;">Clock: On</button>
+            <button onclick="toggleClockSeconds()" id="tbSecBtn" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 6px;">Seconds: Off</button>
+            <button onclick="toggle24Hour()" id="hr24Btn" style="background-color: white; color: black; border-radius: 15px; border: 2px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 6px;">24h: Off</button>
+            <button onclick="toggleTaskbarDate()" id="tbDateBtn" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 6px;">Date: Off</button>
+            <button onclick="toggleIconSize()" id="iconSizeBtn" style="background-color: white; color: black; border-radius: 15px; border: 2px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 6px;">Icons: Normal</button>
+            <button onclick="toggleIconLabels()" id="iconLblBtn" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 6px;">Labels: On</button>
+            <button onclick="toggleDesktopIcons()" id="hideIconsBtn" style="background-color: white; color: black; border-radius: 15px; border: 2px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 6px;">Hide Icons</button>
+            <button onclick="toggleCursorStyle()" id="cursorBtn" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 6px;">Cursor: Default</button>
+            <button onclick="resetIconPositions()" style="background-color: white; color: black; border-radius: 15px; border: 2px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 6px;">Align Icons</button>
+            <button onclick="restoreAllDesktopShortcuts()" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 6px;">Restore All Shortcuts</button>   
+        </div>
+    </div>
+
+    <div id="sPanelSound" style="display: none; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; color: black;">
+        <div style="display: flex; align-items: center; gap: 5px; font-weight: bold;">
+            <span>Volume:</span>
+            <input id="volSlider" type="range" min="0" max="100" value="50" oninput="setVolume(this.value)" style="width: 110px; cursor: pointer;">
+            <span id="volVal">50%</span>
+            <button onclick="toggleSystemSounds()" id="sndToggleBtn" style="background-color: white; color: black; border-radius: 15px; border: 2px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 0 7px;">Unmuted</button>
+        </div>
+        <div style="display: flex; gap: 4px; flex-wrap: wrap; justify-content: center;">
+            <button onclick="playBeep(520, 0.12)" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 8px;">Chime</button>
+            <button onclick="playStartupSound()" style="background-color: white; color: black; border-radius: 15px; border: 2px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 8px;">Startup</button>
+            <button onclick="playBeep(200, 0.25)" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 8px;">Error</button>
+            <button onclick="playBeep(880, 0.08)" style="background-color: white; color: black; border-radius: 15px; border: 2px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 8px;">Notify</button>
+            <button onclick="toggleClickSfx()" id="sfxBtn" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 8px;">Click SFX: Off</button>
+        </div>
+    </div>
+
+    <div id="sPanelNetwork" style="display: none; flex-direction: column; align-items: center; gap: 6px; font-size: 10px; color: black;">
+        <div style="font-weight: bold;" id="netStatusText">Connected: Windows10Sim_WiFi • IP: 192.168.1.10</div>
+        <div style="display: flex; gap: 4px; flex-wrap: wrap; justify-content: center;">
+            <button onclick="toggleWifi()" id="wifiBtn" style="background-color: white; color: black; border-radius: 15px; border: 2px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 8px;">Wi-Fi: On</button>
+            <button onclick="toggleAirplane()" id="airBtn" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 8px;">Airplane: Off</button>
+            <button onclick="toggleBluetooth()" id="btBtn" style="background-color: white; color: black; border-radius: 15px; border: 2px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 8px;">Bluetooth: On</button>
+            <button onclick="toggleHotspot()" id="hsBtn" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 8px;">Hotspot: Off</button>
+            <button onclick="runSpeedTest()" style="background-color: white; color: black; border-radius: 15px; border: 2px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 8px;">Speed Test</button>
+        </div>
+    </div>
+    <div id="sPanelSecurity" style="display: none; flex-direction: column; align-items: center; gap: 5px; font-size: 10px; color: black;">
+        <div style="font-weight: bold;" id="loginPassStatus">Login Password: Not Set • Firewall: On</div>
+        <div style="display: flex; gap: 4px; flex-wrap: wrap; justify-content: center;">
+            <button onclick="setLoginPassword()" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 7px;">Password</button>
+            <button onclick="toggleAutoLogin()" id="autoLoginBtn" style="background-color: white; color: black; border-radius: 15px; border: 2px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 7px;">Auto-Login: Off</button>
+            <button onclick="toggleFirewall()" id="fwBtn" style="background-color: white; color: black; border-radius: 15px; border: 2px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 7px;">Firewall: On</button>
+            <button onclick="toggleScreenSaver()" id="ssBtn" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 7px;">Screensaver: Off</button>
+            <button onclick="editProfile()" style="background-color: white; color: black; border-radius: 15px; border: 2px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 7px;">Edit Profile</button>
+            <button onclick="lockNow()" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 7px;">Lock Now</button>
+        </div>
+    </div>
+
+    <div id="sPanelPrivacy" style="display: none; flex-direction: column; align-items: center; gap: 5px; font-size: 10px; color: black;">
+        <div style="font-weight: bold;">Permissions & Telemetry Controls</div>
+        <div style="display: flex; gap: 4px; flex-wrap: wrap; justify-content: center;">
+            <button onclick="togglePerm('locBtn', 'Location')" id="locBtn" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 7px;">Location: Off</button>
+            <button onclick="togglePerm('camBtn', 'Camera')" id="camBtn" style="background-color: white; color: black; border-radius: 15px; border: 2px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 7px;">Camera: On</button>
+            <button onclick="togglePerm('micBtn', 'Mic')" id="micBtn" style="background-color: white; color: black; border-radius: 15px; border: 2px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 7px;">Mic: On</button>
+            <button onclick="togglePerm('diagBtn', 'Telemetry')" id="diagBtn" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 7px;">Telemetry: Off</button>
+            <button onclick="toggleStealthMode()" id="stealthBtn" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 7px;">Stealth: Off</button>
+        </div>
+    </div>
+
+    <div id="sPanelLang" style="display: none; flex-direction: column; align-items: center; gap: 5px; font-size: 10px; color: black;">
+        <div style="font-weight: bold;" id="regionInfo">Region: United States • Language: English</div>
+        <div style="display: flex; gap: 4px; flex-wrap: wrap; justify-content: center;">
+            <button onclick="setSimLang('en')" style="background-color: white; color: black; border-radius: 15px; border: 2px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 8px;">English</button>
+            <button onclick="setSimLang('es')" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 8px;">Español</button>
+            <button onclick="setSimLang('fr')" style="background-color: white; color: black; border-radius: 15px; border: 2px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 8px;">Français</button>
+            <button onclick="setSimLang('de')" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 8px;">Deutsch</button>
+            <button onclick="cycleRegion()" style="background-color: white; color: black; border-radius: 15px; border: 2px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 8px;">Switch Region</button>
+        </div>
+    </div>
+
+    <div id="sPanelApps" style="display: none; flex-direction: column; align-items: center; gap: 5px; font-size: 10px; color: black;">
+        <div style="font-weight: bold;">Installed Apps & Quick Launch</div>
+        <div style="display: flex; gap: 4px; flex-wrap: wrap; justify-content: center;">
+            <button onclick="exitSettings();showNotepad()" style="background-color: white; color: black; border-radius: 15px; border: 2px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 8px;">Open Notepad</button>
+            <button onclick="exitSettings();if(typeof showBrowser==='function')showBrowser()" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 8px;">Open Browser</button>
+            <button onclick="exitSettings();showTrash()" style="background-color: white; color: black; border-radius: 15px; border: 2px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 8px;">Open Trash</button>
+            <button onclick="toggleWebAppIcon()" id="dlIconBtn" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 8px;">WebApp Icon: On</button>
+            <button onclick="clearAppCache()" style="background-color: red; color: white; border-radius: 15px; border: 2px solid red; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 8px;">Clear App Data</button>
+        </div>
+    </div>
+
+    <div id="sPanelSystem" style="display: none; flex-direction: column; align-items: center; gap: 5px; font-size: 10px; color: black;">
+        <div style="font-weight: bold;">Windows 10 Simulator • v4.0.0 (NewYearsHorizon)</div>
+        <div id="sysStorageInfo">Storage: 0 KB • Uptime: 0s</div>
+        <div style="display: flex; gap: 3px; flex-wrap: wrap; justify-content: center;">
+            <button onclick="toggleFastBoot()" id="fastBootBtn" style="background-color: white; color: black; border-radius: 15px; border: 2px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 6px;">Fast Boot: Off</button>
+            <button onclick="toggleBatterySaver()" id="batBtn" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 6px;">Power: Balanced</button>
+            <button onclick="showChangelog()" style="background-color: white; color: black; border-radius: 15px; border: 2px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 6px;">Updates</button>
+            <button onclick="exportSystemSettings()" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 6px;">Backup</button>
+            <button onclick="document.getElementById('osRestoreInput').click()" style="background-color: white; color: black; border-radius: 15px; border: 2px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 6px;">Restore</button>
+            <button onclick="resetbacktoFactory()" style="background-color: red; color: white; border-radius: 15px; border: 2px solid red; cursor: pointer; font-size: 9px; font-weight: bold; padding: 1px 6px;">Factory Reset</button>
+        </div>
+        <input type="file" id="osRestoreInput" accept=".json" style="display: none;" onchange="importSystemSettings(event)">
+    </div>
+</div>
+
     </div>
   </div>
-  <div class="trash" id="trashdiv" style="display: none; border: 2px solid #000000; border-radius: 5px; background-color: gray; text-align: center; width: 400px; height: 300px; padding: 20px; box-sizing: border-box; font-family: sans-serif; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1000;">
-    <h4 id="trashexit" onclick="exitTrash()" style="text-align: right; cursor: pointer;">X</h4>
-    <h5>Trash bin is empty</h5>
+<div class="trash" id="trashdiv" style="display: none; border: 2px solid #000000; border-radius: 5px; background-color: gray; text-align: center; width: 420px; height: 310px; padding: 14px 16px; box-sizing: border-box; font-family: sans-serif; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1000;">
+  <div id="trashdivHeader" style="display: flex; justify-content: space-between; align-items: center; cursor: move; margin-bottom: 8px;">
+    <span id="trashTitle" style="font-weight: bold; font-size: 15px; color: black;">Trash Bin (0)</span>
+    <div style="display: flex; gap: 4px; align-items: center;">
+      <button onclick="addCustomTrash()" style="background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 10px; font-weight: bold; padding: 1px 8px;">+ Add Trash</button>
+      <button onclick="restoreAllTrash()" style="background-color: white; color: black; border-radius: 15px; border: 2px solid white; cursor: pointer; font-size: 10px; font-weight: bold; padding: 1px 8px;">Restore All</button>
+      <button onclick="emptyTrashBin()" style="background-color: red; color: white; border-radius: 15px; border: 2px solid red; cursor: pointer; font-size: 10px; font-weight: bold; padding: 1px 8px;">Empty Trash</button>
+      <h4 id="trashexit" onclick="exitTrash()" style="margin: 0 0 0 6px; cursor: pointer; font-size: 16px; color: black;">X</h4>
+    </div>
   </div>
-  <div class="notepad" id="notePad" style="display: none; border: 2px solid #000000; border-radius: 5px; background-color: gray; text-align: center; width: 400px; height: 300px; padding: 20px; box-sizing: border-box; font-family: sans-serif; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1000;">
-    <h4 id="exitNotepad" onclick="exitNotepad()" style="text-align: right; cursor: pointer;">X</h4>
-    <textarea placeholder="Start typing..." style="flex: 1; padding: 15px; font-size: 16px; font-family: monospace; border: none; outline: none; resize: none; border-radius: 4px; box-sizing: border-box; background: white;"></textarea>
+  <div id="trashItemsList" style="width: 100%; height: calc(100% - 36px); background: white; border: 1px solid black; border-radius: 4px; padding: 10px; box-sizing: border-box; overflow-y: auto; text-align: left; font-size: 12px; color: black;">Trash bin is empty</div>
+</div>
+
+
+  </div>
+<div class="notepad" id="notePad" style="display: none; border: 2px solid #000000; border-radius: 5px; background-color: gray; text-align: center; width: 400px; height: 300px; padding: 16px 18px; box-sizing: border-box; font-family: sans-serif; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1000; resize: both; overflow: hidden; min-width: 380px; min-height: 280px;">
+    <div id="notePadHeader" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; cursor: move;">
+        <div style="display: flex; align-items: center; gap: 6px;">
+            <span style="color: black; font-weight: bold; font-size: 15px;">Notepad</span>
+            <span id="noteStats" style="color: black; font-size: 10px; font-weight: bold;">0w | 0c | 0m</span>
+            <span id="pinBadge" style="display: none; background-color: yellow; color: black; border-radius: 15px; border: 2px solid black; font-size: 9px; padding: 0 5px; font-weight: bold;">PIN</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 4px;">
+            <button onclick="togglePanel('findBar')" style="background-color: white; color: black; border-radius: 15px; border: 3px solid white; cursor: pointer; font-size: 10px; font-weight: bold; padding: 0 8px;">Find</button>
+            <button onclick="togglePanel('menuBar')" style="background-color: black; color: white; border-radius: 15px; border: 3px solid black; cursor: pointer; font-size: 10px; font-weight: bold; padding: 0 8px;">Menu</button>
+            <button onclick="toggleSize()" id="maxBtn" style="background-color: white; color: black; border-radius: 15px; border: 3px solid white; cursor: pointer; font-size: 10px; font-weight: bold; padding: 0 7px;">+</button>
+            <h4 id="exitNotepad" onclick="exitNotepad()" style="margin: 0 0 0 4px; color: black; cursor: pointer; font-size: 16px; font-weight: bold;">X</h4>
+        </div>
+    </div>
+
+    <div id="tabBar" style="display: flex; align-items: center; gap: 4px; margin-bottom: 8px;"></div>
+
+    <div id="findBar" style="display: none; align-items: center; gap: 4px; margin-bottom: 8px;">
+        <input id="findInput" type="text" placeholder="Find..." style="flex: 1; font-size: 11px; padding: 2px 8px; border: 1px solid black; border-radius: 15px; outline: none;">
+        <input id="replaceInput" type="text" placeholder="Replace..." style="flex: 1; font-size: 11px; padding: 2px 8px; border: 1px solid black; border-radius: 15px; outline: none;">
+        <button onclick="findNextText()" style="background-color: white; color: black; border-radius: 15px; border: 3px solid white; cursor: pointer; font-size: 10px; font-weight: bold; padding: 0 7px;">Next</button>
+        <button onclick="replaceAllText()" style="background-color: black; color: white; border-radius: 15px; border: 3px solid black; cursor: pointer; font-size: 10px; font-weight: bold; padding: 0 7px;">All</button>
+    </div>
+    <div id="menuBar" style="display: none; flex-wrap: wrap; justify-content: center; align-items: center; gap: 3px; margin-bottom: 8px; padding: 5px; background: #707070; border: 1px solid black; border-radius: 8px;">
+        <button onclick="moveNoteToTrash()" style="background-color: red; color: white; border-radius: 15px; border: 2px solid red; cursor: pointer; font-size: 10px; font-weight: bold; padding: 0 8px;">Trash</button>
+        <button onclick="insertText('• ')" style="background-color: white; color: black; border-radius: 15px; border: 3px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 0 6px;">• Bullet</button>
+        <button onclick="insertText('☐ ')" style="background-color: white; color: black; border-radius: 15px; border: 3px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 0 6px;">☐ Task</button>
+        <button onclick="toggleCheck()" style="background-color: white; color: black; border-radius: 15px; border: 3px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 0 6px;">☑ Done</button>
+        <button onclick="insertTimestamp()" style="background-color: white; color: black; border-radius: 15px; border: 3px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 0 6px;">Time</button>
+        <button onclick="insertDivider()" style="background-color: white; color: black; border-radius: 15px; border: 3px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 0 6px;">Line</button>
+        <button onclick="changeFontSize(1)" style="background-color: white; color: black; border-radius: 15px; border: 3px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 0 6px;">A+</button>
+        <button onclick="changeFontSize(-1)" style="background-color: white; color: black; border-radius: 15px; border: 3px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 0 6px;">A-</button>
+        <button onclick="toggleFont()" id="fontBtn" style="background-color: white; color: black; border-radius: 15px; border: 3px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 0 6px;">Mono</button>
+        <button onclick="toggleWrap()" id="wrapBtn" style="background-color: white; color: black; border-radius: 15px; border: 3px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 0 6px;">Wrap</button>
+        <button onclick="sortLines()" style="background-color: black; color: white; border-radius: 15px; border: 3px solid black; cursor: pointer; font-size: 9px; font-weight: bold; padding: 0 6px;">A-Z</button>
+        <button onclick="numberLines()" style="background-color: black; color: white; border-radius: 15px; border: 3px solid black; cursor: pointer; font-size: 9px; font-weight: bold; padding: 0 6px;">1.</button>
+        <button onclick="removeEmptyLines()" style="background-color: black; color: white; border-radius: 15px; border: 3px solid black; cursor: pointer; font-size: 9px; font-weight: bold; padding: 0 6px;">Trim</button>
+        <button onclick="transformText('upper')" style="background-color: black; color: white; border-radius: 15px; border: 3px solid black; cursor: pointer; font-size: 9px; font-weight: bold; padding: 0 6px;">UP</button>
+        <button onclick="transformText('lower')" style="background-color: black; color: white; border-radius: 15px; border: 3px solid black; cursor: pointer; font-size: 9px; font-weight: bold; padding: 0 6px;">lo</button>
+        <button onclick="transformText('title')" style="background-color: black; color: white; border-radius: 15px; border: 3px solid black; cursor: pointer; font-size: 9px; font-weight: bold; padding: 0 6px;">Title</button>
+        <button onclick="duplicateNote()" style="background-color: black; color: white; border-radius: 15px; border: 3px solid black; cursor: pointer; font-size: 9px; font-weight: bold; padding: 0 6px;">Clone</button>
+        <button onclick="speakNote()" style="background-color: black; color: white; border-radius: 15px; border: 3px solid black; cursor: pointer; font-size: 9px; font-weight: bold; padding: 0 6px;">🔊</button>
+        <button onclick="togglePin()" style="background-color: black; color: white; border-radius: 15px; border: 3px solid black; cursor: pointer; font-size: 9px; font-weight: bold; padding: 0 6px;">PIN</button>
+        <button onclick="toggleLock()" id="lockBtn" style="background-color: black; color: white; border-radius: 15px; border: 3px solid black; cursor: pointer; font-size: 9px; font-weight: bold; padding: 0 6px;">Lock</button>
+        <button onclick="importNote()" style="background-color: white; color: black; border-radius: 15px; border: 3px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 0 6px;">Open</button>
+        <button onclick="exportAllBackup()" style="background-color: white; color: black; border-radius: 15px; border: 3px solid white; cursor: pointer; font-size: 9px; font-weight: bold; padding: 0 6px;">Backup</button>
+        <button onclick="deleteTab()" style="background-color: red; color: white; border-radius: 15px; border: 3px solid red; cursor: pointer; font-size: 9px; font-weight: bold; padding: 0 6px;">Del Tab</button>
+    </div>
+
+    <div id="pinScreen" style="display: none; flex-direction: column; justify-content: center; align-items: center; width: 100%; height: calc(100% - 102px); background: #666; border: 1px solid black; border-radius: 4px; box-sizing: border-box; gap: 10px; color: black;">
+        <span style="font-size: 14px; font-weight: bold;">Locked Note — Enter PIN</span>
+        <input id="pinEntry" type="password" placeholder="PIN" onkeydown="if(event.key==='Enter') unlockPin()" style="width: 130px; text-align: center; padding: 4px; border: 1px solid black; border-radius: 15px; outline: none; font-size: 13px;">
+        <button onclick="unlockPin()" style="background-color: black; color: white; border-radius: 15px; border: 3px solid black; cursor: pointer; font-size: 12px; font-weight: bold; padding: 2px 16px;">Unlock</button>
+    </div>
+
+    <textarea id="noteText" placeholder="Start typing..." oninput="updateNotepad()" onkeydown="handleShortcuts(event)" style="width: 100%; height: calc(100% - 102px); padding: 10px; font-size: 14px; font-family: monospace; border: 1px solid black; outline: none; resize: none; border-radius: 4px; box-sizing: border-box; background: white; color: black; line-height: 1.45; cursor: text;"></textarea>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px;">
+        <div style="display: flex; gap: 4px;">
+            <button onclick="setTheme(true)" style="background-color: black; color: white; border-radius: 15px; border: 3px solid black; cursor: pointer; font-size: 10px; padding: 1px 8px;">Dark Mode</button>
+            <button onclick="setTheme(false)" style="background-color: white; color: black; border-radius: 15px; border: 3px solid white; cursor: pointer; font-size: 10px; padding: 1px 8px;">Light Mode</button>
+        </div>
+        <div style="display: flex; gap: 3px;">
+            <button onclick="undoNote()" style="background-color: white; color: black; border-radius: 15px; border: 3px solid white; cursor: pointer; font-size: 10px; padding: 1px 6px;">↶</button>
+            <button onclick="redoNote()" style="background-color: white; color: black; border-radius: 15px; border: 3px solid white; cursor: pointer; font-size: 10px; padding: 1px 6px;">↷</button>
+            <button onclick="downloadNote()" style="background-color: black; color: white; border-radius: 15px; border: 3px solid black; cursor: pointer; font-size: 10px; padding: 1px 8px;">Save</button>
+            <button onclick="copyNote()" id="copyBtn" style="background-color: white; color: black; border-radius: 15px; border: 3px solid white; cursor: pointer; font-size: 10px; padding: 1px 8px;">Copy</button>
+            <button onclick="clearNote()" style="background-color: red; color: white; border-radius: 15px; border: 3px solid red; cursor: pointer; font-size: 10px; padding: 1px 8px;">Clear</button>
+        </div>
+    </div>
+    <input type="file" id="fileInput" accept=".txt" style="display: none;" onchange="loadFile(event)">
 </div>
   </div>
- <div class="taskbar" id="taskbardiv" style="position: fixed; bottom: 0; left: 0; background: #202020; height: 40px; width: 100%; display: none; align-items: center; padding: 0 10px; box-sizing: border-box; z-index: 9999;">
-  <img src="/assets/images/windowslogo.png" id="windowslogo" style="display:none; width: 24px; height: 24px; cursor: pointer;" onclick="showmenu()">
+
+
+<div class="browser" id="browserWin" style="display: none; border: 2px solid #000000; border-radius: 5px; background-color: gray; text-align: center; width: 750px; height: 500px; max-width: 90vw; max-height: 80vh; padding: 14px 16px; box-sizing: border-box; font-family: sans-serif; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1000; resize: both; overflow: hidden;">
+    <div id="browserWinHeader" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; cursor: move;">
+        <span style="color: black; font-weight: bold; font-size: 16px;">Browser</span>
+        <h4 id="exitBrowser" onclick="exitBrowser()" style="margin: 0; color: black; cursor: pointer; font-size: 16px; font-weight: bold;">X</h4>
+    </div>
+
+    <div id="browserError" style="display: none; flex-direction: column; justify-content: center; align-items: center; width: 100%; height: calc(100% - 30px); background: white; border: 1px solid black; border-radius: 4px; box-sizing: border-box; padding: 20px; color: black; gap: 12px;">
+        <span style="font-size: 16px; font-weight: bold;">Unable to connect to the Browser Enviroment</span>
+        <button onclick="loadBrowserEnv()" style="background-color: black; color: white; border-radius: 15px; border: 3px solid black; cursor: pointer; font-size: 12px; font-weight: bold; padding: 2px 14px;">Retry</button>
+    </div>
+
+    <iframe id="browserFrame" style="width: 100%; height: calc(100% - 30px); border: 1px solid black; border-radius: 4px; box-sizing: border-box; background: white; display: block;"></iframe>
 </div>
-<div class="menu" id="menudiv" style="display: none; position: fixed; bottom: 40px; left: 0; background: #202020; color: white; width: 300px; height: 400px; padding: 15px; box-sizing: border-box; font-family: sans-serif; border-top-right-radius: 4px; border: 1px solid #3a3a3a; z-index: 9999;">
-  <h3 style="margin: 0; font-size: 14px; font-weight: normal; color: #cccccc;">
-    <img src="/assets/images/trash.png" style="height: 35px; width: auto;" onclick="showTrash()">
-    <img src="/assets/images/settings.png" style="height: 35px; width: auto;" onclick="showSettings()">
-  </h3>
-  <h3 class="logout" onclick="logOut()" style="font-size: 13px; color: #ffffff; position: absolute; bottom: 15px; left: 15px; margin: 0; cursor: pointer;">L</h3>
-  <h3 class="shutdown" onclick="shutDown()" style="font-size: 13px; color: #ffffff; position: absolute; bottom: 15px; left: 23px; margin: 0; cursor: pointer;">S</h3>
-   <h3 class="hibernate" onclick="hibernate()" style="font-size: 13px; color: #ffffff; position: absolute; bottom: 15px; left: 34px; margin: 0; cursor: pointer;">H</h3>
+
+<div class="taskbar" id="taskbardiv" style="position: fixed; bottom: 0; left: 0; background: #202020; height: 40px; width: 100%; display: none; padding: 0; box-sizing: border-box; z-index: 9999; font-family: sans-serif; user-select: none;">
+    <div style="display: flex; align-items: center; justify-content: space-between; width: 100%; height: 40px;">
+        <div style="display: flex; align-items: center; height: 40px;">
+            <div onclick="showmenu()" title="Start" style="height: 40px; padding: 0 12px; display: flex; align-items: center; cursor: pointer;">
+                <img src="/assets/images/windowslogo.png" id="windowslogo" style="display: none; width: 20px; height: 20px;">
+            </div>
+
+            <div style="display: flex; align-items: center; background: white; height: 28px; padding: 0 10px; border-radius: 2px; margin-right: 6px;">
+                <span style="font-size: 12px; margin-right: 5px; color: black;">🔍</span>
+                <input id="tbSearchInput" type="text" placeholder="Type here to search" onkeydown="if(event.key==='Enter') runTaskbarSearch()" style="border: none; outline: none; font-size: 12px; width: 145px; color: black; background: transparent;">
+            </div>
+
+            <div onclick="toggleTaskView()" title="Task View" style="height: 40px; padding: 0 9px; display: flex; align-items: center; cursor: pointer; color: white; font-size: 13px;">⧉</div>
+
+            <div onclick="showNotepad()" title="Notepad" style="height: 40px; padding: 0 9px; display: flex; align-items: center; cursor: pointer;">
+                <img src="/assets/images/notepad.png" style="width: 22px; height: 22px;">
+            </div>
+            <div onclick="if(typeof showBrowser==='function') showBrowser()" title="Browser" style="height: 40px; padding: 0 9px; display: flex; align-items: center; cursor: pointer;">
+                <img src="/assets/images/browser.png" style="width: 22px; height: 22px;">
+            </div>
+            <div onclick="showSettings()" title="Settings" style="height: 40px; padding: 0 9px; display: flex; align-items: center; cursor: pointer;">
+                <img src="/assets/images/settings.png" style="width: 22px; height: 22px;">
+            </div>
+            <div onclick="showTrash()" title="Trash Bin" style="height: 40px; padding: 0 9px; display: flex; align-items: center; cursor: pointer;">
+                <img src="/assets/images/trash.png" style="width: 22px; height: 22px;">
+            </div>
+            <div onclick="takeScreenshotFlash()" title="Snip & Sketch" style="height: 40px; padding: 0 9px; display: flex; align-items: center; cursor: pointer; color: white; font-size: 13px;">📷</div>
+        </div>
+
+        <div style="display: flex; align-items: center; height: 40px; color: white; font-size: 11px;">
+            <span id="trayDevice" onclick="toggleAboutPcPopup()" title="Device Specs" style="padding: 0 6px; cursor: pointer; font-weight: bold;">🖥️ PC</span>
+            <span id="trayRam" onclick="toggleAboutPcPopup()" title="Memory Usage" style="padding: 0 6px; cursor: pointer;">RAM 24%</span>
+            <span id="trayNet" onclick="showSettings(); if(typeof switchSettingsTab==='function') switchSettingsTab('network')" title="Network" style="padding: 0 6px; cursor: pointer;">📶</span>
+            <span id="trayVol" onclick="showSettings(); if(typeof switchSettingsTab==='function') switchSettingsTab('sound')" title="Sound" style="padding: 0 6px; cursor: pointer;">🔊</span>
+            <span id="trayBat" title="Power" style="padding: 0 6px;">🔌 AC</span>
+            <div id="tbClock" onclick="toggleCalendarPopup()" title="Date & Time" style="padding: 0 10px; cursor: pointer; text-align: right; line-height: 1.2;"></div>
+            <div onclick="toggleActionCenter()" title="Action Center" style="height: 40px; padding: 0 10px; display: flex; align-items: center; cursor: pointer; font-size: 13px;">💬</div>
+            <div onclick="minimizeAllWindows()" title="Show Desktop" style="width: 6px; height: 40px; border-left: 1px solid #555; cursor: pointer;"></div>
+        </div>
+    </div>
 </div>
-<div class="loggingoutscreen" id="loggingoutscreendiv" style="text-align: center; display: none;">
-<h3>Logging out please wait...</h3>
+
+<div id="calendarPopup" style="display: none; position: fixed; bottom: 45px; right: 10px; width: 250px; background: #202020; color: white; border: 1px solid #444; border-radius: 5px; padding: 14px; z-index: 10000; font-family: sans-serif; box-shadow: 0 6px 18px rgba(0,0,0,0.5);">
+    <div id="calBigTime" style="font-size: 24px; font-weight: bold;"></div>
+    <div id="calBigDate" style="font-size: 12px; color: #aaa; margin-bottom: 10px;"></div>
+    <div style="border-top: 1px solid #444; padding-top: 8px; font-size: 11px; color: #ccc;">No upcoming events</div>
 </div>
+
+<div id="taskViewOverlay" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: calc(100vh - 40px); background: rgba(0,0,0,0.75); z-index: 9998; flex-direction: column; justify-content: center; align-items: center; color: white; font-family: sans-serif; gap: 14px;">
+    <div style="font-size: 18px; font-weight: bold;">Task View — Open Windows</div>
+    <div id="taskViewCards" style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;"></div>
+    <button onclick="toggleTaskView()" style="background: white; color: black; border-radius: 15px; border: 3px solid white; padding: 3px 14px; font-weight: bold; cursor: pointer; font-size: 12px;">Close Task View</button>
+</div>
+
+<div id="aboutPcWin" style="display: none; border: 2px solid #000000; border-radius: 5px; background-color: gray; text-align: center; width: 400px; height: 300px; padding: 16px 20px; box-sizing: border-box; font-family: sans-serif; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1002; color: black;">
+    <div id="aboutPcWinHeader" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; cursor: move;">
+        <span style="font-weight: bold; font-size: 15px;">System & Hardware Info</span>
+        <h4 onclick="document.getElementById('aboutPcWin').style.display='none'" style="margin: 0; cursor: pointer; font-size: 16px; font-weight: bold;">X</h4>
+    </div>
+    <div id="deviceBigBadge" style="background: white; border: 2px solid black; border-radius: 15px; padding: 6px 14px; font-weight: bold; font-size: 14px; margin-bottom: 10px; display: inline-block;">🖥️ Desktop PC Detected</div>
+    <div id="hardwareSpecsBox" style="background: #707070; border: 1px solid black; border-radius: 5px; padding: 10px; text-align: left; font-size: 11px; line-height: 1.6; font-weight: bold;"></div>
+    <div style="margin-top: 10px; display: flex; justify-content: center; gap: 6px;">
+        <button onclick="detectDeviceType()" style="background-color: black; color: white; border-radius: 15px; border: 3px solid black; cursor: pointer; font-size: 11px; font-weight: bold; padding: 2px 12px;">Re-Scan Hardware</button>
+        <button onclick="document.getElementById('aboutPcWin').style.display='none'" style="background-color: white; color: black; border-radius: 15px; border: 3px solid white; cursor: pointer; font-size: 11px; font-weight: bold; padding: 2px 12px;">Close</button>
+    </div>
+</div>
+<div id="actionCenterPopup" style="display: none; position: fixed; top: 0; right: 0; width: 320px; height: calc(100vh - 40px); background: #1f1f1f; color: white; border-left: 1px solid #3a3a3a; padding: 14px; box-sizing: border-box; z-index: 10000; font-family: sans-serif; flex-direction: column; justify-content: space-between; box-shadow: -6px 0 20px rgba(0,0,0,0.55);">
+    <div style="display: flex; flex-direction: column; flex: 1; overflow: hidden;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid #333; padding-bottom: 8px;">
+            <div style="display: flex; align-items: center; gap: 6px;">
+                <span style="font-weight: bold; font-size: 14px;">Action Center</span>
+                <span id="notifBadgeCount" style="background: #0078d7; color: white; border-radius: 10px; font-size: 10px; padding: 1px 6px; font-weight: bold;">1</span>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <span onclick="clearAllNotifications()" style="font-size: 11px; color: #66b2ff; cursor: pointer;">Clear all</span>
+                <span onclick="toggleActionCenter()" style="font-size: 14px; color: #aaa; cursor: pointer; font-weight: bold;">X</span>
+            </div>
+        </div>
+
+        <div id="notifList" style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right: 2px;">
+            <div class="ac-notif" style="background: #2b2b2b; border: 1px solid #3d3d3d; border-radius: 4px; padding: 8px 10px; text-align: left; font-size: 11px;">
+                <div style="display: flex; justify-content: space-between; font-weight: bold; color: #66b2ff; margin-bottom: 2px;">
+                    <span>Windows Security</span>
+                    <span onclick="this.parentElement.parentElement.remove(); updateNotifCount();" style="cursor: pointer; color: #999;">✕</span>
+                </div>
+                <div style="color: #ddd;">Welcome to Windows 10 Simulator v4.0.0. Codename: NewYearsHorizon, No threats found.</div>
+            </div>
+        </div>
+    </div>
+
+    <div style="border-top: 1px solid #333; padding-top: 10px; margin-top: 8px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+            <span id="acCollapseBtn" onclick="toggleQuickTiles()" style="font-size: 11px; color: #66b2ff; cursor: pointer;">Collapse</span>
+            <span id="focusStatusLbl" style="font-size: 10px; color: #aaa;">Focus Assist: Off</span>
+        </div>
+
+        <div id="acQuickTiles" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 10px;">
+            <button id="qaWifi" onclick="qaToggle('qaWifi', 'Wi-Fi', () => { if(typeof toggleWifi==='function') toggleWifi(); })" style="background: #0078d7; color: white; border: 1px solid #555; border-radius: 3px; height: 46px; font-size: 9px; font-weight: bold; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px;"><span>📶</span><span>Wi-Fi</span></button>
+            <button id="qaBt" onclick="qaToggle('qaBt', 'Bluetooth', () => { if(typeof toggleBluetooth==='function') toggleBluetooth(); })" style="background: #0078d7; color: white; border: 1px solid #555; border-radius: 3px; height: 46px; font-size: 9px; font-weight: bold; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px;"><span>ᛒ</span><span>Bluetooth</span></button>
+            <button id="qaAir" onclick="qaToggle('qaAir', 'Airplane', () => { if(typeof toggleAirplane==='function') toggleAirplane(); }, false)" style="background: #2d2d2d; color: white; border: 1px solid #555; border-radius: 3px; height: 46px; font-size: 9px; font-weight: bold; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px;"><span>✈️</span><span>Airplane</span></button>
+            <button id="qaNight" onclick="qaToggle('qaNight', 'Night Light', () => { if(typeof toggleNightLight==='function') toggleNightLight(); }, false)" style="background: #2d2d2d; color: white; border: 1px solid #555; border-radius: 3px; height: 46px; font-size: 9px; font-weight: bold; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px;"><span>🌙</span><span>Night Light</span></button>
+            <button id="qaFocus" onclick="toggleFocusAssist()" style="background: #2d2d2d; color: white; border: 1px solid #555; border-radius: 3px; height: 46px; font-size: 9px; font-weight: bold; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px;"><span>🔕</span><span>Focus</span></button>
+            <button id="qaBat" onclick="qaToggle('qaBat', 'Saver', () => { if(typeof toggleBatterySaver==='function') toggleBatterySaver(); }, false)" style="background: #2d2d2d; color: white; border: 1px solid #555; border-radius: 3px; height: 46px; font-size: 9px; font-weight: bold; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px;"><span>🔋</span><span>Saver</span></button>
+            <button onclick="if(typeof enableDarkMode==='function') enableDarkMode()" style="background: #2d2d2d; color: white; border: 1px solid #555; border-radius: 3px; height: 46px; font-size: 9px; font-weight: bold; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px;"><span>🌑</span><span>Dark</span></button>
+            <button onclick="if(typeof enableLightMode==='function') enableLightMode()" style="background: #2d2d2d; color: white; border: 1px solid #555; border-radius: 3px; height: 46px; font-size: 9px; font-weight: bold; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px;"><span>☀️</span><span>Light</span></button>
+            <button onclick="toggleActionCenter(); takeScreenshotFlash()" style="background: #2d2d2d; color: white; border: 1px solid #555; border-radius: 3px; height: 46px; font-size: 9px; font-weight: bold; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px;"><span>✂️</span><span>Snip</span></button>
+            <button onclick="toggleActionCenter(); showNotepad()" style="background: #2d2d2d; color: white; border: 1px solid #555; border-radius: 3px; height: 46px; font-size: 9px; font-weight: bold; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px;"><span>📝</span><span>Note</span></button>
+            <button onclick="toggleActionCenter(); toggleAboutPcPopup()" style="background: #2d2d2d; color: white; border: 1px solid #555; border-radius: 3px; height: 46px; font-size: 9px; font-weight: bold; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px;"><span>💻</span><span>Specs</span></button>
+            <button onclick="toggleActionCenter(); showSettings()" style="background: #2d2d2d; color: white; border: 1px solid #555; border-radius: 3px; height: 46px; font-size: 9px; font-weight: bold; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px;"><span>⚙️</span><span>Settings</span></button>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 12px;">
+            <span>☀️</span>
+            <input id="acBrightSlider" type="range" min="40" max="115" value="100" oninput="syncBrightness(this.value)" style="flex: 1; cursor: pointer;">
+            <span id="acBrightVal" style="font-size: 10px; width: 30px;">100%</span>
+        </div>
+    </div>
+</div>
+
+
+<div class="menu" id="menudiv" style="display: none; position: fixed; bottom: 40px; left: 0; background: #202020; color: white; width: 460px; max-width: 95vw; height: 420px; box-sizing: border-box; font-family: sans-serif; border-top-right-radius: 5px; border: 1px solid #3a3a3a; z-index: 9999; box-shadow: 4px -4px 18px rgba(0,0,0,0.55); overflow: hidden; user-select: none;">
+    <div style="display: flex; width: 100%; height: 100%;">
+        <div style="width: 46px; background: #171717; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 12px 0; border-right: 1px solid #2e2e2e;">
+            <div onclick="showmenu()" title="Expand / Close" style="cursor: pointer; font-size: 15px; padding: 6px;">☰</div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 14px;">
+                <div id="smAvatarBadge" onclick="showmenu(); showSettings();" title="User Account" style="width: 26px; height: 26px; border-radius: 50%; background: #333; border: 1px solid #666; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 13px;">👤</div>
+                <div onclick="showmenu(); showNotepad();" title="Documents / Notes" style="cursor: pointer; font-size: 15px;">📄</div>
+                <div onclick="showmenu(); showSettings();" title="Settings" style="cursor: pointer; font-size: 15px;">⚙️</div>
+                <div onclick="togglePowerMenu()" title="Power" style="cursor: pointer; font-size: 15px; color: #ff6b6b;">⚡</div>
+            </div>
+        </div>
+
+        <div style="width: 175px; padding: 12px 10px; overflow-y: auto; border-right: 1px solid #2e2e2e; display: flex; flex-direction: column; gap: 4px; text-align: left;">
+            <div style="font-size: 10px; color: #999; font-weight: bold; margin-bottom: 4px; padding-left: 6px;">ALL APPS</div>
+            <div onclick="showmenu(); if(typeof showBrowser==='function') showBrowser();" style="display: flex; align-items: center; gap: 8px; padding: 6px; border-radius: 3px; cursor: pointer; font-size: 12px;">
+                <img src="/assets/images/browser.png" style="width: 20px; height: 20px;"><span>Browser</span>
+            </div>
+            <div onclick="showmenu(); showNotepad();" style="display: flex; align-items: center; gap: 8px; padding: 6px; border-radius: 3px; cursor: pointer; font-size: 12px;">
+                <img src="/assets/images/notepad.png" style="width: 20px; height: 20px;"><span>Notepad</span>
+            </div>
+            <div onclick="showmenu(); showSettings();" style="display: flex; align-items: center; gap: 8px; padding: 6px; border-radius: 3px; cursor: pointer; font-size: 12px;">
+                <img src="/assets/images/settings.png" style="width: 20px; height: 20px;"><span>Settings</span>
+            </div>
+            <div onclick="showmenu(); if(typeof takeScreenshotFlash==='function') takeScreenshotFlash();" style="display: flex; align-items: center; gap: 8px; padding: 6px; border-radius: 3px; cursor: pointer; font-size: 12px;">
+                <span style="width: 20px; text-align: center; font-size: 15px;">📷</span><span>Snip & Sketch</span>
+            </div>
+            <div onclick="showmenu(); if(typeof toggleAboutPcPopup==='function') toggleAboutPcPopup();" style="display: flex; align-items: center; gap: 8px; padding: 6px; border-radius: 3px; cursor: pointer; font-size: 12px;">
+                <span style="width: 20px; text-align: center; font-size: 15px;">💻</span><span>System Info</span>
+            </div>
+            <div onclick="showmenu(); showTrash();" style="display: flex; align-items: center; gap: 8px; padding: 6px; border-radius: 3px; cursor: pointer; font-size: 12px;">
+                <img src="/assets/images/trash.png" style="width: 20px; height: 20px;"><span>Trash Bin</span>
+            </div>
+            <div onclick="showmenu(); document.getElementById('newfeatures').style.display='block';" style="display: flex; align-items: center; gap: 8px; padding: 6px; border-radius: 3px; cursor: pointer; font-size: 12px;">
+                <span style="width: 20px; text-align: center; font-size: 15px;">🆕</span><span>Updates & Fixes</span>
+            </div>
+        </div>
+              <div style="flex: 1; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; text-align: left;">
+            <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                    <span style="font-size: 10px; color: #999; font-weight: bold;">PINNED TILES</span>
+                    <span id="smUserGreeting" style="font-size: 10px; color: #66b2ff; font-weight: bold;">User</span>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px;">
+                    <div onclick="showmenu(); showNotepad();" style="background: #0078d7; height: 64px; border-radius: 3px; padding: 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer;">
+                        <img src="/assets/images/notepad.png" style="width: 22px; height: 22px;">
+                        <span style="font-size: 11px; font-weight: bold;">Notepad</span>
+                    </div>
+                    <div onclick="showmenu(); if(typeof showBrowser==='function') showBrowser();" style="background: #2b88d8; height: 64px; border-radius: 3px; padding: 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer;">
+                        <img src="/assets/images/browser.png" style="width: 22px; height: 22px;">
+                        <span style="font-size: 11px; font-weight: bold;">Browser</span>
+                    </div>
+                    <div onclick="showmenu(); showSettings();" style="background: #444; height: 64px; border-radius: 3px; padding: 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer;">
+                        <img src="/assets/images/settings.png" style="width: 22px; height: 22px;">
+                        <span style="font-size: 11px; font-weight: bold;">Settings</span>
+                    </div>
+                    <div onclick="showmenu(); showTrash();" style="background: #333; height: 64px; border-radius: 3px; padding: 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer;">
+                        <img src="/assets/images/trash.png" style="width: 22px; height: 22px;">
+                        <span style="font-size: 11px; font-weight: bold;">Trash Bin</span>
+                    </div>
+                    <div onclick="showmenu(); if(typeof toggleAboutPcPopup==='function') toggleAboutPcPopup();" style="grid-column: span 2; background: #262626; border: 1px solid #3d3d3d; height: 54px; border-radius: 3px; padding: 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer;">
+                        <span id="smLiveDate" style="font-size: 12px; font-weight: bold; color: #66b2ff;"></span>
+                        <span id="smDeviceLabel" style="font-size: 10px; color: #ccc;">Windows 10 Simulator v4.0.0</span>
+                    </div>
+                </div>
+            </div>
+
+               <div id="powerPopupMenu" style="display: none; position: absolute; bottom: 10px; left: 54px; width: 150px; background: #141414; border: 1px solid #555; border-radius: 4px; padding: 5px; flex-direction: column; gap: 2px; z-index: 10002;">
+                <div onclick="showmenu(); if(typeof lockNow==='function') lockNow();" style="padding: 5px 8px; font-size: 11px; cursor: pointer; border-radius: 3px;">🔒 Lock</div>
+                <div onclick="logOut()" style="padding: 5px 8px; font-size: 11px; cursor: pointer; border-radius: 3px;">🚪 Log Out</div>
+                <div onclick="hibernate()" style="padding: 5px 8px; font-size: 11px; cursor: pointer; border-radius: 3px;">🌙 Hibernate</div>
+                <div onclick="restartSim()" style="padding: 5px 8px; font-size: 11px; cursor: pointer; border-radius: 3px;">🔄 Restart</div>
+                <div onclick="shutDown()" style="padding: 5px 8px; font-size: 11px; cursor: pointer; border-radius: 3px; color: #ff6b6b; font-weight: bold;">⚡ Shut Down</div>
+            </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="loggingoutscreen" id="loggingoutscreendiv" style="display: none; background-color: #005a9e; width: 100vw; height: 100vh; position: fixed; top: 0; left: 0; z-index: 99999; font-family: sans-serif; text-align: center;">
+  <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white;">
+    <h1 id="logoutStatusText" style="margin: 0; font-size: 26px; font-weight: normal;">Signing out...</h1>
+    <p id="logoutSubText" style="margin: 8px 0 0 0; font-size: 13px; color: #dcdcdc;">Closing your session...</p>
+  </div>
+</div>
+
 <style>
    .draggable-window {
       position: absolute;
@@ -201,11 +731,6 @@ data-html-ver="HTML5">
 
 </style>
   <script>
-      setTimeout(function() {
-        document.getElementById('internals').style.backgroundColor="#ADD8E6" 
-        document.getElementById('loadingscreen').style.display = 'none';
-        document.getElementById('logindiv').style.display = 'block';
-      }, 3000); 
 
   function login(){
     document.getElementById('logindiv').style.display='none';   
@@ -241,14 +766,7 @@ setTimeout(function(){
   document.getElementById("internals").style.backgroundColor="#ADD8E6";
 }, 3000);
   }
-  function showmenu(){
-    var menu = document.getElementById('menudiv');
-    if (menu.style.display === "block") {
-      menu.style.display = "none";
-    } else {
-      menu.style.display = "block";
-    }
-  } 
+
   function showSettings(){
     document.getElementById('settingsid').style.display='block';
     document.getElementById("newfeatures").style.display ="none";
@@ -260,18 +778,738 @@ setTimeout(function(){
     document.getElementById('notePad').style.display = 'block';
     document.getElementById("newfeatures").style.display ="none";
   }
-   function logOut(){
-      document.getElementById('loggingoutscreendiv').style.display='block';
-      document.getElementById('desktopdiv').style.display='none';
-      document.getElementById('taskbardiv').style.display='none';
-      document.getElementById('windowslogo').style.display='none';
-      document.getElementById('menudiv').style.display='none';
-      document.getElementById("newfeatures").style.display ="none";
-      setTimeout(function() { 
-        document.getElementById('loggingoutscreendiv').style.display = 'none';
-        document.getElementById('logindiv').style.display = 'block';
-      }, 3000); 
+  function restoreAllDesktopShortcuts() {
+  var spots = {
+    trashid: { top: '20px', left: '28px' },
+    settingsdiv: { top: '110px', left: '33px' },
+    notepaddiv: { top: '199px', left: '33px' },
+    browserdiv: { top: '290px', left: '33px' },
+    downloadButtondiv: { top: '380px', left: '0px' }
+  };
+
+  Object.keys(spots).forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) {
+      el.style.top = spots[id].top;
+      el.style.left = spots[id].left;
+      el.style.display = 'inline-block';
     }
+  });
+
+
+
+
+  if (typeof trashStorage !== 'undefined' && Array.isArray(trashStorage)) {
+    trashStorage = trashStorage.filter(function(item) {
+      return !item.iconId;
+    });
+    if (typeof saveTrashStorage === 'function') saveTrashStorage();
+    if (typeof renderTrashItems === 'function') renderTrashItems();
+  }
+}
+
+
+function hideAllUpdates() {
+    document.querySelectorAll('#newfeatures, .addedfeatures').forEach(function(el) {
+        el.style.setProperty('display', 'none', 'important');
+    });
+}
+
+function showUpdatesOnce() {
+    var list = document.querySelectorAll('#newfeatures, .addedfeatures');
+    if (list.length > 0) {
+        list[0].style.setProperty('display', 'block', 'important');
+    }
+}
+
+function login() {
+    setElDisplay('logindiv', 'none');
+    setElDisplay('desktopdiv', 'block');
+    setElDisplay('taskbardiv', 'block');
+    setElDisplay('windowslogo', 'block');
+    showUpdatesOnce();
+    var savedBg = localStorage.getItem('win10Bg');
+    var savedTheme = localStorage.getItem('win10Theme');
+    if (savedBg) setBgColor(savedBg);
+    else if (savedTheme === 'dark') setBgColor('#121212');
+    else setBgColor('white');
+}
+
+function closefeaturesandfixes() {
+    hideAllUpdates();
+}
+function login() {
+    setElDisplay('logindiv', 'none');
+    setElDisplay('desktopdiv', 'block');
+    setElDisplay('taskbardiv', 'block');
+    setElDisplay('windowslogo', 'block');
+    setElDisplay('newfeatures', 'block');
+
+    var savedBg = localStorage.getItem('win10Bg');
+    var savedTheme = localStorage.getItem('win10Theme');
+    if (savedBg) {
+        setBgColor(savedBg);
+    } else if (savedTheme === 'dark') {
+        setBgColor('#121212');
+    } else {
+        setBgColor('white');
+    }
+}
+
+
+
+var trashStorage = [];
+try {
+  trashStorage = JSON.parse(localStorage.getItem('win10Trash') || '[]');
+  if (!Array.isArray(trashStorage)) trashStorage = [];
+} catch (e) {
+  trashStorage = [];
+}
+
+var originalIconPositions = {
+  trashid: { top: '20px', left: '28px' },
+  settingsdiv: { top: '110px', left: '33px' },
+  notepaddiv: { top: '199px', left: '33px' },
+  browserdiv: { top: '290px', left: '33px' },
+  downloadButtondiv: { top: '380px', left: '0px' }
+};
+
+function saveTrashStorage() {
+  localStorage.setItem('win10Trash', JSON.stringify(trashStorage));
+}
+
+function sendIconToOriginalSpot(iconId) {
+  var el = document.getElementById(iconId);
+  if (!el) return;
+  var pos = originalIconPositions[iconId];
+  if (pos) {
+    el.style.top = pos.top;
+    el.style.left = pos.left;
+  }
+  el.style.display = 'inline-block';
+}
+
+function showTrash() {
+  renderTrashItems();
+  var t = document.getElementById('trashdiv');
+  if (t) {
+    t.style.display = 'block';
+    if (typeof bringWindowToFront === 'function') bringWindowToFront('trashdiv');
+    else t.style.zIndex = 1005;
+  }
+  var m = document.getElementById('menudiv');
+  if (m) m.style.display = 'none';
+  var nf = document.getElementById('newfeatures');
+  if (nf) nf.style.display = 'none';
+}
+
+function exitTrash() {
+  var t = document.getElementById('trashdiv');
+  if (t) t.style.display = 'none';
+}
+
+function addCustomTrash() {
+  var name = prompt('Enter file name to put in Trash:', 'old_file.txt');
+  if (!name || !name.trim()) return;
+  var text = prompt('Enter file content (optional):', 'Deleted file content');
+  trashStorage.push({
+    name: name.trim(),
+    content: text || '',
+    deletedAt: new Date().toLocaleDateString()
+  });
+  saveTrashStorage();
+  renderTrashItems();
+}
+
+function moveNoteToTrash() {
+  var ta = document.getElementById('noteText');
+  if (!ta || !ta.value.trim()) return;
+  trashStorage.push({
+    name: 'Note_' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + '.txt',
+    content: ta.value,
+    deletedAt: new Date().toLocaleDateString()
+  });
+  saveTrashStorage();
+  ta.value = '';
+  localStorage.removeItem('win10Note');
+  renderTrashItems();
+}
+
+function emptyTrashBin() {
+  trashStorage = [];
+  localStorage.removeItem('win10Trash');
+  renderTrashItems();
+}
+
+function renderTrashItems() {
+  var box = document.getElementById('trashItemsList');
+  var title = document.getElementById('trashTitle');
+  if (title) title.innerText = 'Trash Bin (' + trashStorage.length + ')';
+  if (!box) return;
+  if (trashStorage.length === 0) {
+    box.innerHTML = 'Trash bin is empty';
+    return;
+  }
+  box.innerHTML = '';
+  trashStorage.forEach(function(item, idx) {
+    var row = document.createElement('div');
+    row.style.cssText = 'display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #ccc; gap: 6px;';
+
+    var info = document.createElement('div');
+    info.style.cssText = 'overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1;';
+    var preview = item.content ? item.content.slice(0, 35) : 'Empty file';
+    info.innerHTML = '<b>' + item.name + '</b><br><span style="font-size: 10px; color: #555;">' + preview + '</span>';
+
+    var btns = document.createElement('div');
+    btns.style.cssText = 'display: flex; gap: 4px;';
+
+    var restBtn = document.createElement('button');
+    restBtn.innerText = 'Restore';
+    restBtn.style.cssText = 'background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 10px; font-weight: bold; padding: 1px 8px;';
+    restBtn.onclick = function() {
+      if (item.iconId) {
+        sendIconToOriginalSpot(item.iconId);
+      } else if (item.fromDesktop && typeof desktopFiles !== 'undefined') {
+        desktopFiles.push({
+          id: 'deskFile_' + Date.now(),
+          name: item.name,
+          content: item.content,
+          top: (60 + (desktopFiles.length * 85) % 340) + 'px',
+          left: '130px'
+        });
+        if (typeof saveDesktopFiles === 'function') saveDesktopFiles();
+        if (typeof renderDesktopFiles === 'function') renderDesktopFiles();
+      } else {
+        var ta = document.getElementById('noteText');
+        if (ta) {
+          ta.value = item.content;
+          localStorage.setItem('win10Note', item.content);
+        }
+        exitTrash();
+        if (typeof showNotepad === 'function') showNotepad();
+      }
+      trashStorage.splice(idx, 1);
+      saveTrashStorage();
+      renderTrashItems();
+    };
+
+    var delBtn = document.createElement('button');
+    delBtn.innerText = 'Delete';
+    delBtn.style.cssText = 'background-color: red; color: white; border-radius: 15px; border: 2px solid red; cursor: pointer; font-size: 10px; font-weight: bold; padding: 1px 8px;';
+    delBtn.onclick = function() {
+      trashStorage.splice(idx, 1);
+      saveTrashStorage();
+      renderTrashItems();
+    };
+
+    btns.appendChild(restBtn);
+    btns.appendChild(delBtn);
+    row.appendChild(info);
+    row.appendChild(btns);
+    box.appendChild(row);
+  });
+}
+
+function restoreAllTrash() {
+  if (trashStorage.length === 0) return;
+  var notes = [];
+  trashStorage.forEach(function(item) {
+    if (item.iconId) {
+      sendIconToOriginalSpot(item.iconId);
+    } else if (item.fromDesktop && typeof desktopFiles !== 'undefined') {
+      desktopFiles.push({
+        id: 'deskFile_' + Date.now() + Math.random(),
+        name: item.name,
+        content: item.content,
+        top: (60 + (desktopFiles.length * 85) % 340) + 'px',
+        left: '130px'
+      });
+    } else if (item.content) {
+      notes.push(item.content);
+    }
+  });
+  if (typeof saveDesktopFiles === 'function') saveDesktopFiles();
+  if (typeof renderDesktopFiles === 'function') renderDesktopFiles();
+  if (notes.length > 0) {
+    var combined = notes.join('\n\n---\n\n');
+    var ta = document.getElementById('noteText');
+    if (ta) {
+      ta.value = combined;
+      localStorage.setItem('win10Note', combined);
+    }
+    if (typeof showNotepad === 'function') showNotepad();
+  }
+  trashStorage = [];
+  localStorage.removeItem('win10Trash');
+  renderTrashItems();
+  exitTrash();
+}
+
+renderTrashItems();
+
+
+function updateLoginScreenClock() {
+    var tEl = document.getElementById('loginClockTime');
+    var dEl = document.getElementById('loginClockDate');
+    if (!tEl || !dEl) return;
+    var now = new Date();
+    tEl.innerText = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    dEl.innerText = now.toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' });
+}
+
+function switchLoginAccount() {
+    var title = document.getElementById('loginUserTitle');
+    if (!title) return;
+    var mainUser = localStorage.getItem('win10User') || 'User';
+    title.innerText = title.innerText === 'Guest' ? mainUser : 'Guest';
+}
+
+var savedUser = localStorage.getItem('win10User');
+if (savedUser && document.getElementById('loginUserTitle')) {
+    document.getElementById('loginUserTitle').innerText = savedUser;
+}
+
+updateLoginScreenClock();
+setInterval(updateLoginScreenClock, 1000);
+
+function makeDesktopIconDraggable(iconId, label, content) {
+  var el = document.getElementById(iconId);
+  if (!el) return;
+  var p1 = 0, p2 = 0, p3 = 0, p4 = 0;
+
+  el.onmousedown = function(e) {
+    e.preventDefault();
+    p3 = e.clientX;
+    p4 = e.clientY;
+
+    document.onmousemove = function(ev) {
+      ev.preventDefault();
+      p1 = p3 - ev.clientX;
+      p2 = p4 - ev.clientY;
+      p3 = ev.clientX;
+      p4 = ev.clientY;
+      el.style.top = (el.offsetTop - p2) + 'px';
+      el.style.left = (el.offsetLeft - p1) + 'px';
+    };
+
+    document.onmouseup = function() {
+      document.onmouseup = null;
+      document.onmousemove = null;
+      var trashIcon = document.getElementById('trashid');
+      if (!trashIcon || iconId === 'trashid' || iconId === 'settingsdiv') return;
+      var tRect = trashIcon.getBoundingClientRect();
+      var r = el.getBoundingClientRect();
+      var overlap = !(r.right < tRect.left || r.left > tRect.right || r.bottom < tRect.top || r.top > tRect.bottom);
+      if (overlap) {
+        el.style.display = 'none';
+        trashStorage.push({
+          name: label,
+          content: content,
+          iconId: iconId,
+          deletedAt: new Date().toLocaleDateString()
+        });
+        saveTrashStorage();
+        renderTrashItems();
+      }
+    };
+  };
+}
+
+makeDesktopIconDraggable('trashid', 'Trash Bin', '');
+makeDesktopIconDraggable('settingsdiv', 'Settings', '');
+makeDesktopIconDraggable('notepaddiv', 'Notepad Shortcut', 'Shortcut to Notepad.exe');
+makeDesktopIconDraggable('browserdiv', 'Browser Shortcut', 'Shortcut to Browser.exe');
+makeDesktopIconDraggable('downloadButtondiv', 'WebApp Installer', 'Windows 10 Simulator WebApp');
+
+var originalIconPositions = {
+  trashid: { top: '20px', left: '28px' },
+  settingsdiv: { top: '110px', left: '33px' },
+  notepaddiv: { top: '199px', left: '33px' },
+  browserdiv: { top: '290px', left: '33px' },
+  downloadButtondiv: { top: '380px', left: '0px' }
+};
+
+function sendIconToOriginalSpot(iconId) {
+  var el = document.getElementById(iconId);
+  if (!el) return;
+  var pos = originalIconPositions[iconId];
+  if (pos) {
+    el.style.top = pos.top;
+    el.style.left = pos.left;
+  }
+  el.style.display = 'inline-block';
+}
+
+function renderTrashItems() {
+  var box = document.getElementById('trashItemsList');
+  var title = document.getElementById('trashTitle');
+  if (title) title.innerText = 'Trash Bin (' + trashStorage.length + ')';
+  if (!box) return;
+  if (trashStorage.length === 0) {
+    box.innerHTML = 'Trash bin is empty';
+    return;
+  }
+  box.innerHTML = '';
+  trashStorage.forEach(function(item, idx) {
+    var row = document.createElement('div');
+    row.style.cssText = 'display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #ccc; gap: 6px;';
+
+    var info = document.createElement('div');
+    info.style.cssText = 'overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1;';
+    var preview = item.content ? item.content.slice(0, 35) : 'Empty file';
+    info.innerHTML = '<b>' + item.name + '</b><br><span style="font-size: 10px; color: #555;">' + preview + '</span>';
+
+    var btns = document.createElement('div');
+    btns.style.cssText = 'display: flex; gap: 4px;';
+
+    var restBtn = document.createElement('button');
+    restBtn.innerText = 'Restore';
+    restBtn.style.cssText = 'background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 10px; font-weight: bold; padding: 1px 8px;';
+    restBtn.onclick = function() {
+      if (item.iconId) {
+        sendIconToOriginalSpot(item.iconId);
+      } else if (item.fromDesktop) {
+        desktopFiles.push({
+          id: 'deskFile_' + Date.now(),
+          name: item.name,
+          content: item.content,
+          top: (60 + (desktopFiles.length * 85) % 340) + 'px',
+          left: '130px'
+        });
+        saveDesktopFiles();
+        renderDesktopFiles();
+      } else {
+        var ta = document.getElementById('noteText');
+        if (ta) {
+          ta.value = item.content;
+          localStorage.setItem('win10Note', item.content);
+        }
+        exitTrash();
+        showNotepad();
+      }
+      trashStorage.splice(idx, 1);
+      saveTrashStorage();
+      renderTrashItems();
+    };
+
+    var delBtn = document.createElement('button');
+    delBtn.innerText = 'Delete';
+    delBtn.style.cssText = 'background-color: red; color: white; border-radius: 15px; border: 2px solid red; cursor: pointer; font-size: 10px; font-weight: bold; padding: 1px 8px;';
+    delBtn.onclick = function() {
+      trashStorage.splice(idx, 1);
+      saveTrashStorage();
+      renderTrashItems();
+    };
+
+    btns.appendChild(restBtn);
+    btns.appendChild(delBtn);
+    row.appendChild(info);
+    row.appendChild(btns);
+    box.appendChild(row);
+  });
+}
+
+
+var windowSavedBounds = {};
+
+function toggleMaximizeWindow(winId) {
+  var win = document.getElementById(winId);
+  if (!win) return;
+  if (typeof bringWindowToFront === 'function') bringWindowToFront(winId);
+
+  if (win.dataset.maximized === 'true') {
+    var prev = windowSavedBounds[winId] || {};
+    win.style.width = prev.width || '';
+    win.style.height = prev.height || '';
+    win.style.maxWidth = prev.maxWidth || '';
+    win.style.maxHeight = prev.maxHeight || '';
+    win.style.top = prev.top || '50%';
+    win.style.left = prev.left || '50%';
+    win.style.transform = prev.transform || 'translate(-50%, -50%)';
+    win.style.borderRadius = prev.borderRadius || '5px';
+    win.dataset.maximized = 'false';
+  } else {
+    windowSavedBounds[winId] = {
+      width: win.style.width,
+      height: win.style.height,
+      maxWidth: win.style.maxWidth,
+      maxHeight: win.style.maxHeight,
+      top: win.style.top,
+      left: win.style.left,
+      transform: win.style.transform,
+      borderRadius: win.style.borderRadius
+    };
+    var tb = document.getElementById('taskbardiv');
+    var tbAtTop = tb && tb.style.top === '0px';
+    win.style.top = tbAtTop ? '40px' : '0px';
+    win.style.left = '0px';
+    win.style.width = '100vw';
+    win.style.height = 'calc(100vh - 40px)';
+    win.style.maxWidth = '100vw';
+    win.style.maxHeight = 'calc(100vh - 40px)';
+    win.style.transform = 'none';
+    win.style.borderRadius = '0px';
+    win.dataset.maximized = 'true';
+  }
+}
+
+function minimizeWindow(winId) {
+  var win = document.getElementById(winId);
+  if (win) win.style.display = 'none';
+}
+
+function attachWindowControls() {
+  var targets = [
+    ['settingsid', 'settingsexit'],
+    ['notePad', 'exitNotepad'],
+    ['trashdiv', 'trashexit'],
+    ['browserWin', 'exitBrowser'],
+    ['aboutPcWin', null],
+    ['explorerWin', null],
+    ['taskMgrWin', null],
+    ['calcWin', null],
+    ['cmdWin', null],
+    ['paintWin', null],
+    ['newfeatures', null]
+  ];
+
+  targets.forEach(function(pair) {
+    var win = document.getElementById(pair[0]);
+    if (!win || win.dataset.controlsAdded === 'true') return;
+    var closeEl = pair[1] ? document.getElementById(pair[1]) : win.querySelector('h4');
+    if (!closeEl || !closeEl.parentElement) return;
+
+    win.dataset.controlsAdded = 'true';
+    var parent = closeEl.parentElement;
+
+    var wrap = document.createElement('span');
+    wrap.style.cssText = 'display: inline-flex; align-items: center; gap: 6px; margin-left: 6px;';
+
+    var minBtn = document.createElement('span');
+    minBtn.innerText = '_';
+    minBtn.title = 'Minimize';
+    minBtn.style.cssText = 'cursor: pointer; font-weight: bold; font-size: 14px; padding: 0 4px; color: black;';
+    minBtn.onclick = function(e) {
+      e.stopPropagation();
+      minimizeWindow(pair[0]);
+    };
+
+    var maxBtn = document.createElement('span');
+    maxBtn.innerText = '[]';
+    maxBtn.title = 'Maximize / Restore';
+    maxBtn.style.cssText = 'cursor: pointer; font-weight: bold; font-size: 12px; padding: 0 4px; color: black;';
+    maxBtn.onclick = function(e) {
+      e.stopPropagation();
+      toggleMaximizeWindow(pair[0]);
+    };
+
+    parent.insertBefore(wrap, closeEl);
+    wrap.appendChild(minBtn);
+    wrap.appendChild(maxBtn);
+    wrap.appendChild(closeEl);
+  });
+}
+
+attachWindowControls();
+
+var minimizedWindows = {};
+
+function minimizeWindow(winId) {
+  var win = document.getElementById(winId);
+  if (win) {
+    win.style.display = 'none';
+    minimizedWindows[winId] = true;
+    updateTaskbarUnderglow();
+  }
+}
+
+function updateTaskbarUnderglow() {
+  var appMap = [
+    ['notePad', 'showNotepad'],
+    ['browserWin', 'showBrowser'],
+    ['settingsid', 'showSettings'],
+    ['trashdiv', 'showTrash']
+  ];
+
+  appMap.forEach(function(pair) {
+    var win = document.getElementById(pair[0]);
+    var tbBtn = document.querySelector('#taskbardiv div[onclick*="' + pair[1] + '"]');
+    if (!tbBtn) return;
+
+    var isVisible = win && win.style.display !== 'none';
+    var isMinimized = !!minimizedWindows[pair[0]];
+
+    if (isVisible) {
+      tbBtn.style.boxSizing = 'border-box';
+      tbBtn.style.borderBottom = '3px solid #66b2ff';
+      tbBtn.style.backgroundColor = 'rgba(255, 255, 255, 0.14)';
+      tbBtn.style.boxShadow = 'inset 0 -6px 10px -4px rgba(102, 178, 255, 0.75)';
+      minimizedWindows[pair[0]] = false;
+    } else if (isMinimized) {
+      tbBtn.style.boxSizing = 'border-box';
+      tbBtn.style.borderBottom = '2px solid #66b2ff';
+      tbBtn.style.backgroundColor = 'rgba(255, 255, 255, 0.05)';
+      tbBtn.style.boxShadow = 'none';
+    } else {
+      tbBtn.style.borderBottom = 'none';
+      tbBtn.style.backgroundColor = 'transparent';
+      tbBtn.style.boxShadow = 'none';
+    }
+  });
+}
+
+setInterval(updateTaskbarUnderglow, 250);
+updateTaskbarUnderglow();
+
+function lockNow() {
+    document.getElementById('newfeatures').style.display = 'none';
+    if (typeof closeAllSystemOverlays === 'function') closeAllSystemOverlays();
+    setElDisplay('desktopdiv', 'none');
+    setElDisplay('taskbardiv', 'none');
+    setElDisplay('windowslogo', 'none');
+    setElDisplay('menudiv', 'none');
+    setElDisplay('winPowerMenu', 'none');
+    setElDisplay('logindiv', 'block');
+    setBgColor('#ADD8E6');
+}
+var topZIndex = 1005;
+
+function bringWindowToFront(id) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  topZIndex++;
+  el.style.zIndex = topZIndex;
+}
+
+var appWindowIds = [
+  'settingsid',
+  'notePad',
+  'trashdiv',
+  'browserWin',
+  'newfeatures',
+  'aboutPcWin',
+  'explorerWin',
+  'taskMgrWin',
+  'calcWin',
+  'cmdWin',
+  'paintWin'
+];
+
+appWindowIds.forEach(function(id) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  el.addEventListener('mousedown', function() {
+    bringWindowToFront(id);
+  });
+});
+
+function showSettings() { setElDisplay('settingsid', 'block'); setElDisplay('newfeatures', 'none'); bringWindowToFront('settingsid'); }
+function showNotepad() { setElDisplay('notePad', 'block'); setElDisplay('newfeatures', 'none'); bringWindowToFront('notePad'); }
+function showTrash() { renderTrashItems(); setElDisplay('trashdiv', 'block'); setElDisplay('menudiv', 'none'); setElDisplay('newfeatures', 'none'); bringWindowToFront('trashdiv'); }
+function showBrowser() { setElDisplay('browserWin', 'block'); setElDisplay('newfeatures', 'none'); bringWindowToFront('browserWin'); if (typeof loadBrowserEnv === 'function') loadBrowserEnv(); }
+
+
+function logOut() {
+    var nf = document.getElementById('newfeatures');
+    if (nf) nf.style.display = 'none';
+    setElDisplay('desktopdiv', 'none');
+    setElDisplay('taskbardiv', 'none');
+    setElDisplay('windowslogo', 'none');
+    setElDisplay('menudiv', 'none');
+    setElDisplay('winPowerMenu', 'none');
+    setElDisplay('loggingoutscreendiv', 'block');
+    setBgColor('#ADD8E6');
+    setTimeout(function() {
+        var nf2 = document.getElementById('newfeatures');
+        if (nf2) nf2.style.display = 'none';
+        setElDisplay('loggingoutscreendiv', 'none');
+        setElDisplay('logindiv', 'block');
+        setBgColor('#ADD8E6');
+    }, 3000);
+}
+
+var npIcon = document.getElementById('notepaddiv');
+if (npIcon) npIcon.style.display = 'inline-block';
+
+function checkDropOnTrash(e) {
+  var trashIcon = document.getElementById('trashid');
+  var desk = document.getElementById('desktopdiv');
+  if (!trashIcon || !desk || desk.style.display === 'none') return;
+  if (!e || !e.target || !e.target.closest('#desktopdiv')) return;
+
+  var tRect = trashIcon.getBoundingClientRect();
+  if (tRect.width === 0 || tRect.height === 0) return;
+
+  var icons = [
+    ['notepaddiv', 'Notepad Shortcut', 'Shortcut to Notepad.exe'],
+    ['browserdiv', 'Browser Shortcut', 'Shortcut to Browser.exe'],
+    ['downloadButtondiv', 'WebApp Installer', 'Windows 10 Simulator WebApp']
+  ];
+  icons.forEach(function(item) {
+    var el = document.getElementById(item[0]);
+    if (!el || el.style.display === 'none') return;
+    if (!e.target.closest('#' + item[0])) return;
+    var r = el.getBoundingClientRect();
+    var overlap = !(r.right < tRect.left || r.left > tRect.right || r.bottom < tRect.top || r.top > tRect.bottom);
+    if (overlap) {
+      el.style.display = 'none';
+      trashStorage.push({
+        name: item[1],
+        content: item[2],
+        iconId: item[0],
+        deletedAt: new Date().toLocaleDateString()
+      });
+      localStorage.setItem('win10Trash', JSON.stringify(trashStorage));
+      renderTrashItems();
+    }
+  });
+}
+
+document.removeEventListener('mouseup', checkDropOnTrash);
+document.addEventListener('mouseup', checkDropOnTrash);
+
+
+
+function restartSim() {
+    hideAllUpdates();
+    if (typeof closeAllSystemOverlays === 'function') closeAllSystemOverlays();
+    setElDisplay('desktopdiv', 'none');
+    setElDisplay('taskbardiv', 'none');
+    setElDisplay('windowslogo', 'none');
+    var sub = document.getElementById('powerSubText');
+    if (sub) sub.innerText = 'Preparing to restart Windows...';
+    setElDisplay('shutdownId', 'block');
+    setBgColor('#005a9e');
+    startPowerDots('Restarting');
+    setTimeout(function() {
+        clearInterval(dotTimer);
+        turnOn();
+    }, 2800);
+}
+
+function shutDown() {
+    hideAllUpdates();
+    if (typeof closeAllSystemOverlays === 'function') closeAllSystemOverlays();
+    setElDisplay('desktopdiv', 'none');
+    setElDisplay('taskbardiv', 'none');
+    setElDisplay('windowslogo', 'none');
+    var sub = document.getElementById('powerSubText');
+    if (sub) sub.innerText = 'Please do not turn off your computer.';
+    setElDisplay('shutdownId', 'block');
+    setBgColor('#005a9e');
+    startPowerDots('Shutting down');
+    setTimeout(function() {
+        clearInterval(dotTimer);
+        setElDisplay('shutdownId', 'none');
+        setElDisplay('systemhasshutDown', 'block');
+        setBgColor('black');
+    }, 3000);
+}
+
+hideAllUpdates();
+
+
+
     function shutDown(){
       document.getElementById('shutdownId').style.display='block';
       document.getElementById('desktopdiv').style.display='none';
@@ -337,6 +1575,2056 @@ setTimeout(function(){
     function startDownload(){
       window.location.href = "/download/webapp";
     }
+
+
+function setElDisplay(id, val) {
+    var el = document.getElementById(id);
+    if (el) el.style.display = val;
+}
+
+function setBgColor(color) {
+    var body = document.getElementById('internals');
+    if (body) {
+        body.style.backgroundImage = 'none';
+        body.style.backgroundColor = color;
+    }
+}
+
+function closeAllSystemOverlays() {
+    setElDisplay('winPowerMenu', 'none');
+    setElDisplay('menudiv', 'none');
+    setElDisplay('newfeatures', 'none');
+    setElDisplay('calendarPopup', 'none');
+    setElDisplay('actionCenterPopup', 'none');
+    setElDisplay('taskViewOverlay', 'none');
+    if (typeof minimizeAllWindows === 'function') minimizeAllWindows();
+}
+
+function addCustomTrash() {
+  var name = prompt('Enter file name to put in Trash:', 'old_file.txt');
+  if (!name || !name.trim()) return;
+  var text = prompt('Enter file content (optional):', 'Deleted file content');
+  trashStorage.push({
+    name: name.trim(),
+    content: text || '',
+    deletedAt: new Date().toLocaleDateString()
+  });
+  localStorage.setItem('win10Trash', JSON.stringify(trashStorage));
+  renderTrashItems();
+}
+
+function addCustomTrashItem() {
+  addCustomTrash();
+}
+
+
+var trashStorage = [];
+try {
+  trashStorage = JSON.parse(localStorage.getItem('win10Trash') || '[]');
+  if (!Array.isArray(trashStorage)) trashStorage = [];
+} catch (e) {
+  trashStorage = [];
+}
+
+function saveTrashStorage() {
+  localStorage.setItem('win10Trash', JSON.stringify(trashStorage));
+}
+
+function addCustomTrash() {
+  var name = prompt('Enter file name to put in Trash:', 'old_file.txt');
+  if (!name || !name.trim()) return;
+  var text = prompt('Enter file content (optional):', 'Deleted file content');
+  trashStorage.push({
+    name: name.trim(),
+    content: text || '',
+    deletedAt: new Date().toLocaleDateString()
+  });
+  saveTrashStorage();
+  renderTrashItems();
+}
+
+function moveNoteToTrash() {
+  var ta = document.getElementById('noteText');
+  if (!ta || !ta.value.trim()) return;
+  trashStorage.push({
+    name: 'Note_' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + '.txt',
+    content: ta.value,
+    deletedAt: new Date().toLocaleDateString()
+  });
+  saveTrashStorage();
+  ta.value = '';
+  localStorage.removeItem('win10Note');
+  renderTrashItems();
+}
+
+function emptyTrashBin() {
+  trashStorage = [];
+  localStorage.removeItem('win10Trash');
+  renderTrashItems();
+}
+
+function renderTrashItems() {
+  var box = document.getElementById('trashItemsList');
+  var title = document.getElementById('trashTitle');
+  if (title) title.innerText = 'Trash Bin (' + trashStorage.length + ')';
+  if (!box) return;
+  if (trashStorage.length === 0) {
+    box.innerHTML = 'Trash bin is empty';
+    return;
+  }
+  box.innerHTML = '';
+  trashStorage.forEach(function(item, idx) {
+    var row = document.createElement('div');
+    row.style.cssText = 'display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #ccc; gap: 6px;';
+
+    var info = document.createElement('div');
+    info.style.cssText = 'overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1;';
+    var preview = item.content ? item.content.slice(0, 35) : 'Empty file';
+    info.innerHTML = '<b>' + item.name + '</b><br><span style="font-size: 10px; color: #555;">' + preview + '</span>';
+
+    var btns = document.createElement('div');
+    btns.style.cssText = 'display: flex; gap: 4px;';
+
+    var restBtn = document.createElement('button');
+    restBtn.innerText = 'Restore';
+    restBtn.style.cssText = 'background-color: black; color: white; border-radius: 15px; border: 2px solid black; cursor: pointer; font-size: 10px; font-weight: bold; padding: 1px 8px;';
+    restBtn.onclick = function() {
+      if (item.iconId) {
+        var ic = document.getElementById(item.iconId);
+        if (ic) ic.style.display = 'inline-block';
+      } else {
+        var ta = document.getElementById('noteText');
+        if (ta) {
+          ta.value = item.content;
+          localStorage.setItem('win10Note', item.content);
+        }
+        exitTrash();
+        showNotepad();
+      }
+      trashStorage.splice(idx, 1);
+      saveTrashStorage();
+      renderTrashItems();
+    };
+
+    var delBtn = document.createElement('button');
+    delBtn.innerText = 'Delete';
+    delBtn.style.cssText = 'background-color: red; color: white; border-radius: 15px; border: 2px solid red; cursor: pointer; font-size: 10px; font-weight: bold; padding: 1px 8px;';
+    delBtn.onclick = function() {
+      trashStorage.splice(idx, 1);
+      saveTrashStorage();
+      renderTrashItems();
+    };
+
+    btns.appendChild(restBtn);
+    btns.appendChild(delBtn);
+    row.appendChild(info);
+    row.appendChild(btns);
+    box.appendChild(row);
+  });
+}
+
+function restoreAllTrash() {
+  if (trashStorage.length === 0) return;
+  var notes = [];
+  trashStorage.forEach(function(item) {
+    if (item.iconId) {
+      var ic = document.getElementById(item.iconId);
+      if (ic) ic.style.display = 'inline-block';
+    } else if (item.content) {
+      notes.push(item.content);
+    }
+  });
+  if (notes.length > 0) {
+    var combined = notes.join('\n\n---\n\n');
+    var ta = document.getElementById('noteText');
+    if (ta) {
+      ta.value = combined;
+      localStorage.setItem('win10Note', combined);
+    }
+    showNotepad();
+  }
+  trashStorage = [];
+  localStorage.removeItem('win10Trash');
+  renderTrashItems();
+  exitTrash();
+}
+
+renderTrashItems();
+function showTrash() {
+  renderTrashItems();
+  var t = document.getElementById('trashdiv');
+  if (t) {
+    t.style.display = 'block';
+    t.style.zIndex = 1005;
+  }
+  setElDisplay('menudiv', 'none');
+  setElDisplay('newfeatures', 'none');
+}
+
+
+
+function hibernate() {
+    closeAllSystemOverlays();
+    setElDisplay('desktopdiv', 'none');
+    setElDisplay('taskbardiv', 'none');
+    setElDisplay('windowslogo', 'none');
+    setElDisplay('hibernatehi', 'block');
+    setBgColor('blue');
+    setTimeout(function() {
+        setElDisplay('hibernationmode', 'block');
+        setElDisplay('hibernatehi', 'none');
+        setBgColor('white');
+    }, 3000);
+}
+
+function nohibernation() {
+    setElDisplay('hibernationmode', 'none');
+    setElDisplay('logindiv', 'block');
+    setBgColor('#ADD8E6');
+}
+
+function restartSim() {
+    closeAllSystemOverlays();
+    setElDisplay('desktopdiv', 'none');
+    setElDisplay('taskbardiv', 'none');
+    setElDisplay('windowslogo', 'none');
+    setElDisplay('shutdownId', 'block');
+    setBgColor('blue');
+    setTimeout(function() {
+        setElDisplay('shutdownId', 'none');
+        setElDisplay('loadingscreen', 'block');
+        setBgColor('black');
+        setTimeout(function() {
+            setElDisplay('loadingscreen', 'none');
+            setElDisplay('logindiv', 'block');
+            setBgColor('#ADD8E6');
+        }, 3000);
+    }, 2500);
+}
+
+function shutDown() {
+    closeAllSystemOverlays();
+    setElDisplay('desktopdiv', 'none');
+    setElDisplay('taskbardiv', 'none');
+    setElDisplay('windowslogo', 'none');
+    setElDisplay('shutdownId', 'block');
+    setBgColor('blue');
+    setTimeout(function() {
+        setElDisplay('shutdownId', 'none');
+        setElDisplay('systemhasshutDown', 'block');
+        setBgColor('white');
+    }, 3000);
+}
+
+var bootTimer = null;
+
+function bootWindows() {
+    clearInterval(bootTimer);
+    setElDisplay('no-js', 'none');
+    if (localStorage.getItem('win10FastBoot') === 'true') {
+        document.getElementById('internals').style.backgroundColor = '#ADD8E6';
+        setElDisplay('loadingscreen', 'none');
+        setElDisplay('logindiv', 'block');
+        return;
+    }
+
+    setElDisplay('loadingscreen', 'block');
+    document.getElementById('internals').style.backgroundColor = 'black';
+
+    var bar = document.getElementById('bootProgressBar');
+    var txt = document.getElementById('bootStatusText');
+    var sub = document.getElementById('bootSubStatus');
+    var pct = 0;
+    var dots = 0;
+    if (bar) bar.style.width = '0%';
+
+    bootTimer = setInterval(function() {
+        pct += 10;
+        dots = (dots + 1) % 4;
+        if (txt) txt.innerText = 'Loading Windows' + '.'.repeat(dots);
+        if (bar) bar.style.width = Math.min(100, pct) + '%';
+        if (sub) {
+            if (pct < 40) sub.innerText = 'Checking hardware & memory...';
+            else if (pct < 80) sub.innerText = 'Loading desktop & system files...';
+            else sub.innerText = 'Almost ready...';
+        }
+    }, 280);
+
+    setTimeout(function() {
+        clearInterval(bootTimer);
+        document.getElementById('internals').style.backgroundColor = '#ADD8E6';
+        document.querySelectorAll('#loadingscreen').forEach(function(el) {
+            el.style.display = 'none';
+        });
+        setElDisplay('systemhasshutDown', 'none');
+        setElDisplay('logindiv', 'block');
+    }, 3000);
+}
+
+function turnOn() {
+    document.querySelectorAll('#systemhasshutDown').forEach(function(el) {
+        el.style.display = 'none';
+    });
+    setElDisplay('shutdownId', 'none');
+    setElDisplay('menudiv', 'none');
+    setElDisplay('taskbardiv', 'none');
+    setElDisplay('newfeatures', 'none');
+    bootWindows();
+}
+
+bootWindows();
+
+
+
+function showmenu() {
+    var menu = document.getElementById('menudiv');
+    var pwr = document.getElementById('powerMenuDiv');
+    if (pwr) pwr.style.display = 'none';
+    if (!menu) return;
+    if (menu.style.display === 'block') {
+        menu.style.display = 'none';
+    } else {
+        menu.style.display = 'block';
+        var savedUser = localStorage.getItem('win10User');
+        if (savedUser && document.getElementById('smUserTitle')) {
+            document.getElementById('smUserTitle').innerText = savedUser;
+        }
+    }
+}
+
+function togglePowerMenu() {
+    var pwr = document.getElementById('powerPopupMenu');
+    if (!pwr) return;
+    if (pwr.style.display === 'flex') {
+        pwr.style.display = 'none';
+    } else {
+        pwr.style.display = 'flex';
+    }
+}
+
+var dotTimer = null;
+
+function startPowerDots(baseLabel) {
+    clearInterval(dotTimer);
+    var el = document.getElementById('powerStatusText');
+    if (!el) return;
+    var dots = 0;
+    el.innerText = baseLabel;
+    dotTimer = setInterval(function() {
+        dots = (dots + 1) % 4;
+        el.innerText = baseLabel + '.'.repeat(dots);
+    }, 450);
+}
+
+function restartSim() {
+    closeAllSystemOverlays();
+    setElDisplay('desktopdiv', 'none');
+    setElDisplay('taskbardiv', 'none');
+    setElDisplay('windowslogo', 'none');
+    var sub = document.getElementById('powerSubText');
+    if (sub) sub.innerText = 'Preparing to restart Windows...';
+    setElDisplay('shutdownId', 'block');
+    setBgColor('#005a9e');
+    startPowerDots('Restarting');
+    setTimeout(function() {
+        clearInterval(dotTimer);
+        turnOn();
+    }, 2800);
+}
+
+
+
+
+
+let detectedDeviceType = 'Desktop PC';
+
+window.addEventListener('DOMContentLoaded', () => {
+    updateTaskbarTimeNow();
+    setInterval(updateTaskbarTimeNow, 1000);
+    detectDeviceType();
+    startLiveRamMonitor();
+
+    const aHdr = document.getElementById('aboutPcWinHeader');
+    if (aHdr) {
+        aHdr.onmousedown = function(e) {
+            if (e.target.tagName === 'H4') return;
+            e.preventDefault();
+            const el = document.getElementById('aboutPcWin');
+            let p1 = 0, p2 = 0, p3 = e.clientX, p4 = e.clientY;
+            document.onmousemove = function(ev) {
+                ev.preventDefault();
+                p1 = p3 - ev.clientX;
+                p2 = p4 - ev.clientY;
+                p3 = ev.clientX;
+                p4 = ev.clientY;
+                el.style.top = (el.offsetTop - p2) + 'px';
+                el.style.left = (el.offsetLeft - p1) + 'px';
+            };
+            document.onmouseup = function() {
+                document.onmouseup = null;
+                document.onmousemove = null;
+            };
+        };
+    }
+});
+
+function setupTaskbarClock() {
+    updateTaskbarTimeNow();
+}
+
+function updateTaskbarTimeNow() {
+    const clk = document.getElementById('tbClock');
+    if (!clk) return;
+    const now = new Date();
+    const use24 = typeof is24Hour !== 'undefined' ? is24Hour : false;
+    const useSec = typeof clockSeconds !== 'undefined' ? clockSeconds : false;
+    const showDate = typeof showTbDate !== 'undefined' ? showTbDate : true;
+    const opts = { hour: '2-digit', minute: '2-digit', hour12: !use24 };
+    if (useSec) opts.second = '2-digit';
+    const timeStr = now.toLocaleTimeString([], opts);
+    const dateStr = now.toLocaleDateString();
+    clk.innerHTML = showDate ? `<div>${timeStr}</div><div style="font-size: 10px;">${dateStr}</div>` : `<div>${timeStr}</div>`;
+
+    const bigT = document.getElementById('calBigTime');
+    const bigD = document.getElementById('calBigDate');
+    if (bigT) bigT.innerText = now.toLocaleTimeString();
+    if (bigD) bigD.innerText = now.toDateString();
+}
+
+function runTaskbarSearch() {
+    const q = document.getElementById('tbSearchInput').value.trim().toLowerCase();
+    document.getElementById('tbSearchInput').value = '';
+    if (!q) return;
+    if (q.includes('note')) showNotepad();
+    else if (q.includes('set')) showSettings();
+    else if (q.includes('trash') || q.includes('bin')) showTrash();
+    else if (q.includes('brow') && typeof showBrowser === 'function') showBrowser();
+    else if (q.includes('spec') || q.includes('pc')) toggleAboutPcPopup();
+    else if (q.includes('dark') && typeof enableDarkMode === 'function') enableDarkMode();
+    else if (q.includes('light') && typeof enableLightMode === 'function') enableLightMode();
+    else if (q.includes('shut')) shutDown();
+    else if (q.includes('log')) logOut();
+    else alert('No app found for: ' + q);
+}
+
+function toggleCalendarPopup() {
+    const ac = document.getElementById('actionCenterPopup');
+    if (ac) ac.style.display = 'none';
+    const cal = document.getElementById('calendarPopup');
+    if (!cal) return;
+    cal.style.display = cal.style.display === 'none' ? 'block' : 'none';
+    updateTaskbarTimeNow();
+}
+
+function minimizeAllWindows() {
+    ['notePad', 'settingsid', 'trashdiv', 'browserWin', 'newfeatures', 'aboutPcWin'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = 'none';
+    });
+    const menu = document.getElementById('menudiv');
+    if (menu) menu.style.display = 'none';
+    const cal = document.getElementById('calendarPopup');
+    if (cal) cal.style.display = 'none';
+    const ac = document.getElementById('actionCenterPopup');
+    if (ac) ac.style.display = 'none';
+}
+
+function toggleTaskView() {
+    const tv = document.getElementById('taskViewOverlay');
+    const cards = document.getElementById('taskViewCards');
+    if (!tv || !cards) return;
+    if (tv.style.display === 'flex') {
+        tv.style.display = 'none';
+        return;
+    }
+    cards.innerHTML = '';
+    const wins = [
+        ['notePad', 'Notepad'],
+        ['settingsid', 'Settings'],
+        ['trashdiv', 'Trash Bin'],
+        ['browserWin', 'Browser'],
+        ['aboutPcWin', 'System Info'],
+        ['newfeatures', 'Updates']
+    ];
+    let count = 0;
+    wins.forEach(([id, title]) => {
+        const el = document.getElementById(id);
+        if (el && el.style.display !== 'none') {
+            count++;
+            const card = document.createElement('div');
+            card.style.cssText = 'background: gray; color: black; border: 2px solid black; border-radius: 5px; width: 150px; height: 100px; display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; font-weight: bold;';
+            card.innerText = title;
+            card.onclick = () => {
+                tv.style.display = 'none';
+                el.style.zIndex = 1005;
+            };
+            cards.appendChild(card);
+        }
+    });
+    if (count === 0) cards.innerText = 'No open windows right now';
+    tv.style.display = 'flex';
+}
+
+async function detectDeviceType() {
+    let isLaptop = false;
+    let batText = '🔌 AC Power (No Battery)';
+    let trayBatText = '🔌 AC';
+
+    const hasTouch = navigator.maxTouchPoints > 0;
+    const isMobileUA = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+    if (navigator.getBattery) {
+        try {
+            const bat = await navigator.getBattery();
+            const hasRealBattery = !(bat.charging && bat.chargingTime === 0 && bat.dischargingTime === Infinity && bat.level === 1 && !hasTouch);
+            if (hasRealBattery || isMobileUA) {
+                isLaptop = true;
+                const pct = Math.round(bat.level * 100);
+                const icon = bat.charging ? '⚡' : '🔋';
+                batText = `${icon} ${pct}% (${bat.charging ? 'Charging' : 'On Battery'})`;
+                trayBatText = `${icon}${pct}%`;
+                bat.addEventListener('levelchange', detectDeviceType);
+                bat.addEventListener('chargingchange', detectDeviceType);
+            }
+        } catch (e) {}
+    }
+
+    if (isMobileUA) detectedDeviceType = 'Mobile / Tablet';
+    else if (isLaptop) detectedDeviceType = 'Laptop';
+    else detectedDeviceType = 'Desktop PC';
+
+    const shortLabel = isLaptop ? '💻 Laptop' : (isMobileUA ? '📱 Mobile' : '🖥️ PC');
+    const trayDev = document.getElementById('trayDevice');
+    const trayBat = document.getElementById('trayBat');
+    const batBadge = document.getElementById('batBadge');
+    const bigBadge = document.getElementById('deviceBigBadge');
+
+    if (trayDev) trayDev.innerText = shortLabel;
+    if (trayBat) trayBat.innerText = trayBatText;
+    if (batBadge) batBadge.innerText = isLaptop ? trayBatText : 'PC • AC';
+    if (bigBadge) bigBadge.innerText = `${shortLabel} Detected`;
+
+    const cores = navigator.hardwareConcurrency || 'Unknown';
+    const mem = navigator.deviceMemory ? navigator.deviceMemory + ' GB' : 'Standard';
+    const res = `${window.screen.width}x${window.screen.height}`;
+    const platform = navigator.platform || 'Win32';
+    const specsBox = document.getElementById('hardwareSpecsBox');
+    if (specsBox) {
+        specsBox.innerHTML = `
+            <div>Form Factor: ${detectedDeviceType}</div>
+            <div>Power Source: ${batText}</div>
+            <div>CPU Threads: ${cores} Logical Cores</div>
+            <div>System Memory: ${mem}</div>
+            <div>Display Resolution: ${res}</div>
+            <div>OS Architecture: ${platform}</div>
+        `;
+    }
+}
+
+function toggleAboutPcPopup() {
+    const win = document.getElementById('aboutPcWin');
+    if (!win) return;
+    win.style.display = win.style.display === 'none' ? 'block' : 'none';
+    if (win.style.display === 'block') detectDeviceType();
+}
+
+function startLiveRamMonitor() {
+    setInterval(() => {
+        const ramEl = document.getElementById('trayRam');
+        if (!ramEl) return;
+        let openCount = 0;
+        ['notePad', 'settingsid', 'trashdiv', 'browserWin', 'aboutPcWin'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el && el.style.display !== 'none') openCount++;
+        });
+        const base = 22 + (openCount * 6) + Math.floor(Math.random() * 4);
+        ramEl.innerText = `RAM ${base}%`;
+    }, 2500);
+}
+
+function takeScreenshotFlash() {
+    if (typeof playBeep === 'function') playBeep(880, 0.08);
+    const flash = document.createElement('div');
+    flash.style.cssText = 'position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: white; opacity: 0.85; z-index: 99999; pointer-events: none; transition: opacity 0.35s;';
+    document.body.appendChild(flash);
+    setTimeout(() => { flash.style.opacity = '0'; }, 30);
+    setTimeout(() => {
+        flash.remove();
+        if (typeof pushNotification === 'function') {
+            pushNotification('Snip & Sketch', 'Screenshot captured to clipboard.');
+        }
+    }, 400);
+}
+
+let focusAssistOn = false;
+let tilesCollapsed = false;
+
+function toggleActionCenter() {
+    const cal = document.getElementById('calendarPopup');
+    if (cal) cal.style.display = 'none';
+    const ac = document.getElementById('actionCenterPopup');
+    if (!ac) return;
+    ac.style.display = ac.style.display === 'flex' ? 'none' : 'flex';
+    const tb = document.getElementById('taskbardiv');
+    if (tb && tb.style.top === '0px') {
+        ac.style.top = '40px';
+    } else {
+        ac.style.top = '0';
+    }
+    updateNotifCount();
+}
+
+function pushNotification(title, message) {
+    if (focusAssistOn) return;
+    const list = document.getElementById('notifList');
+    if (!list) return;
+    if (list.innerText.trim() === 'No new notifications') list.innerHTML = '';
+    const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const card = document.createElement('div');
+    card.className = 'ac-notif';
+    card.style.cssText = 'background: #2b2b2b; border: 1px solid #3d3d3d; border-radius: 4px; padding: 8px 10px; text-align: left; font-size: 11px;';
+    card.innerHTML = `
+        <div style="display: flex; justify-content: space-between; font-weight: bold; color: #66b2ff; margin-bottom: 2px;">
+            <span>${title} • ${time}</span>
+            <span onclick="this.parentElement.parentElement.remove(); updateNotifCount();" style="cursor: pointer; color: #999;">✕</span>
+        </div>
+        <div style="color: #ddd;">${message}</div>
+    `;
+    list.insertBefore(card, list.firstChild);
+    updateNotifCount();
+    if (typeof playBeep === 'function') playBeep(880, 0.08);
+}
+
+function clearAllNotifications() {
+    const list = document.getElementById('notifList');
+    if (list) list.innerHTML = '<div style="color: #888; font-size: 11px; text-align: center; margin-top: 20px;">No new notifications</div>';
+    updateNotifCount();
+}
+
+function updateNotifCount() {
+    const count = document.querySelectorAll('#notifList .ac-notif').length;
+    const badge = document.getElementById('notifBadgeCount');
+    if (badge) {
+        badge.innerText = count;
+        badge.style.display = count > 0 ? 'inline-block' : 'none';
+    }
+}
+
+function qaToggle(btnId, label, actionFn, defaultActive = true) {
+    const btn = document.getElementById(btnId);
+    if (!btn) return;
+    const isActive = btn.style.background.includes('0, 120, 215') || btn.style.background === '#0078d7';
+    const nextState = !isActive;
+    btn.style.background = nextState ? '#0078d7' : '#2d2d2d';
+    if (actionFn) actionFn();
+    pushNotification('System Toggle', `${label} turned ${nextState ? 'On' : 'Off'}.`);
+}
+
+function toggleFocusAssist() {
+    focusAssistOn = !focusAssistOn;
+    const btn = document.getElementById('qaFocus');
+    const lbl = document.getElementById('focusStatusLbl');
+    if (btn) btn.style.background = focusAssistOn ? '#0078d7' : '#2d2d2d';
+    if (lbl) lbl.innerText = focusAssistOn ? 'Focus Assist: Priority Only' : 'Focus Assist: Off';
+}
+
+function toggleQuickTiles() {
+    tilesCollapsed = !tilesCollapsed;
+    const grid = document.getElementById('acQuickTiles');
+    const btn = document.getElementById('acCollapseBtn');
+    if (grid) grid.style.display = tilesCollapsed ? 'none' : 'grid';
+    if (btn) btn.innerText = tilesCollapsed ? 'Expand' : 'Collapse';
+}
+
+function syncBrightness(val) {
+    document.getElementById('acBrightVal').innerText = val + '%';
+    const sSlider = document.getElementById('brightSlider');
+    if (sSlider) sSlider.value = val;
+    if (typeof setBrightness === 'function') setBrightness(val);
+    else {
+        const body = document.getElementById('internals');
+        if (body) body.style.filter = `brightness(${val}%)`;
+    }
+}
+
+
+const avatars = ['👤', '😎', '💻', '🚀', '🐱', '🤖', '🎮', '⭐'];
+const regions = ['United States', 'Latvia', 'United Kingdom', 'Germany', 'Japan', 'Canada'];
+let avatarIdx = 0;
+let regionIdx = 0;
+let tbAtTop = false;
+let tbLight = false;
+let menuLight = false;
+let clockEnabled = true;
+let clockSeconds = false;
+let is24Hour = false;
+let showTbDate = false;
+let largeIcons = false;
+let iconLabelsOn = true;
+let iconsHidden = false;
+let sysMono = false;
+let roundWindows = false;
+let nightLight = false;
+let grayMode = false;
+let highContrast = false;
+let invertMode = false;
+let winShadows = true;
+let soundsOn = true;
+let clickSfx = false;
+let sysVol = 0.1;
+let wifiOn = true;
+let airplaneOn = false;
+let btOn = true;
+let hsOn = false;
+let fwOn = true;
+let stealthOn = false;
+let autoLogin = false;
+let fastBoot = false;
+let batterySaver = false;
+let ssEnabled = false;
+let ssTimer = null;
+let rainbowTimer = null;
+let rainbowHue = 0;
+let bootTime = Date.now();
+let cursorMode = 0;
+
+window.addEventListener('DOMContentLoaded', () => {
+    const savedBg = localStorage.getItem('win10Bg');
+    const savedBgImg = localStorage.getItem('win10BgImg');
+    if (savedBgImg) {
+        document.getElementById('internals').style.backgroundImage = savedBgImg;
+        document.getElementById('internals').style.backgroundSize = 'cover';
+        document.getElementById('resetBack').style.display = 'block';
+    } else if (savedBg) {
+        document.getElementById('internals').style.backgroundColor = savedBg;
+        if (savedBg !== 'white' && savedBg !== '#121212') {
+            document.getElementById('resetBack').style.display = 'block';
+        }
+    }
+
+    if (localStorage.getItem('win10Theme') === 'dark') enableDarkMode(false);
+    const savedWinColor = localStorage.getItem('win10WinColor');
+    if (savedWinColor) setWindowColor(savedWinColor, false);
+
+    const savedBright = localStorage.getItem('win10Bright');
+    if (savedBright) {
+        document.getElementById('brightSlider').value = savedBright;
+        setBrightness(savedBright, false);
+    }
+
+    const savedAvatar = localStorage.getItem('win10Avatar');
+    if (savedAvatar) {
+        document.getElementById('profileAvatar').innerText = savedAvatar;
+        avatarIdx = Math.max(0, avatars.indexOf(savedAvatar));
+    }
+
+    const savedUser = localStorage.getItem('win10User');
+    const savedEmail = localStorage.getItem('win10Email');
+    if (savedUser) {
+        document.getElementById('profileName').innerText = savedUser;
+        const loginH2 = document.querySelector('#logindiv h2');
+        if (loginH2) loginH2.innerText = savedUser;
+    }
+    if (savedEmail) document.getElementById('profileEmail').innerText = savedEmail;
+
+    if (localStorage.getItem('win10Pass')) {
+        document.getElementById('loginPassStatus').innerText = 'Login Password: Active • Firewall: On';
+        injectLoginPasswordInput();
+    }
+
+    if (localStorage.getItem('win10AutoLogin') === 'true') {
+        autoLogin = true;
+        document.getElementById('autoLoginBtn').innerText = 'Auto-Login: On';
+    }
+
+    if (localStorage.getItem('win10FastBoot') === 'true') {
+        fastBoot = true;
+        document.getElementById('fastBootBtn').innerText = 'Fast Boot: On';
+        document.getElementById('loadingscreen').style.display = 'none';
+        if (autoLogin) login();
+        else document.getElementById('logindiv').style.display = 'block';
+    } else if (autoLogin) {
+        setTimeout(() => { login(); }, 3050);
+    }
+
+    setupTaskbarClock();
+    setupScreensaverOverlay();
+    updateStorageStats();
+    initBatteryMonitor();
+
+    const sHdr = document.getElementById('settingsidHeader');
+    if (sHdr) {
+        sHdr.onmousedown = function(e) {
+            if (e.target.id === 'settingsexit') return;
+            e.preventDefault();
+            const el = document.getElementById('settingsid');
+            let p1 = 0, p2 = 0, p3 = e.clientX, p4 = e.clientY;
+            document.onmousemove = function(ev) {
+                ev.preventDefault();
+                p1 = p3 - ev.clientX;
+                p2 = p4 - ev.clientY;
+                p3 = ev.clientX;
+                p4 = ev.clientY;
+                el.style.top = (el.offsetTop - p2) + 'px';
+                el.style.left = (el.offsetLeft - p1) + 'px';
+            };
+            document.onmouseup = function() {
+                document.onmouseup = null;
+                document.onmousemove = null;
+            };
+        };
+    }
+});
+function switchSettingsTab(tab) {
+    const tabs = {
+        colors: 'sTabColors', theme: 'sTabTheme', desktop: 'sTabDesktop',
+        sound: 'sTabSound', network: 'sTabNetwork', security: 'sTabSecurity',
+        privacy: 'sTabPrivacy', lang: 'sTabLang', apps: 'sTabApps', system: 'sTabSystem'
+    };
+    const panels = {
+        colors: 'sPanelColors', theme: 'sPanelTheme', desktop: 'sPanelDesktop',
+        sound: 'sPanelSound', network: 'sPanelNetwork', security: 'sPanelSecurity',
+        privacy: 'sPanelPrivacy', lang: 'sPanelLang', apps: 'sPanelApps', system: 'sPanelSystem'
+    };
+    Object.keys(tabs).forEach(k => {
+        const active = k === tab;
+        const btn = document.getElementById(tabs[k]);
+        btn.style.backgroundColor = active ? 'white' : 'black';
+        btn.style.color = active ? 'black' : 'white';
+        btn.style.borderColor = active ? 'white' : 'black';
+        document.getElementById(panels[k]).style.display = active ? (k === 'colors' ? 'block' : 'flex') : 'none';
+    });
+    if (tab === 'system') updateStorageStats();
+}
+
+function changeAvatar() {
+    avatarIdx = (avatarIdx + 1) % avatars.length;
+    const next = avatars[avatarIdx];
+    document.getElementById('profileAvatar').innerText = next;
+    localStorage.setItem('win10Avatar', next);
+}
+
+function stopRainbowIfActive() {
+    if (rainbowTimer) {
+        clearInterval(rainbowTimer);
+        rainbowTimer = null;
+        document.getElementById('rainbowBtn').innerText = 'Rainbow';
+    }
+}
+
+function setCustomBg(color) {
+    stopRainbowIfActive();
+    const body = document.getElementById('internals');
+    body.style.backgroundImage = 'none';
+    body.style.backgroundColor = color;
+    document.getElementById('resetBack').style.display = 'block';
+    localStorage.removeItem('win10BgImg');
+    localStorage.setItem('win10Bg', color);
+}
+
+function setBgImage() {
+    stopRainbowIfActive();
+    const url = prompt('Enter wallpaper image URL:');
+    if (url && url.trim() !== '') {
+        const body = document.getElementById('internals');
+        body.style.backgroundImage = `url('${url.trim()}')`;
+        body.style.backgroundSize = 'cover';
+        body.style.backgroundPosition = 'center';
+        document.getElementById('resetBack').style.display = 'block';
+        localStorage.setItem('win10BgImg', `url('${url.trim()}')`);
+    }
+}
+
+function setGradientBg() {
+    stopRainbowIfActive();
+    const grad = 'linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%)';
+    const body = document.getElementById('internals');
+    body.style.backgroundImage = grad;
+    document.getElementById('resetBack').style.display = 'block';
+    localStorage.setItem('win10BgImg', grad);
+}
+
+function setPatternBg() {
+    stopRainbowIfActive();
+    const pat = 'radial-gradient(#000 1px, transparent 1px), radial-gradient(#000 1px, #ADD8E6 1px)';
+    const body = document.getElementById('internals');
+    body.style.backgroundImage = pat;
+    body.style.backgroundSize = '20px 20px';
+    document.getElementById('resetBack').style.display = 'block';
+    localStorage.setItem('win10BgImg', pat);
+}
+
+function setMatrixBg() {
+    stopRainbowIfActive();
+    const pat = 'radial-gradient(#00ff41 1px, transparent 1px), radial-gradient(#00ff41 1px, #050505 1px)';
+    const body = document.getElementById('internals');
+    body.style.backgroundImage = pat;
+    body.style.backgroundSize = '18px 18px';
+    document.getElementById('desktopdiv').style.color = '#00ff41';
+    document.getElementById('resetBack').style.display = 'block';
+    localStorage.setItem('win10BgImg', pat);
+}
+
+function toggleRainbowBg() {
+    if (rainbowTimer) {
+        stopRainbowIfActive();
+        return;
+    }
+    document.getElementById('rainbowBtn').innerText = 'Stop RGB';
+    document.getElementById('resetBack').style.display = 'block';
+    const body = document.getElementById('internals');
+    body.style.backgroundImage = 'none';
+    rainbowTimer = setInterval(() => {
+        rainbowHue = (rainbowHue + 2) % 360;
+        body.style.backgroundColor = `hsl(${rainbowHue}, 75%, 50%)`;
+    }, 60);
+}
+
+function setRandomBg() {
+    const hex = '#' + Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0');
+    setCustomBg(hex);
+}
+
+function backgroundRed() { setCustomBg('red'); }
+function backgroundOrange() { setCustomBg('orange'); }
+function backgroundYellow() { setCustomBg('yellow'); }
+function backgroundGreen() { setCustomBg('green'); }
+
+    function enableDarkMode(save = true) {
+    stopRainbowIfActive();
+    const body = document.getElementById('internals');
+    body.style.backgroundImage = 'none';
+    body.style.backgroundColor = '#121212';
+    document.getElementById('desktopdiv').style.color = 'white';
+    const noteText = document.getElementById('noteText');
+    if (noteText) {
+        noteText.style.background = 'black';
+        noteText.style.color = 'white';
+    }
+    if (save) {
+        localStorage.removeItem('win10BgImg');
+        localStorage.setItem('win10Theme', 'dark');
+        localStorage.setItem('win10Bg', '#121212');
+    }
+}
+
+function enableLightMode(save = true) {
+    stopRainbowIfActive();
+    const body = document.getElementById('internals');
+    body.style.backgroundImage = 'none';
+    body.style.backgroundColor = 'white';
+    document.getElementById('desktopdiv').style.color = 'black';
+    const noteText = document.getElementById('noteText');
+    if (noteText) {
+        noteText.style.background = 'white';
+        noteText.style.color = 'black';
+    }
+    if (save) {
+        localStorage.removeItem('win10BgImg');
+        localStorage.setItem('win10Theme', 'light');
+        localStorage.setItem('win10Bg', 'white');
+    }
+}
+
+function applyDisplayFilters() {
+    const val = document.getElementById('brightSlider').value;
+    const nl = nightLight ? ' sepia(35%) saturate(130%)' : '';
+    const gr = grayMode ? ' grayscale(100%)' : '';
+    const hc = highContrast ? ' contrast(165%)' : '';
+    const inv = invertMode ? ' invert(100%)' : '';
+    document.getElementById('internals').style.filter = `brightness(${val}%)${nl}${gr}${hc}${inv}`;
+}
+
+function setBrightness(val, save = true) {
+    applyDisplayFilters();
+    document.getElementById('brightVal').innerText = val + '%';
+    if (save) localStorage.setItem('win10Bright', val);
+}
+
+function toggleNightLight() {
+    nightLight = !nightLight;
+    document.getElementById('nightLightBtn').innerText = nightLight ? 'Night: On' : 'Night: Off';
+    applyDisplayFilters();
+}
+
+function toggleGrayscale() {
+    grayMode = !grayMode;
+    document.getElementById('grayBtn').innerText = grayMode ? 'Gray: On' : 'Gray: Off';
+    applyDisplayFilters();
+}
+
+function toggleHighContrast() {
+    highContrast = !highContrast;
+    document.getElementById('hcBtn').innerText = highContrast ? 'Contrast: On' : 'Contrast: Off';
+    applyDisplayFilters();
+}
+
+function toggleInvertColors() {
+    invertMode = !invertMode;
+    document.getElementById('invBtn').innerText = invertMode ? 'Invert: On' : 'Invert: Off';
+    applyDisplayFilters();
+}
+
+function setZoom(val) {
+    document.getElementById('desktopdiv').style.zoom = val + '%';
+    document.getElementById('zoomVal').innerText = val + '%';
+}
+
+function setWindowColor(color, save = true) {
+    ['settingsid', 'notePad', 'trashdiv', 'browserWin', 'newfeatures'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.backgroundColor = color;
+    });
+    if (save) localStorage.setItem('win10WinColor', color);
+}
+
+function toggleFontSystem() {
+    sysMono = !sysMono;
+    document.body.style.fontFamily = sysMono ? 'monospace' : 'sans-serif';
+    document.getElementById('sysFontBtn').innerText = sysMono ? 'Font: Mono' : 'Font: Sans';
+}
+
+function toggleRoundCorners() {
+    roundWindows = !roundWindows;
+    const rad = roundWindows ? '16px' : '5px';
+    ['settingsid', 'notePad', 'trashdiv', 'browserWin', 'newfeatures'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.borderRadius = rad;
+    });
+    document.getElementById('roundBtn').innerText = roundWindows ? 'Corners: Round' : 'Corners: Sharp';
+}
+
+function toggleWinShadows() {
+    winShadows = !winShadows;
+    const shd = winShadows ? '0 10px 25px rgba(0,0,0,0.45)' : 'none';
+    ['settingsid', 'notePad', 'trashdiv', 'browserWin', 'newfeatures'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.boxShadow = shd;
+    });
+    document.getElementById('shdBtn').innerText = winShadows ? 'Shadows: On' : 'Shadows: Off';
+}
+
+function toggleTaskbarPos() {
+    tbAtTop = !tbAtTop;
+    const tb = document.getElementById('taskbardiv');
+    const menu = document.getElementById('menudiv');
+    tb.style.bottom = tbAtTop ? 'auto' : '0';
+    tb.style.top = tbAtTop ? '0' : 'auto';
+    menu.style.bottom = tbAtTop ? 'auto' : '40px';
+    menu.style.top = tbAtTop ? '40px' : 'auto';
+    document.getElementById('tbPosBtn').innerText = tbAtTop ? 'Taskbar: Top' : 'Taskbar: Bottom';
+}
+
+function toggleTaskbarColor() {
+    tbLight = !tbLight;
+    const tb = document.getElementById('taskbardiv');
+    const clk = document.getElementById('tbClock');
+    tb.style.background = tbLight ? '#d8d8d8' : '#202020';
+    if (clk) clk.style.color = tbLight ? 'black' : 'white';
+    document.getElementById('tbColorBtn').innerText = tbLight ? 'Bar: Light' : 'Bar: Dark';
+}
+
+function toggleStartMenuTheme() {
+    menuLight = !menuLight;
+    const menu = document.getElementById('menudiv');
+    if (menu) {
+        menu.style.background = menuLight ? '#e4e4e4' : '#202020';
+        menu.style.color = menuLight ? 'black' : 'white';
+        menu.querySelectorAll('h3').forEach(h => { h.style.color = menuLight ? 'black' : 'white'; });
+    }
+    document.getElementById('smThemeBtn').innerText = menuLight ? 'Menu: Light' : 'Menu: Dark';
+}
+
+function setupTaskbarClock() {
+    const tb = document.getElementById('taskbardiv');
+    if (!tb || document.getElementById('tbClock')) return;
+    const clk = document.createElement('span');
+    clk.id = 'tbClock';
+    clk.style.cssText = 'color: white; font-size: 12px; font-family: sans-serif; margin-left: auto; padding-right: 8px; float: right; line-height: 40px;';
+    tb.appendChild(clk);
+    updateTaskbarTimeNow();
+    setInterval(updateTaskbarTimeNow, 1000);
+}
+
+function updateTaskbarTimeNow() {
+    const clk = document.getElementById('tbClock');
+    if (!clk) return;
+    const now = new Date();
+    const opts = { hour: '2-digit', minute: '2-digit', hour12: !is24Hour };
+    if (clockSeconds) opts.second = '2-digit';
+    const timeStr = now.toLocaleTimeString([], opts);
+    clk.innerText = showTbDate ? `${now.toLocaleDateString()} ${timeStr}` : timeStr;
+}
+
+function toggleTaskbarClock() {
+    clockEnabled = !clockEnabled;
+    const clk = document.getElementById('tbClock');
+    if (clk) clk.style.display = clockEnabled ? 'inline-block' : 'none';
+    document.getElementById('tbClockBtn').innerText = clockEnabled ? 'Clock: On' : 'Clock: Off';
+}
+
+function toggleClockSeconds() {
+    clockSeconds = !clockSeconds;
+    document.getElementById('tbSecBtn').innerText = clockSeconds ? 'Seconds: On' : 'Seconds: Off';
+    updateTaskbarTimeNow();
+}
+
+function toggle24Hour() {
+    is24Hour = !is24Hour;
+    document.getElementById('hr24Btn').innerText = is24Hour ? '24h: On' : '24h: Off';
+    updateTaskbarTimeNow();
+}
+
+function toggleTaskbarDate() {
+    showTbDate = !showTbDate;
+    document.getElementById('tbDateBtn').innerText = showTbDate ? 'Date: On' : 'Date: Off';
+    updateTaskbarTimeNow();
+}
+
+function toggleIconSize() {
+    largeIcons = !largeIcons;
+    const size = largeIcons ? '58px' : '43px';
+    document.querySelectorAll('#desktopdiv img').forEach(img => {
+        img.style.width = size;
+        img.style.height = size;
+    });
+    document.getElementById('iconSizeBtn').innerText = largeIcons ? 'Icons: Large' : 'Icons: Normal';
+}
+
+function toggleIconLabels() {
+    iconLabelsOn = !iconLabelsOn;
+    document.querySelectorAll('#desktopdiv h5').forEach(h => {
+        h.style.display = iconLabelsOn ? 'block' : 'none';
+    });
+    document.getElementById('iconLblBtn').innerText = iconLabelsOn ? 'Labels: On' : 'Labels: Off';
+}
+
+function toggleDesktopIcons() {
+    iconsHidden = !iconsHidden;
+    ['trashid', 'settingsdiv', 'notepaddiv', 'browserdiv', 'downloadButtondiv'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = iconsHidden ? 'none' : 'inline-block';
+    });
+    document.getElementById('hideIconsBtn').innerText = iconsHidden ? 'Show Icons' : 'Hide Icons';
+}
+
+function toggleCursorStyle() {
+    const cursors = ['default', 'crosshair', 'cell'];
+    const labels = ['Default', 'Crosshair', 'Plus'];
+    cursorMode = (cursorMode + 1) % cursors.length;
+    document.body.style.cursor = cursors[cursorMode];
+    document.getElementById('cursorBtn').innerText = 'Cursor: ' + labels[cursorMode];
+}
+
+function resetIconPositions() {
+    const pos = [
+        ['trashid', '20px', '28px'],
+        ['settingsdiv', '110px', '33px'],
+        ['notepaddiv', '199px', '33px'],
+        ['browserdiv', '290px', '33px'],
+        ['downloadButtondiv', '380px', '0px']
+    ];
+    pos.forEach(([id, top, left]) => {
+        const el = document.getElementById(id);
+        if (el) {
+            el.style.top = top;
+            el.style.left = left;
+        }
+    });
+}
+
+ function setVolume(val) {
+    sysVol = (val / 100) * 0.25;
+    document.getElementById('volVal').innerText = val + '%';
+}
+
+function toggleSystemSounds() {
+    soundsOn = !soundsOn;
+    document.getElementById('sndToggleBtn').innerText = soundsOn ? 'Unmuted' : 'Muted';
+    if (soundsOn) playBeep(520, 0.1);
+}
+
+function toggleClickSfx() {
+    clickSfx = !clickSfx;
+    document.getElementById('sfxBtn').innerText = clickSfx ? 'Click SFX: On' : 'Click SFX: Off';
+    if (clickSfx) playBeep(750, 0.04);
+}
+
+document.addEventListener('click', (e) => {
+    if (clickSfx && e.target.tagName === 'BUTTON') {
+        playBeep(750, 0.04);
+    }
+});
+
+function playBeep(freq, dur) {
+    if (!soundsOn || sysVol <= 0) return;
+    try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.frequency.value = freq;
+        gain.gain.value = sysVol;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => { osc.stop(); ctx.close(); }, dur * 1000);
+    } catch (e) {}
+}
+
+function playStartupSound() {
+    playBeep(440, 0.15);
+    setTimeout(() => playBeep(554, 0.15), 160);
+    setTimeout(() => playBeep(659, 0.25), 320);
+}
+
+function updateNetDisplay() {
+    const badge = document.getElementById('netBadge');
+    const txt = document.getElementById('netStatusText');
+    if (airplaneOn) {
+        badge.innerText = 'Airplane';
+        txt.innerText = 'Airplane Mode Active • All Radios Off';
+    } else if (!wifiOn) {
+        badge.innerText = 'Offline';
+        txt.innerText = 'Wi-Fi Disconnected • Offline';
+    } else {
+        badge.innerText = hsOn ? 'Hotspot' : 'Wi-Fi: On';
+        txt.innerText = hsOn ? 'Mobile Hotspot Active • 192.168.137.1' : 'Connected: Windows10Sim_WiFi • IP: 192.168.1.10';
+    }
+}
+
+function toggleWifi() {
+    if (airplaneOn) return;
+    wifiOn = !wifiOn;
+    document.getElementById('wifiBtn').innerText = wifiOn ? 'Wi-Fi: On' : 'Wi-Fi: Off';
+    updateNetDisplay();
+}
+
+function toggleAirplane() {
+    airplaneOn = !airplaneOn;
+    document.getElementById('airBtn').innerText = airplaneOn ? 'Airplane: On' : 'Airplane: Off';
+    updateNetDisplay();
+}
+
+function toggleBluetooth() {
+    if (airplaneOn) return;
+    btOn = !btOn;
+    document.getElementById('btBtn').innerText = btOn ? 'Bluetooth: On' : 'Bluetooth: Off';
+}
+
+function toggleHotspot() {
+    if (airplaneOn || !wifiOn) return;
+    hsOn = !hsOn;
+    document.getElementById('hsBtn').innerText = hsOn ? 'Hotspot: On' : 'Hotspot: Off';
+    updateNetDisplay();
+}
+
+function runSpeedTest() {
+    if (airplaneOn || !wifiOn) {
+        document.getElementById('netStatusText').innerText = 'Speed Test Failed: No Connection';
+        return;
+    }
+    document.getElementById('netStatusText').innerText = 'Testing Speed...';
+    setTimeout(() => {
+        const down = Math.floor(Math.random() * 180) + 120;
+        const ping = Math.floor(Math.random() * 15) + 4;
+        document.getElementById('netStatusText').innerText = `Speed: ${down} Mbps • Ping: ${ping}ms`;
+    }, 900);
+}
+
+function togglePerm(btnId, label) {
+    const btn = document.getElementById(btnId);
+    const isOn = btn.innerText.endsWith('On');
+    btn.innerText = `${label}: ${isOn ? 'Off' : 'On'}`;
+    btn.style.backgroundColor = isOn ? 'black' : 'white';
+    btn.style.color = isOn ? 'white' : 'black';
+    btn.style.borderColor = isOn ? 'black' : 'white';
+}
+
+function toggleStealthMode() {
+    stealthOn = !stealthOn;
+    document.getElementById('stealthBtn').innerText = stealthOn ? 'Stealth: On' : 'Stealth: Off';
+    document.getElementById('profileName').style.filter = stealthOn ? 'blur(4px)' : 'none';
+    document.getElementById('profileEmail').style.filter = stealthOn ? 'blur(4px)' : 'none';
+}
+
+function setSimLang(lang) {
+    const titles = { en: 'Settings', es: 'Configuración', fr: 'Paramètres', de: 'Einstellungen' };
+    const names = { en: 'English', es: 'Español', fr: 'Français', de: 'Deutsch' };
+    document.getElementById('settingsTitle').innerText = titles[lang] || 'Settings';
+    document.getElementById('regionInfo').innerText = `Region: ${regions[regionIdx]} • Language: ${names[lang]}`;
+}
+
+function cycleRegion() {
+    regionIdx = (regionIdx + 1) % regions.length;
+    const curLang = document.getElementById('regionInfo').innerText.split('Language: ')[1] || 'English';
+    document.getElementById('regionInfo').innerText = `Region: ${regions[regionIdx]} • Language: ${curLang}`;
+}
+
+function toggleFirewall() {
+    fwOn = !fwOn;
+    document.getElementById('fwBtn').innerText = fwOn ? 'Firewall: On' : 'Firewall: Off';
+    const hasPw = localStorage.getItem('win10Pass') ? 'Active' : 'Not Set';
+    document.getElementById('loginPassStatus').innerText = `Login Password: ${hasPw} • Firewall: ${fwOn ? 'On' : 'Off'}`;
+}
+
+function toggleWebAppIcon() {
+    const el = document.getElementById('downloadButtondiv');
+    if (!el) return;
+    const hide = el.style.display !== 'none';
+    el.style.display = hide ? 'none' : 'inline-block';
+    document.getElementById('dlIconBtn').innerText = hide ? 'WebApp Icon: Off' : 'WebApp Icon: On';
+}
+
+function clearAppCache() {
+    if (confirm('Clear all saved notes and app data?')) {
+        localStorage.clear();
+        updateStorageStats();
+        alert('App data cleared.');
+    }
+}
+
+function editProfile() {
+    const curUser = document.getElementById('profileName').innerText;
+    const curEmail = document.getElementById('profileEmail').innerText;
+    const newUser = prompt('Enter username:', curUser);
+    if (newUser && newUser.trim() !== '') {
+        document.getElementById('profileName').innerText = newUser.trim();
+        const loginH2 = document.querySelector('#logindiv h2');
+        if (loginH2) loginH2.innerText = newUser.trim();
+        localStorage.setItem('win10User', newUser.trim());
+    }
+    const newEmail = prompt('Enter email:', curEmail);
+    if (newEmail && newEmail.trim() !== '') {
+        document.getElementById('profileEmail').innerText = newEmail.trim();
+        localStorage.setItem('win10Email', newEmail.trim());
+    }
+}
+
+function injectLoginPasswordInput() {
+    const btnWrap = document.querySelector('#logindiv .logonbutton');
+    if (!btnWrap || document.getElementById('loginPassBox')) return;
+    const inp = document.createElement('input');
+    inp.id = 'loginPassBox';
+    inp.type = 'password';
+    inp.placeholder = 'Password';
+    inp.style.cssText = 'padding: 8px 12px; border-radius: 15px; border: 2px solid black; margin-right: 6px; outline: none;';
+    inp.onkeydown = (e) => { if (e.key === 'Enter') verifyLogin(); };
+    btnWrap.insertBefore(inp, btnWrap.firstChild);
+    const btn = btnWrap.querySelector('button');
+    if (btn) btn.onclick = verifyLogin;
+}
+
+function verifyLogin() {
+    const saved = localStorage.getItem('win10Pass');
+    const inp = document.getElementById('loginPassBox');
+    if (!saved || (inp && inp.value === saved)) {
+        if (inp) inp.value = '';
+        login();
+    } else {
+        playBeep(200, 0.25);
+        alert('Incorrect password');
+    }
+}
+
+function setLoginPassword() {
+    const existing = localStorage.getItem('win10Pass');
+    if (existing) {
+        const cur = prompt('Enter current password to remove it:');
+        if (cur === existing) {
+            localStorage.removeItem('win10Pass');
+            document.getElementById('loginPassStatus').innerText = `Login Password: Not Set • Firewall: ${fwOn ? 'On' : 'Off'}`;
+            const box = document.getElementById('loginPassBox');
+            if (box) box.remove();
+            const btn = document.querySelector('#logindiv .logonbutton button');
+            if (btn) btn.onclick = login;
+        }
+    } else {
+        const pw = prompt('Set new Windows login password:');
+        if (pw && pw.trim() !== '') {
+            localStorage.setItem('win10Pass', pw.trim());
+            document.getElementById('loginPassStatus').innerText = `Login Password: Active • Firewall: ${fwOn ? 'On' : 'Off'}`;
+            injectLoginPasswordInput();
+        }
+    }
+}
+
+function toggleAutoLogin() {
+    autoLogin = !autoLogin;
+    localStorage.setItem('win10AutoLogin', autoLogin);
+    document.getElementById('autoLoginBtn').innerText = autoLogin ? 'Auto-Login: On' : 'Auto-Login: Off';
+}
+
+function setupScreensaverOverlay() {
+    if (document.getElementById('ssOverlay')) return;
+    const ov = document.createElement('div');
+    ov.id = 'ssOverlay';
+    ov.style.cssText = 'display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: black; color: white; z-index: 99999; justify-content: center; align-items: center; font-family: sans-serif; font-size: 22px; cursor: pointer;';
+    ov.innerText = 'Windows 10 Simulator — Move mouse or click to wake';
+    ov.onclick = () => { ov.style.display = 'none'; resetSsTimer(); };
+    document.body.appendChild(ov);
+    ['mousemove', 'keydown'].forEach(ev => document.addEventListener(ev, () => {
+        if (ov.style.display === 'flex') ov.style.display = 'none';
+        resetSsTimer();
+    }));
+}
+
+function resetSsTimer() {
+    clearTimeout(ssTimer);
+    if (!ssEnabled) return;
+    ssTimer = setTimeout(() => {
+        document.getElementById('ssOverlay').style.display = 'flex';
+    }, 15000);
+}
+
+function toggleScreenSaver() {
+    ssEnabled = !ssEnabled;
+    document.getElementById('ssBtn').innerText = ssEnabled ? 'Screensaver: On' : 'Screensaver: Off';
+    resetSsTimer();
+}
+
+
+
+function initBatteryMonitor() {
+    if (navigator.getBattery) {
+        navigator.getBattery().then(bat => {
+            const upd = () => {
+                document.getElementById('batBadge').innerText = Math.round(bat.level * 100) + '%';
+            };
+            upd();
+            bat.addEventListener('levelchange', upd);
+        });
+    }
+}
+
+function toggleFastBoot() {
+    fastBoot = !fastBoot;
+    localStorage.setItem('win10FastBoot', fastBoot);
+    document.getElementById('fastBootBtn').innerText = fastBoot ? 'Fast Boot: On' : 'Fast Boot: Off';
+}
+
+function toggleBatterySaver() {
+    batterySaver = !batterySaver;
+    document.getElementById('batBtn').innerText = batterySaver ? 'Power: Saver' : 'Power: Balanced';
+    setBrightness(batterySaver ? 65 : 100, false);
+}
+
+function showChangelog() {
+    document.getElementById('newfeatures').style.display = 'block';
+}
+
+function updateStorageStats() {
+    let total = 0;
+    for (let k in localStorage) {
+        if (localStorage.hasOwnProperty(k)) total += (localStorage[k].length + k.length) * 2;
+    }
+    const up = Math.floor((Date.now() - bootTime) / 1000);
+    document.getElementById('sysStorageInfo').innerText = `Storage: ${(total / 1024).toFixed(2)} KB • Uptime: ${up}s`;
+}
+
+function exportSystemSettings() {
+    const data = JSON.stringify(localStorage, null, 2);
+    const blob = new Blob([data], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'win10sim_backup.json';
+    a.click();
+}
+
+function importSystemSettings(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        try {
+            const data = JSON.parse(e.target.result);
+            Object.keys(data).forEach(k => localStorage.setItem(k, data[k]));
+            alert('OS Backup restored! Reloading...');
+            location.reload();
+        } catch (err) {
+            alert('Invalid backup file.');
+        }
+    };
+    reader.readAsText(file);
+    event.target.value = '';
+}
+
+function resetbacktoFactory() {
+    stopRainbowIfActive();
+    document.getElementById('resetBack').style.display = 'none';
+    enableLightMode(false);
+    setWindowColor('gray', false);
+    setBrightness(100, false);
+    document.getElementById('brightSlider').value = 100;
+    resetIconPositions();
+
+    document.getElementById('profileName').innerText = 'User';
+    document.getElementById('profileEmail').innerText = 'user@example.com';
+    document.getElementById('profileAvatar').innerText = '👤';
+    avatarIdx = 0;
+    const loginH2 = document.querySelector('#logindiv h2');
+    if (loginH2) loginH2.innerText = 'User';
+
+    localStorage.removeItem('win10Bg');
+    localStorage.removeItem('win10BgImg');
+    localStorage.removeItem('win10Theme');
+    localStorage.removeItem('win10WinColor');
+    localStorage.removeItem('win10Bright');
+    localStorage.removeItem('win10User');
+    localStorage.removeItem('win10Email');
+    localStorage.removeItem('win10Avatar');
+
+    document.getElementById('resetComplete').style.display = 'block';
+    setTimeout(function() {
+        document.getElementById('resetComplete').style.display = 'none';
+    }, 800);
+}
+
+   
+let browserExpanded = false;
+
+window.addEventListener('DOMContentLoaded', () => {
+    const bHdr = document.getElementById('browserWinHeader');
+    if (bHdr) {
+        bHdr.onmousedown = function(e) {
+            if (e.target.tagName === 'BUTTON' || e.target.id === 'exitBrowser') return;
+            e.preventDefault();
+            const el = document.getElementById('browserWin');
+            let p1 = 0, p2 = 0, p3 = e.clientX, p4 = e.clientY;
+            document.onmousemove = function(ev) {
+                ev.preventDefault();
+                p1 = p3 - ev.clientX;
+                p2 = p4 - ev.clientY;
+                p3 = ev.clientX;
+                p4 = ev.clientY;
+                el.style.top = (el.offsetTop - p2) + 'px';
+                el.style.left = (el.offsetLeft - p1) + 'px';
+            };
+            document.onmouseup = function() {
+                document.onmouseup = null;
+                document.onmousemove = null;
+            };
+        };
+    }
+    if (typeof dragElement === 'function') {
+        dragElement(document.getElementById('browserdiv'));
+    }
+});
+
+window.addEventListener('DOMContentLoaded', () => {
+    const bHdr = document.getElementById('browserWinHeader');
+    if (bHdr) {
+        bHdr.onmousedown = function(e) {
+            if (e.target.id === 'exitBrowser') return;
+            e.preventDefault();
+            const el = document.getElementById('browserWin');
+            let p1 = 0, p2 = 0, p3 = e.clientX, p4 = e.clientY;
+            document.onmousemove = function(ev) {
+                ev.preventDefault();
+                p1 = p3 - ev.clientX;
+                p2 = p4 - ev.clientY;
+                p3 = ev.clientX;
+                p4 = ev.clientY;
+                el.style.top = (el.offsetTop - p2) + 'px';
+                el.style.left = (el.offsetLeft - p1) + 'px';
+            };
+            document.onmouseup = function() {
+                document.onmouseup = null;
+                document.onmousemove = null;
+            };
+        };
+    }
+    if (typeof dragElement === 'function') {
+        dragElement(document.getElementById('browserdiv'));
+    }
+});
+
+function showBrowser() {
+    document.getElementById('browserWin').style.display = 'block';
+    const nf = document.getElementById('newfeatures');
+    if (nf) nf.style.display = 'none';
+    loadBrowserEnv();
+}
+
+function exitBrowser() {
+    document.getElementById('browserWin').style.display = 'none';
+}
+
+async function loadBrowserEnv() {
+    const frame = document.getElementById('browserFrame');
+    const errBox = document.getElementById('browserError');
+    try {
+        const res = await fetch('/env/browser/', { method: 'GET' });
+        if (!res.ok) throw new Error();
+        errBox.style.display = 'none';
+        frame.style.display = 'block';
+        frame.src = '/env/browser/';
+    } catch (e) {
+        frame.style.display = 'none';
+        frame.src = 'about:blank';
+        errBox.style.display = 'flex';
+    }
+}
+
+
+
+
+
+let currentTab = 0;
+let tabCount = 3;
+let currentFontSize = 14;
+let isMono = true;
+let isWrapped = true;
+let isLocked = false;
+let isExpanded = false;
+let findIndex = 0;
+let undoHistory = [[], [], [], [], [], []];
+let redoHistory = [[], [], [], [], [], []];
+let unlockedTabs = [false, false, false, false, false, false];
+
+window.addEventListener('DOMContentLoaded', () => {
+    const savedCount = parseInt(localStorage.getItem('myNoteTabCount'));
+    if (savedCount >= 1 && savedCount <= 6) tabCount = savedCount;
+    renderTabs();
+    switchTab(0);
+    const hdr = document.getElementById('notePadHeader');
+    if (hdr) {
+        hdr.onmousedown = function(e) {
+            if (e.target.tagName === 'BUTTON' || e.target.id === 'exitNotepad') return;
+            e.preventDefault();
+            const el = document.getElementById('notePad');
+            let p1 = 0, p2 = 0, p3 = e.clientX, p4 = e.clientY;
+            document.onmousemove = function(ev) {
+                ev.preventDefault();
+                p1 = p3 - ev.clientX;
+                p2 = p4 - ev.clientY;
+                p3 = ev.clientX;
+                p4 = ev.clientY;
+                el.style.top = (el.offsetTop - p2) + 'px';
+                el.style.left = (el.offsetLeft - p1) + 'px';
+            };
+            document.onmouseup = function() {
+                document.onmouseup = null;
+                document.onmousemove = null;
+            };
+        };
+    }
+});
+
+function renderTabs() {
+    const bar = document.getElementById('tabBar');
+    bar.innerHTML = '';
+    for (let i = 0; i < tabCount; i++) {
+        const name = localStorage.getItem('myNoteName_' + i) || `Note ${i + 1}`;
+        const active = i === currentTab;
+        const btn = document.createElement('button');
+        btn.innerText = name;
+        btn.title = 'Double-click to rename';
+        btn.onclick = () => switchTab(i);
+        btn.ondblclick = () => renameTab(i);
+        btn.style.cssText = `flex: 1; background-color: ${active ? 'white' : 'black'}; color: ${active ? 'black' : 'white'}; border-radius: 15px; border: 3px solid ${active ? 'white' : 'black'}; cursor: pointer; font-size: 10px; font-weight: bold; padding: 1px 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;`;
+        bar.appendChild(btn);
+    }
+    if (tabCount < 6) {
+        const addBtn = document.createElement('button');
+        addBtn.innerText = '+';
+        addBtn.title = 'New Note Tab';
+        addBtn.onclick = addTab;
+        addBtn.style.cssText = 'background-color: white; color: black; border-radius: 15px; border: 3px solid white; cursor: pointer; font-size: 10px; font-weight: bold; padding: 1px 7px;';
+        bar.appendChild(addBtn);
+    }
+}
+
+function addTab() {
+    if (tabCount >= 6) return;
+    tabCount++;
+    localStorage.setItem('myNoteTabCount', tabCount);
+    switchTab(tabCount - 1);
+}
+
+function duplicateNote() {
+    if (tabCount >= 6) return;
+    const text = document.getElementById('noteText').value;
+    const oldName = localStorage.getItem('myNoteName_' + currentTab) || `Note ${currentTab + 1}`;
+    const newIndex = tabCount;
+    tabCount++;
+    localStorage.setItem('myNoteTabCount', tabCount);
+    localStorage.setItem('myNoteName_' + newIndex, oldName + ' Copy');
+    localStorage.setItem('mySavedNote_' + newIndex, text);
+    switchTab(newIndex);
+}
+
+function deleteTab() {
+    if (tabCount <= 1) return;
+    const name = localStorage.getItem('myNoteName_' + currentTab) || `Note ${currentTab + 1}`;
+    if (!confirm(`Delete ${name} tab?`)) return;
+    for (let i = currentTab; i < tabCount - 1; i++) {
+        localStorage.setItem('mySavedNote_' + i, localStorage.getItem('mySavedNote_' + (i + 1)) || '');
+        const nextName = localStorage.getItem('myNoteName_' + (i + 1));
+        if (nextName) localStorage.setItem('myNoteName_' + i, nextName);
+        else localStorage.removeItem('myNoteName_' + i);
+        const nextPin = localStorage.getItem('myNotePin_' + (i + 1));
+        if (nextPin) localStorage.setItem('myNotePin_' + i, nextPin);
+        else localStorage.removeItem('myNotePin_' + i);
+    }
+    localStorage.removeItem('mySavedNote_' + (tabCount - 1));
+    localStorage.removeItem('myNoteName_' + (tabCount - 1));
+    localStorage.removeItem('myNotePin_' + (tabCount - 1));
+    tabCount--;
+    localStorage.setItem('myNoteTabCount', tabCount);
+    switchTab(Math.max(0, currentTab - 1));
+}
+
+function switchTab(index) {
+    currentTab = index;
+    renderTabs();
+    const pin = localStorage.getItem('myNotePin_' + currentTab);
+    const pinBadge = document.getElementById('pinBadge');
+    const pinScreen = document.getElementById('pinScreen');
+    const textarea = document.getElementById('noteText');
+    pinBadge.style.display = pin ? 'inline-block' : 'none';
+
+    if (pin && !unlockedTabs[currentTab]) {
+        textarea.style.display = 'none';
+        pinScreen.style.display = 'flex';
+        document.getElementById('pinEntry').value = '';
+        return;
+    }
+
+    pinScreen.style.display = 'none';
+    textarea.style.display = 'block';
+    const saved = localStorage.getItem('mySavedNote_' + currentTab) || '';
+    textarea.value = saved;
+    if (undoHistory[currentTab].length === 0) undoHistory[currentTab].push(saved);
+    updateNotepad(false);
+}
+
+function renameTab(index) {
+    const currentName = localStorage.getItem('myNoteName_' + index) || `Note ${index + 1}`;
+    const newName = prompt('Rename note:', currentName);
+    if (newName && newName.trim() !== '') {
+        localStorage.setItem('myNoteName_' + index, newName.trim());
+        renderTabs();
+    }
+}
+
+function updateNotepad(save = true) {
+    const text = document.getElementById('noteText').value;
+    if (save) {
+        localStorage.setItem('mySavedNote_' + currentTab, text);
+        const hist = undoHistory[currentTab];
+        if (hist[hist.length - 1] !== text) {
+            hist.push(text);
+            if (hist.length > 40) hist.shift();
+            redoHistory[currentTab] = [];
+        }
+    }
+    const chars = text.length;
+    const words = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
+    const mins = Math.ceil(words / 200);
+    document.getElementById('noteStats').innerText = `${words}w | ${chars}c | ${mins}m`;
+}
+function undoNote() {
+    if (isLocked) return;
+    const hist = undoHistory[currentTab];
+    if (hist.length > 1) {
+        redoHistory[currentTab].push(hist.pop());
+        const prev = hist[hist.length - 1];
+        document.getElementById('noteText').value = prev;
+        localStorage.setItem('mySavedNote_' + currentTab, prev);
+        updateNotepad(false);
+    }
+}
+
+function redoNote() {
+    if (isLocked) return;
+    const redo = redoHistory[currentTab];
+    if (redo.length > 0) {
+        const next = redo.pop();
+        undoHistory[currentTab].push(next);
+        document.getElementById('noteText').value = next;
+        localStorage.setItem('mySavedNote_' + currentTab, next);
+        updateNotepad(false);
+    }
+}
+
+function togglePanel(id) {
+    const panels = ['findBar', 'menuBar'];
+    panels.forEach(p => {
+        if (p !== id) document.getElementById(p).style.display = 'none';
+    });
+    const target = document.getElementById(id);
+    const isHidden = target.style.display === 'none';
+    target.style.display = isHidden ? 'flex' : 'none';
+    const offset = isHidden ? (id === 'menuBar' ? '196px' : '138px') : '102px';
+    document.getElementById('noteText').style.height = `calc(100% - ${offset})`;
+    document.getElementById('pinScreen').style.height = `calc(100% - ${offset})`;
+}
+
+function togglePin() {
+    const existingPin = localStorage.getItem('myNotePin_' + currentTab);
+    if (existingPin) {
+        const check = prompt('Enter current PIN to remove it:');
+        if (check === existingPin) {
+            localStorage.removeItem('myNotePin_' + currentTab);
+            unlockedTabs[currentTab] = false;
+            switchTab(currentTab);
+        }
+    } else {
+        const newPin = prompt('Set a PIN for this note:');
+        if (newPin && newPin.trim() !== '') {
+            localStorage.setItem('myNotePin_' + currentTab, newPin.trim());
+            unlockedTabs[currentTab] = true;
+            switchTab(currentTab);
+        }
+    }
+}
+
+function unlockPin() {
+    const entered = document.getElementById('pinEntry').value;
+    const actual = localStorage.getItem('myNotePin_' + currentTab);
+    if (entered === actual) {
+        unlockedTabs[currentTab] = true;
+        switchTab(currentTab);
+    } else {
+        document.getElementById('pinEntry').value = '';
+    }
+}
+
+function findNextText() {
+    const query = document.getElementById('findInput').value;
+    if (!query) return;
+    const textarea = document.getElementById('noteText');
+    const text = textarea.value.toLowerCase();
+    const q = query.toLowerCase();
+    let idx = text.indexOf(q, findIndex);
+    if (idx === -1) idx = text.indexOf(q, 0);
+    if (idx !== -1) {
+        textarea.focus();
+        textarea.setSelectionRange(idx, idx + query.length);
+        findIndex = idx + query.length;
+    }
+}
+
+function replaceAllText() {
+    if (isLocked) return;
+    const findVal = document.getElementById('findInput').value;
+    const replaceVal = document.getElementById('replaceInput').value;
+    if (!findVal) return;
+    const textarea = document.getElementById('noteText');
+    textarea.value = textarea.value.split(findVal).join(replaceVal);
+    updateNotepad();
+}
+
+function toggleLock() {
+    isLocked = !isLocked;
+    const textarea = document.getElementById('noteText');
+    const btn = document.getElementById('lockBtn');
+    textarea.readOnly = isLocked;
+    btn.innerText = isLocked ? 'Unlock' : 'Lock';
+    btn.style.backgroundColor = isLocked ? 'yellow' : 'black';
+    btn.style.color = isLocked ? 'black' : 'white';
+    btn.style.borderColor = isLocked ? 'yellow' : 'black';
+}
+
+function toggleSize() {
+    isExpanded = !isExpanded;
+    const notePad = document.getElementById('notePad');
+    const btn = document.getElementById('maxBtn');
+    notePad.style.width = isExpanded ? '660px' : '400px';
+    notePad.style.height = isExpanded ? '480px' : '300px';
+    btn.innerText = isExpanded ? '-' : '+';
+}
+
+function toggleFont() {
+    isMono = !isMono;
+    const textarea = document.getElementById('noteText');
+    const btn = document.getElementById('fontBtn');
+    textarea.style.fontFamily = isMono ? 'monospace' : 'sans-serif';
+    btn.innerText = isMono ? 'Mono' : 'Sans';
+}
+
+function toggleWrap() {
+    isWrapped = !isWrapped;
+    const textarea = document.getElementById('noteText');
+    const btn = document.getElementById('wrapBtn');
+    textarea.style.whiteSpace = isWrapped ? 'pre-wrap' : 'pre';
+    textarea.style.overflowX = isWrapped ? 'hidden' : 'auto';
+    btn.innerText = isWrapped ? 'Wrap' : 'NoWrap';
+}
+
+function insertText(str) {
+    if (isLocked) return;
+    const textarea = document.getElementById('noteText');
+    const start = textarea.selectionStart;
+    const end = textarea.selectionEnd;
+    textarea.value = textarea.value.substring(0, start) + str + textarea.value.substring(end);
+    textarea.selectionStart = textarea.selectionEnd = start + str.length;
+    textarea.focus();
+    updateNotepad();
+}
+
+function toggleCheck() {
+    if (isLocked) return;
+    const textarea = document.getElementById('noteText');
+    const pos = textarea.selectionStart;
+    const text = textarea.value;
+    const lineStart = text.lastIndexOf('\n', pos - 1) + 1;
+    let lineEnd = text.indexOf('\n', pos);
+    if (lineEnd === -1) lineEnd = text.length;
+    const line = text.substring(lineStart, lineEnd);
+    let updated = line;
+    if (line.startsWith('☐ ')) updated = line.replace('☐ ', '☑ ');
+    else if (line.startsWith('☑ ')) updated = line.replace('☑ ', '☐ ');
+    else updated = '☐ ' + line;
+    textarea.value = text.substring(0, lineStart) + updated + text.substring(lineEnd);
+    updateNotepad();
+}
+
+function insertTimestamp() {
+    const now = new Date().toLocaleString();
+    insertText(`[${now}] `);
+}
+
+function insertDivider() {
+    insertText('\n────────────────────\n');
+}
+
+function numberLines() {
+    if (isLocked) return;
+    const textarea = document.getElementById('noteText');
+    const lines = textarea.value.split('\n');
+    textarea.value = lines.map((line, i) => `${i + 1}. ${line.replace(/^\d+\.\s*/, '')}`).join('\n');
+    updateNotepad();
+}
+
+function sortLines() {
+    if (isLocked) return;
+    const textarea = document.getElementById('noteText');
+    const lines = textarea.value.split('\n');
+    lines.sort((a, b) => a.localeCompare(b));
+    textarea.value = lines.join('\n');
+    updateNotepad();
+}
+
+function removeEmptyLines() {
+    if (isLocked) return;
+    const textarea = document.getElementById('noteText');
+    textarea.value = textarea.value.split('\n').filter(line => line.trim() !== '').join('\n');
+    updateNotepad();
+}
+
+function speakNote() {
+    const text = document.getElementById('noteText').value;
+    if (!text) return;
+    if (speechSynthesis.speaking) {
+        speechSynthesis.cancel();
+        return;
+    }
+    const utterance = new SpeechSynthesisUtterance(text);
+    speechSynthesis.speak(utterance);
+}
+
+function importNote() {
+    if (isLocked) return;
+    document.getElementById('fileInput').click();
+}
+
+function loadFile(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        document.getElementById('noteText').value = e.target.result;
+        updateNotepad();
+    };
+    reader.readAsText(file);
+    event.target.value = '';
+}
+
+function copyNote() {
+    const textarea = document.getElementById('noteText');
+    textarea.select();
+    navigator.clipboard.writeText(textarea.value);
+    const btn = document.getElementById('copyBtn');
+    btn.innerText = 'Copied';
+    setTimeout(() => { btn.innerText = 'Copy'; }, 1000);
+}
+
+function clearNote() {
+    if (isLocked) return;
+    const name = localStorage.getItem('myNoteName_' + currentTab) || `Note ${currentTab + 1}`;
+    if (confirm('Clear ' + name + '?')) {
+        document.getElementById('noteText').value = '';
+        updateNotepad();
+    }
+}
+
+function downloadNote() {
+    const text = document.getElementById('noteText').value;
+    const name = (localStorage.getItem('myNoteName_' + currentTab) || `Note_${currentTab + 1}`).replace(/\s+/g, '_');
+    const blob = new Blob([text], { type: 'text/plain' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${name}.txt`;
+    a.click();
+}
+
+function exportAllBackup() {
+    let full = '';
+    for (let i = 0; i < tabCount; i++) {
+        const name = localStorage.getItem('myNoteName_' + i) || `Note ${i + 1}`;
+        const content = localStorage.getItem('mySavedNote_' + i) || '';
+        full += `=== ${name} ===\n${content}\n\n`;
+    }
+    const blob = new Blob([full], { type: 'text/plain' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'all_notes_backup.txt';
+    a.click();
+}
+
+function changeFontSize(delta) {
+    currentFontSize = Math.min(28, Math.max(10, currentFontSize + delta));
+    document.getElementById('noteText').style.fontSize = currentFontSize + 'px';
+}
+
+function setTheme(dark) {
+    const textarea = document.getElementById('noteText');
+    textarea.style.background = dark ? 'black' : 'white';
+    textarea.style.color = dark ? 'white' : 'black';
+}
+
+function transformText(mode) {
+    if (isLocked) return;
+    const textarea = document.getElementById('noteText');
+    if (mode === 'upper') textarea.value = textarea.value.toUpperCase();
+    else if (mode === 'lower') textarea.value = textarea.value.toLowerCase();
+    else if (mode === 'title') textarea.value = textarea.value.replace(/\b\w/g, c => c.toUpperCase());
+    updateNotepad();
+}
+
+function handleShortcuts(e) {
+    if (e.key === 'Tab') {
+        e.preventDefault();
+        insertText('    ');
+    } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') {
+        e.preventDefault();
+        togglePanel('findBar');
+    } else if (e.key === 'Enter') {
+        const textarea = e.target;
+        const pos = textarea.selectionStart;
+        const text = textarea.value;
+        const lineStart = text.lastIndexOf('\n', pos - 1) + 1;
+        const line = text.substring(lineStart, pos);
+        if (line.startsWith('• ')) {
+            e.preventDefault();
+            insertText('\n• ');
+        } else if (line.startsWith('☐ ') || line.startsWith('☑ ')) {
+            e.preventDefault();
+            insertText('\n☐ ');
+        }
+    }
+}
 
     document.getElementById("no-js").style.display = "none";
            
